@@ -13,7 +13,7 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 BLOCK = {'p','div','section','article','blockquote','li','ul','ol','dl','dd','dt','table','tbody','thead','tr','td','th',
          'body','main','aside','header','footer','figure','figcaption','pre','center','hr','h1','h2','h3','h4','h5','h6','nav','poem'}
 JUNK = re.compile(r'(Викитек|Wikisource|Creative Commons|CC BY|GFDL|общественн\w+ достояни|Public domain|'
-                  r'Эта книга была создана|This book was created|экспортирован|ws-export|Источник:|Примечания редакции)', re.I)
+                  r'Эта книга была создана|This book was created|экспортирован|ws-export|Источник:|Примечания редакции|Внимание! Источник текста|^Книга:|^Издательство|^Серия:|^Год издания|^Автограф$|^титульная страница)', re.I)
 
 def text_of(el):
     out = []
@@ -97,6 +97,35 @@ def modern(s):
         s = re.sub(a, b, s)
     return s
 
+TOCW = re.compile(r'^(оглавление|содержание)\.?$', re.I)
+CHAP = re.compile(r'^(глава|часть|книга|том)\s+\S+\.?$|^[IVXLC]+\.?$', re.I)
+DOTS = re.compile(r'(\.\s?){5,}')
+def is_long(t):
+    return len(t) >= 150 or t.count('\n') >= 3
+def clean_toc(B):
+    # оглавление в начале раздела: много коротких строк до первого настоящего абзаца
+    first = next((i for i, (k, t) in enumerate(B) if k == 'p' and is_long(t)), len(B))
+    short = [i for i in range(first) if B[i][0] == 'p']
+    if len(short) >= 6 or sum(1 for i in range(first)) >= 9:
+        B = [b for i, b in enumerate(B) if i >= first or (b[0] == 'h' and i >= first - 3)]
+    out = []; i = 0
+    while i < len(B):
+        k, t = B[i]
+        if DOTS.search(t) and len(t) < 200:
+            i += 1; continue
+        if TOCW.match(t.strip()):
+            i += 1
+            while i < len(B) and B[i][0] == 'p' and len(B[i][1]) < 90 and '\n' not in B[i][1]:
+                i += 1
+            continue
+        j = i
+        while j < len(B) and len(B[j][1]) < 40 and CHAP.match(B[j][1].strip()):
+            j += 1
+        if j - i >= 4:
+            i = j; continue
+        out.append(B[i]); i += 1
+    return out
+
 def convert(path, old=False):
     z = zipfile.ZipFile(path)
     cont = BeautifulSoup(z.read('META-INF/container.xml'), 'xml')
@@ -125,6 +154,9 @@ def convert(path, old=False):
         B = [(k, t) for k, t in B if not (len(t) < 400 and JUNK.search(t))]
         if not B:
             continue
+        B = clean_toc(B)
+        if not B:
+            continue
         if not first:
             out.append('---')
         first = False
@@ -143,3 +175,19 @@ if __name__ == '__main__':
     s = convert(sys.argv[1], '--old' in sys.argv)
     open(sys.argv[2], 'w', encoding='utf-8').write(s)
     print(len(s))
+
+
+def trim_front(s):
+    """Отрезает остатки оглавления до первого настоящего абзаца."""
+    b = s.split('\n\n')
+    i = next((k for k, x in enumerate(b) if len(x) > 150), 0)
+    if i == 0 or i > 150:
+        return s
+    cut = -1
+    for k in range(i):
+        x = b[k].strip()
+        if x == '---' or re.fullmatch(r'[\d\s—–-]+', x):
+            cut = k
+    if cut < 0:
+        return s
+    return '\n\n'.join(b[cut + 1:]).lstrip()

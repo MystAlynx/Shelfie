@@ -359,8 +359,8 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 <body>
 <div class="book" id="book"><main class="page" id="app"><p class="mut">Открываю дневник…</p></main><nav class="tabs" id="nav"></nav></div><button class="tglob" id="tglob" hidden></button>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
-<script src="fb.js?v=20261205061538"></script>
-<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.2 · 05.12 06:15";</script>
+<script src="fb.js?v=20261205064626"></script>
+<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.2 · 05.12 06:46";</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1408,7 +1408,35 @@ const RD_LIB=[
  {id:'kurochka-ryaba',t:'Курочка Ряба',a:'Русская народная сказка',g:'tale'},
  {id:'teremok',t:'Теремок',a:'Русская народная сказка',g:'tale'},
  {id:'zayushkina-izbushka',t:'Заюшкина избушка',a:'Русская народная сказка',g:'tale'},
- {id:'gusi-lebedi',t:'Гуси-лебеди',a:'Русская народная сказка',g:'tale'}
+ {id:'gusi-lebedi',t:'Гуси-лебеди',a:'Русская народная сказка',g:'tale'},
+ {id: "pushkin-kapitanskaya-dochka", t: "Капитанская дочка", a: "Александр Пушкин", g: "ru"},
+ {id: "pushkin-povesti-belkina", t: "Повести Белкина", a: "Александр Пушкин", g: "ru"},
+ {id: "pushkin-evgeniy-onegin", t: "Евгений Онегин", a: "Александр Пушкин", g: "ru"},
+ {id: "pushkin-skazka-o-rybake-i-rybke", t: "Сказка о рыбаке и рыбке", a: "Александр Пушкин", g: "kids"},
+ {id: "pushkin-skazka-o-tsare-saltane", t: "Сказка о царе Салтане", a: "Александр Пушкин", g: "kids"},
+ {id: "lermontov-geroy-nashego-vremeni", t: "Герой нашего времени", a: "Михаил Лермонтов", g: "ru"},
+ {id: "gogol-vechera-na-khutore-bliz-dikanki", t: "Вечера на хуторе близ Диканьки", a: "Николай Гоголь", g: "ru"},
+ {id: "gogol-noch-pered-rozhdestvom", t: "Ночь перед Рождеством", a: "Николай Гоголь", g: "kids"},
+ {id: "gogol-mertvye-dushi", t: "Мёртвые души", a: "Николай Гоголь", g: "ru"},
+ {id: "turgenev-ottsy-i-deti", t: "Отцы и дети", a: "Иван Тургенев", g: "ru"},
+ {id: "turgenev-mumu", t: "Муму", a: "Иван Тургенев", g: "kids"},
+ {id: "tolstoy-detstvo", t: "Детство", a: "Лев Толстой", g: "ru"},
+ {id: "dostoevsky-prestuplenie-i-nakazanie", t: "Преступление и наказание", a: "Фёдор Достоевский", g: "ru"},
+ {id: "chekhov-kashtanka", t: "Каштанка", a: "Антон Чехов", g: "kids"},
+ {id: "chekhov-tolstyy-i-tonkiy", t: "Толстый и тонкий", a: "Антон Чехов", g: "ru"},
+ {id: "chekhov-khameleon", t: "Хамелеон", a: "Антон Чехов", g: "ru"},
+ {id: "griboedov-gore-ot-uma", t: "Горе от ума", a: "Александр Грибоедов", g: "ru"},
+ {id: "krylov-basni", t: "Басни", a: "Иван Крылов", g: "kids"},
+ {id: "carroll-alisa-v-strane-chudes", t: "Алиса в стране чудес", a: "Льюис Кэрролл, пер. А. А. Д’Актиль", g: "kids"},
+ {id: "perrault-skazki", t: "Волшебные сказки Перро", a: "Шарль Перро, пер. И. С. Тургенев", g: "kids"},
+ {id: "andersen-skazki", t: "Сказки", a: "Ганс Христиан Андерсен, пер. А. В. Ганзен, П. Г. Ганзен", g: "kids"},
+ {id: "stevenson-ostrov-sokrovishch", t: "Остров сокровищ", a: "Роберт Льюис Стивенсон, пер. Е. К.", g: "kids"},
+ {id: "defoe-robinzon-kruzo", t: "Робинзон Крузо", a: "Даниель Дефо, пер. М. А. Шишмарёва", g: "kids"},
+ {id: "swift-puteshestviya-gullivera", t: "Путешествия Гулливера", a: "Джонатан Свифт, пер. А. А. Франковский", g: "world"},
+ {id: "twain-pokhozhdeniya-toma-soyera", t: "Похождения Тома Сойера", a: "Марк Твен, пер. М. А. Энгельгардт", g: "kids"},
+ {id: "verne-dvadtsat-tysyach-lye-pod-vodoy", t: "Двадцать тысяч льё под водой", a: "Жюль Верн, пер. Марко Вовчок", g: "kids"},
+ {id: "dumas-tri-mushketera-tom-1", t: "Три мушкетёра. Том 1", a: "Александр Дюма, перевод изд. Суворина", g: "world"},
+ {id: "dumas-tri-mushketera-tom-2", t: "Три мушкетёра. Том 2", a: "Александр Дюма, перевод изд. Суворина", g: "world"}
 ];
 const RD_GROUPS=[['tale','Сказки',1],['kids','Детям',1],['ru','Русская классика',0],['world','Зарубежная классика',0]];
 const RD={open:false,id:null,doc:null,cur:0,col:+(localStorage.getItem('shelfie_rdcol')||1),sel:null,iv:0,saveT:0,io:null,set:null,lastLog:null};

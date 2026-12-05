@@ -86,3 +86,7 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 #rtips .rtbub{position:absolute;left:16px;right:16px;max-width:420px;margin:0 auto;background:var(--card);color:var(--ink);border-radius:18px;padding:14px 16px;box-shadow:0 8px 30px #0004;font:15px/1.45 Nunito,sans-serif}
 #rtips .rtbub p{margin:6px 0 10px}
 #rtips .rtbub .row{display:flex;gap:8px;align-items:center}
+
+.rend{margin:36px auto 90px;max-width:420px;text-align:center;padding:22px 18px;border:1px dashed color-mix(in srgb,var(--mut) 50%,transparent);border-radius:20px;font-family:Nunito,sans-serif}
+.rend b{display:block;font-size:20px;margin:6px 0}
+.rend p{margin:4px 0 14px;font-size:14px}

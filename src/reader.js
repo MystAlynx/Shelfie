@@ -259,7 +259,7 @@ function rdBlockHTML(b,bl,i){if(bl.t==='img')return `<img src="${esc(bl.src)}" a
 function rdSecHTML(b,i){const [a,z]=RD.pages[i],B=RD.doc.blocks;let h='';for(let k=a;k<z;k++)h+=rdBlockHTML(b,B[k],k);return h}
 function rdRenderText(b){const t=$('#rtext'),w=Math.min(680,innerWidth)-40,cpl=Math.max(20,w/(rdSet().fs*.52)),lh=rdSet().fs*1.62;
  t.innerHTML=RD.pages.map(([a,z],i)=>{let ch=0,im=0;for(let k=a;k<z;k++){const bl=RD.doc.blocks[k];if(bl.t==='img')im++;else ch+=Math.ceil(((bl.x||'').length+8)/cpl)+.6}
-  return `<section data-i="${i}" data-n="${i+1}" style="contain-intrinsic-size:auto ${Math.round(ch*lh+im*320+40)}px">${rdSecHTML(b,i)}</section>`}).join('');
+  return `<section data-i="${i}" data-n="${i+1}" style="contain-intrinsic-size:auto ${Math.round(ch*lh+im*320+40)}px">${rdSecHTML(b,i)}</section>`}).join('')+rdEndHTML();
  $('#rscroll').classList.remove('ispdf')}
 function rdRefresh(pages){const b=rdBook();if(!b||!RD.doc)return;if(RD.doc.kind==='pdf'){document.querySelectorAll('#rtext .pp').forEach(pp=>rdPdfHl(b,pp));return}
  (pages||RD.pages.map((_,i)=>i)).forEach(i=>{const s=document.querySelector(`#rtext section[data-i="${i}"]`);if(s)s.innerHTML=rdSecHTML(b,i)})}
@@ -277,7 +277,7 @@ function rdRestore(b){const sc=$('#rscroll');let p=b.rpos?b.rpos.p:Math.max(0,(b
 function rdGoPage(i){const s=document.querySelector(`#rtext [data-i="${i}"]`),sc=$('#rscroll');if(s){sc.scrollTop=s.offsetTop-58;requestAnimationFrame(()=>{sc.scrollTop=s.offsetTop-58;rdTrack()})}}
 // PDF
 async function rdRenderPdf(b){const d=RD.doc,t=$('#rtext');const p1=await d.pdf.getPage(1),v=p1.getViewport({scale:1});d.ratio=v.width/v.height;
- t.innerHTML=`<div class="pdfwrap">${Array.from({length:d.n},(_,i)=>`<div class="pp" data-i="${i}" style="aspect-ratio:${d.ratio.toFixed(4)}"><span class="pn">${i+1}</span></div>`).join('')}</div>`;
+ t.innerHTML=`<div class="pdfwrap">${Array.from({length:d.n},(_,i)=>`<div class="pp" data-i="${i}" style="aspect-ratio:${d.ratio.toFixed(4)}"><span class="pn">${i+1}</span></div>`).join('')}</div>${rdEndHTML()}`;
  if(RD.io)RD.io.disconnect();RD.io=new IntersectionObserver(E=>E.forEach(e=>{const pp=e.target;if(e.isIntersecting)rdPdfPage(pp);else rdPdfDrop(pp)}),{root:$('#rscroll'),rootMargin:'120% 0px'});
  t.querySelectorAll('.pp').forEach(pp=>RD.io.observe(pp))}
 async function rdPdfPage(pp){if(pp.dataset.r)return;pp.dataset.r='1';const d=RD.doc,i=+pp.dataset.i;try{const pg=await d.pdf.getPage(i+1);if(!pp.dataset.r||RD.doc!==d)return;
@@ -405,6 +405,7 @@ document.addEventListener('click',e=>{
  if(k==='fs'){const s=rdSet(),p=RD.cur;s.fs=Math.max(14,Math.min(34,s.fs+ +c));rdSaveSet();rdApplySet();if(RD.doc&&RD.doc.kind!=='pdf'){rdRenderText(b);rdGoPage(p)}return rdSetPop()}
  if(k==='font'||k==='bg'){const s=rdSet();s[k]=c;rdSaveSet();rdApplySet();return rdSetPop()}
  if(k==='toc')return rdTocPop();
+ if(k==='finish')return rdFinishBook();
  if(k==='tips'){rdPopClose();return rdTips(0)}
  if(k==='tipn'){return rdTips(+t.dataset.i)}
  if(k==='tipx'){return rdTipsEnd()}
@@ -453,3 +454,12 @@ function rdTips(i){const L=rdTipList(),el=$('#reader');if(!el||i>=L.length)retur
  o.innerHTML=`<div class="rtring" style="left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px"></div>
  <div class="rtbub" style="${top?`bottom:${innerHeight-r.top+16}px`:`top:${r.bottom+16}px`}"><b>${h}</b><p>${txt}</p><div class="row"><span class="mut grow">${i+1} из ${L.length}</span>${last?'':'<button class="btn ghost small" data-rd="tipx">Пропустить</button>'}<button class="btn small" data-rd="${last?'tipx':'tipn'}" data-i="${i+1}">${last?'Понятно':'Дальше'}</button></div></div>`}
 function rdTipsEnd(){const o=$('#rtips');if(o)o.remove();try{localStorage.setItem('shelfie_rdtips','1')}catch(e){}}
+
+// --- конец книги ---
+function rdEndHTML(){const k=rdKid()||kid();return `<div class="rend"><div style="font-size:44px">🎉</div><b>${k?'Ура, книжка прочитана!':'Конец книги'}</b><p class="mut">${k?'Нажми кнопку, чтобы записать чтение и ответить на вопросы.':'Время и страницы запишутся, книга перейдёт в «Прочитано».'}</p><button class="btn full" data-rd="finish">${k?'Прочитано! 🎉':'✓ Закончить чтение'}</button></div>`}
+function rdFinishBook(){const b=rdBook();if(!b)return;RD.atEnd=true;
+ const tot=RD.doc&&RD.doc.kind==='pdf'?RD.doc.n:(RD.pages||[]).length;if(tot){RD.cur=tot-1}
+ rdClose();b.page=b.pages;if(b.status!=='done'){b.status='done';b.finished=today()}save();render();
+ const ak=$('#apptoast');if(ak)ak.remove();
+ if(kid())return quizSheet(b.id);
+ bookSheet(b.id);rdAppToast('Книга прочитана ✓ Можно поставить оценку и написать отзыв')}

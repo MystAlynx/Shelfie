@@ -228,7 +228,7 @@ function rdShell(){let el=$('#reader');if(el)return el;el=document.createElement
  el.innerHTML=`<div class="rbar"><button data-rd="close" aria-label="Закрыть книгу">←</button><div class="rt" id="rtitle"></div><button data-rd="toc" aria-label="Оглавление">☰</button><button data-rd="set" aria-label="Шрифт и фон" style="font:800 17px Lora,serif">Aa</button></div>
  <div class="rscroll" id="rscroll"><div class="rtext" id="rtext"></div></div>
  <button class="rclock" id="rclock" data-rd="clock" aria-label="Таймер чтения">⏱ 0:00</button><div class="rpage" id="rpage"></div>
- <div class="rtool" id="rtool"><button data-rd="mark" id="rmark" aria-label="Маркер для цитаты">🖍</button><button data-rd="note" aria-label="Заметка">📝</button></div>
+ <div class="rtool" id="rtool"><button data-rd="mark" id="rmark" aria-label="Маркер для цитаты">🖍<small>Цитата</small></button><button data-rd="note" aria-label="Заметка">📝<small>Заметка</small></button></div>
  <div class="rpop" id="rpop" hidden></div><div class="rtoast" id="rtoast" hidden></div>`;
  document.body.appendChild(el);
  const sc=el.querySelector('#rscroll');let tk=0;sc.addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;rdTrack()})},{passive:true});
@@ -245,7 +245,7 @@ async function rdOpen(id){const b=S.books.find(x=>x.id===id);if(!b)return;closeS
  if(RD.id!==id)return;RD.cache={id,doc:d};RD.doc=d;
  if(d.kind==='pdf'){RD.pages=null;if(b.pages!==d.n){b.pages=d.n;save()}await rdRenderPdf(b)}
  else{RD.pages=rdFinish(d.blocks);if(b.pages!==RD.pages.length&&b.format==='ebook'){const f=b.pages?b.page/b.pages:0;b.pages=RD.pages.length;b.page=Math.min(b.pages,Math.round(f*b.pages));save()}rdRenderText(b)}
- rdRestore(b);rdTimerStart(b);clearInterval(RD.iv);RD.iv=setInterval(rdClock,1000);rdClock()}
+ rdRestore(b);rdTimerStart(b);rdHintPulse();setTimeout(()=>{if(RD.open&&RD.id===id&&!localStorage.getItem('shelfie_rdtips'))rdTips(0)},900);clearInterval(RD.iv);RD.iv=setInterval(rdClock,1000);rdClock()}
 function rdMissing(b){$('#rtext').innerHTML=`<div class="rload"><div style="font-size:40px">📲</div><b>Файл этой книги на другом устройстве</b><span>Загрузите тот же файл здесь один раз. Страница, цитаты и заметки уже сохранены и подтянутся сами.</span>${rdFileBtn('📥 Загрузить файл книги',b.id)}</div>`}
 // текст
 function rdMarks(b,o,len){return (b.quotes||[]).filter(q=>q.loc&&q.loc.s!=null&&q.loc.e>o&&q.loc.s<o+len)}
@@ -299,8 +299,8 @@ function rdTimerStart(b){let run=runT();
  if(b.status!=='reading'&&b.status!=='done'){b.status='reading';b.started=b.started||today();delete b.dropReason}
  save()}
 function rdClock(){const el=$('#rclock'),b=rdBook();if(!el||!b)return;const run=runT();
- if(!run||run.id!==b.id){el.textContent='⏱ —';el.classList.add('paused');return}
- el.classList.toggle('paused',!!run.pausedAt);el.textContent=(run.pausedAt?'⏸ ':'⏱ ')+tfmt(elap(run));
+ if(!run||run.id!==b.id){el.innerHTML=`<span>таймер</span><span class="rci">${RD_IC.play}</span>`;el.classList.add('paused');return}
+ el.classList.toggle('paused',!!run.pausedAt);const pz=!!run.pausedAt;el.innerHTML=`${pz?'<span class="rcl">пауза</span>':'<span class="rcd"></span>'}<span>${tfmt(elap(run))}</span><span class="rci">${pz?RD_IC.play:RD_IC.pause}</span>`;
  if($('#rpop').dataset.k==='clock'){const c=$('#rpclk');if(c)c.textContent=tfmt(elap(run))}}
 const rdNowPage=()=>{const tot=RD.doc&&RD.doc.kind==='pdf'?RD.doc.n:(RD.pages||[]).length;if(RD.atEnd)return tot;return Math.min(tot,RD.cur+1)};
 function rdStop(silent){const b=rdBook(),run=runT();if(!b||!run||run.id!==b.id)return null;rdSavePos();
@@ -357,7 +357,7 @@ function rdSetPop(){const s=rdSet(),pdf=RD.doc&&RD.doc.kind==='pdf';
 function rdTocPop(){const pdf=RD.doc.kind==='pdf',tot=pdf?RD.doc.n:RD.pages.length;let H=[];
  if(!pdf){RD.doc.blocks.forEach(bl=>{if(bl.t==='h'&&H.length<300)H.push([bl.x,rdPageOfOff(bl.o)])});H=H.filter((h,i)=>i===0||h[0]!==H[i-1][0])}
  const b=rdBook(),Q=(b.quotes||[]).filter(q=>q.loc),N=(b.notes||[]).filter(n=>n.loc);
- rdPop('toc',`<h3>Перейти</h3><div class="row"><input id="rgo" type="number" inputmode="numeric" placeholder="стр. 1–${tot}" min="1" max="${tot}"><button class="btn small" data-rd="go">Перейти</button></div>
+ rdPop('toc',`<button class="linkbtn" data-rd="tips" style="border:0;background:none;color:var(--acc);font-weight:700;padding:0 0 8px;min-height:0">💡 Показать подсказки</button><h3 style="margin-top:0">Перейти</h3><div class="row"><input id="rgo" type="number" inputmode="numeric" placeholder="стр. 1–${tot}" min="1" max="${tot}"><button class="btn small" data-rd="go">Перейти</button></div>
  ${H.length?`<h3 style="margin-top:12px">Оглавление</h3>${H.map(([x,p])=>`<button class="linkbtn" style="display:flex;width:100%;justify-content:space-between;gap:10px;text-align:left;padding:7px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink)" data-rd="gop" data-c="${p}"><span>${esc(x.slice(0,80))}</span><span class="mut">${p+1}</span></button>`).join('')}`:''}
  ${Q.length||N.length?`<h3 style="margin-top:12px">Мои цитаты и заметки</h3>${[...Q.map(q=>({p:q.loc.pg!=null?q.loc.pg:rdPageOfOff(q.loc.s),e:'❝',x:q.text,c:q.color})),...N.map(n=>({p:n.loc.pg!=null?n.loc.pg:rdPageOfOff(n.loc.o),e:n.cat?NCAT_E(n.cat):'📝',x:n.text||''}))].sort((a,c)=>a.p-c.p).map(x=>`<button style="display:flex;width:100%;gap:8px;text-align:left;padding:7px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink)" data-rd="gop" data-c="${x.p}"><span>${x.e}</span><span class="grow" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.x.slice(0,90))}</span><span class="mut">${x.p+1}</span></button>`).join('')}`:''}`)}
 // --- клики ---
@@ -405,6 +405,9 @@ document.addEventListener('click',e=>{
  if(k==='fs'){const s=rdSet(),p=RD.cur;s.fs=Math.max(14,Math.min(34,s.fs+ +c));rdSaveSet();rdApplySet();if(RD.doc&&RD.doc.kind!=='pdf'){rdRenderText(b);rdGoPage(p)}return rdSetPop()}
  if(k==='font'||k==='bg'){const s=rdSet();s[k]=c;rdSaveSet();rdApplySet();return rdSetPop()}
  if(k==='toc')return rdTocPop();
+ if(k==='tips'){rdPopClose();return rdTips(0)}
+ if(k==='tipn'){return rdTips(+t.dataset.i)}
+ if(k==='tipx'){return rdTipsEnd()}
  if(k==='go'){const tot=RD.doc.kind==='pdf'?RD.doc.n:RD.pages.length,v=Math.max(1,Math.min(tot,+$('#rgo').value||1));rdPopClose();return rdGoPage(v-1)}
  if(k==='gop'){rdPopClose();return rdGoPage(+c)}
 },true);
@@ -435,3 +438,18 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-rd=gbpick]
    gbAutoCover(b)},0)}},true);
 async function gbAutoCover(b){try{const L=await gbSearch('intitle:'+b.title+(b.author?' inauthor:'+b.author.split(' ').slice(-1)[0]:''));const x=L.find(x=>x.c&&norm(x.t).startsWith(norm(b.title).slice(0,12)));
  const bb=S.books.find(y=>y.id===b.id);if(x&&bb&&!bb.cover){bb.cover=x.c;bb.gb=x.id;save();render()}}catch(e){}}
+
+// --- подсказки в читалке ---
+const RD_IC={pause:'<svg viewBox="0 0 12 12" width="11" height="11"><rect x="2" y="1.5" width="3" height="9" rx="1" fill="currentColor"/><rect x="7" y="1.5" width="3" height="9" rx="1" fill="currentColor"/></svg>',
+ play:'<svg viewBox="0 0 12 12" width="11" height="11"><path d="M3 1.6v8.8L10.4 6z" fill="currentColor"/></svg>'};
+function rdHintPulse(){const el=$('#reader');if(!el)return;el.classList.add('hint');clearTimeout(RD.hintT);RD.hintT=setTimeout(()=>el.classList.remove('hint'),4200)}
+function rdTipList(){const L=[['#rclock','⏱ Таймер чтения','Время идёт само. Нажмите на таймер, чтобы поставить паузу или закончить чтение.']];
+ if(!rdKid())L.push(['#rmark','🖍 Цитата','Нажмите, выберите цвет маркера и выделите понравившиеся слова. Цитата сохранится с номером страницы.'],['#rtool [data-rd="note"]','📝 Заметка','Нажмите, чтобы записать мысль. Она привяжется к этой странице.']);
+ L.push(['#rtitle','☰ и Aa','Сверху оглавление и переход на страницу (там же эти подсказки), а «Aa» — размер шрифта и фон.']);return L}
+function rdTips(i){const L=rdTipList(),el=$('#reader');if(!el||i>=L.length)return rdTipsEnd();rdPopClose();el.classList.remove('clean');
+ let o=$('#rtips');if(!o){o=document.createElement('div');o.id='rtips';el.appendChild(o)}
+ const [sel,h,txt]=L[i],tg=el.querySelector(sel==='#rtitle'?'.rbar':sel);const r=tg?tg.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0,right:innerWidth/2,bottom:innerHeight/2};
+ const pad=6,top=r.top+r.height/2>innerHeight/2;const last=i===L.length-1;
+ o.innerHTML=`<div class="rtring" style="left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px"></div>
+ <div class="rtbub" style="${top?`bottom:${innerHeight-r.top+16}px`:`top:${r.bottom+16}px`}"><b>${h}</b><p>${txt}</p><div class="row"><span class="mut grow">${i+1} из ${L.length}</span>${last?'':'<button class="btn ghost small" data-rd="tipx">Пропустить</button>'}<button class="btn small" data-rd="${last?'tipx':'tipn'}" data-i="${i+1}">${last?'Понятно':'Дальше'}</button></div></div>`}
+function rdTipsEnd(){const o=$('#rtips');if(o)o.remove();try{localStorage.setItem('shelfie_rdtips','1')}catch(e){}}

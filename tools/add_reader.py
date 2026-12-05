@@ -109,6 +109,12 @@ rep('${rdBookCard(b)}<div class="seg" style="margin:16px 0">', '${rdBookCard(b)}
 rep("if(g.m==='books')v=D.length;", "if(g.m==='cbook'){const x=myBooks().find(y=>frMatch(g.bk,y));v=x?frPctF(x):0}else if(g.m==='books')v=D.length;")
 rep("met=GMET.find(x=>x[0]===g.m)||GMET[0]", "met=GMET.find(x=>x[0]===g.m)||(g.m==='cbook'?['cbook','📖','Книга','%']:GMET[0])")
 rep("if(d.gedit)return goalSheet(d.gedit);", "if(d.gedit){const gg=myGoals().find(x=>x.id===d.gedit);if(gg&&gg.club)return frGoalInfo(gg);return goalSheet(d.gedit)}")
+
+# ---------- 06.12: боковые вкладки помещаются в высоту экрана; аватарка в профиле нажимается ----------
+rep('</style>\n</head>', '.tabs{height:calc(100vh - env(safe-area-inset-top));height:calc(100dvh - env(safe-area-inset-top));padding:58px 0 calc(env(safe-area-inset-bottom) + 10px);gap:4px}.tab{min-height:0;max-height:98px;overflow:hidden}@media(max-height:700px){.tabs{padding-top:48px;gap:3px}.tab{font-size:12px}}\n.avabtn{position:relative;border:0;background:none;padding:0;border-radius:50%;flex:none}.avabtn::after{content:"✎";position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--btn);color:var(--btnink);font-size:11px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--card)}\n</style>\n</head>')
+rep('${S.profiles.map(p=>`<div class="row" style="margin-top:10px">${avaHTML(p)}', '${S.profiles.map(p=>`<div class="row" style="margin-top:10px">${p.id===S.active?`<button class="avabtn" data-avaedit aria-label="Сменить картинку">${avaHTML(p)}</button>`:avaHTML(p)}')
+rep("if(d.rename){", "if('avaedit' in d){openSheet(avaCard().replace('<div class=\"card\">','<div class=\"avasheet\" style=\"margin-top:8px\">'));return}\n if(d.setava&&t.closest('#panel')){setTimeout(closeSheet,0)}\n if(d.rename){")
+rep("if(el.dataset.photo&&el.files&&el.files[0]){", "if(el.dataset.photo&&el.files&&el.files[0]){if(el.closest('#panel'))closeSheet();")
 # версия
 ver = time.strftime('%Y%m%d%H%M%S')
 h, n = re.subn(r'window\.SHELFIE_VER="[^"]*"', 'window.SHELFIE_VER="6.3 · ' + time.strftime('%d.%m %H:%M') + '"', h)

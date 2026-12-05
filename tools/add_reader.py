@@ -95,9 +95,23 @@ rep("if($('#sheet')&&$('#sheet').classList.contains('open'))return;location.relo
 rep('if(t.dataset.sure){S.books=S.books.filter(x=>x!==b);', 'if(t.dataset.sure){rdForget(b.id);S.books=S.books.filter(x=>x!==b);')
 # снежок: настройка в профиле
 rep("return head('профиль')+", "return head('профиль')+snowCard()+")
+
+# ---------- вкладка «Друзья»: читательские клубы (src/friends.js, src/friends.css) ----------
+fjs = open(root + '/src/friends.js', encoding='utf-8').read()
+fcss = open(root + '/src/friends.css', encoding='utf-8').read()
+rep('</style>\n</head>', fcss + '</style>\n</head>')
+rep('// ---------- PWA: вход, облако, офлайн ----------', fjs + '\n// ---------- PWA: вход, облако, офлайн ----------')
+rep("['foryou','Для вас']]],['me','Профиль',[]]]", "['foryou','Для вас']]],['friends','Друзья',[]],['me','Профиль',[]]]")
+rep("{read:vRead,shelf:vShelf,goals:vGoals,quotes:vFav,cat:vCat,me:vProfile}", "{read:vRead,shelf:vShelf,goals:vGoals,quotes:vFav,cat:vCat,friends:vFriends,me:vProfile}")
+rep('data-go="${k}">${t}</button>', 'data-go="${k}">${t}${k===\'friends\'?frBadge():\'\'}</button>')
+rep('${rdBookCard(b)}<div class="seg" style="margin:16px 0">', '${rdBookCard(b)}${frBookCard(b)}<div class="seg" style="margin:16px 0">')
+# цели из клуба: «дочитать книгу», не редактируются как личные
+rep("if(g.m==='books')v=D.length;", "if(g.m==='cbook'){const x=myBooks().find(y=>frMatch(g.bk,y));v=x?frPctF(x):0}else if(g.m==='books')v=D.length;")
+rep("met=GMET.find(x=>x[0]===g.m)||GMET[0]", "met=GMET.find(x=>x[0]===g.m)||(g.m==='cbook'?['cbook','📖','Книга','%']:GMET[0])")
+rep("if(d.gedit)return goalSheet(d.gedit);", "if(d.gedit){const gg=myGoals().find(x=>x.id===d.gedit);if(gg&&gg.club)return frGoalInfo(gg);return goalSheet(d.gedit)}")
 # версия
 ver = time.strftime('%Y%m%d%H%M%S')
-h, n = re.subn(r'window\.SHELFIE_VER="[^"]*"', 'window.SHELFIE_VER="6.2 · ' + time.strftime('%d.%m %H:%M') + '"', h)
+h, n = re.subn(r'window\.SHELFIE_VER="[^"]*"', 'window.SHELFIE_VER="6.3 · ' + time.strftime('%d.%m %H:%M') + '"', h)
 assert n == 1
 h, n = re.subn(r'fb\.js\?v=\d+', 'fb.js?v=' + ver, h)
 open(out, 'w', encoding='utf-8').write(h)

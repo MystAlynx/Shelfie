@@ -1,0 +1,146 @@
+
+/* ---------- Друзья: клубы ---------- */
+.frbadge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#e5484d;color:#fff;font:800 11px/1 Nunito,sans-serif;font-style:normal;writing-mode:horizontal-tb}
+.tab .frbadge{margin-top:4px}
+.frtoast{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 10px);z-index:120;max-width:min(92vw,440px);display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:0 8px 28px rgba(0,0,0,.18);font-size:14px;animation:frdrop .25s ease-out}
+.frtoast b{font-size:13px}
+@keyframes frdrop{from{transform:translate(-50%,-20px);opacity:0}}
+.frjhint{background:color-mix(in srgb,var(--btn) 12%,var(--card));border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:14px;text-align:left}
+.frwarn{border-color:#e5a34d}
+.frintro .frlist{padding-left:4px;list-style:none;margin:8px 0}
+.frintro .frlist li{margin:6px 0}
+.frclub{display:flex;gap:12px;align-items:center;width:100%;text-align:left;color:var(--ink)}
+.frclub .grow{display:flex;flex-direction:column;gap:3px;min-width:0}
+.frclub .frlast{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fremo{font-size:36px;line-height:1}
+.frmembers{display:flex;gap:2px}
+.frava{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:color-mix(in srgb,var(--fc) 18%,var(--card));border:2px solid var(--fc);font-size:19px;overflow:hidden;flex:none}
+.frava img{width:100%;height:100%;object-fit:cover}
+.frava.sm{width:24px;height:24px;font-size:13px;border-width:1.5px}
+.frava.lg{width:72px;height:72px;font-size:40px;border-width:3px}
+.frhead{align-items:center}
+.frhead h1{flex:1}
+.frback{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;font:800 14px Nunito,sans-serif;min-height:36px;padding:0 12px;margin-right:10px;color:var(--acc)}
+.frwho{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;margin-top:4px}
+.frmem{display:flex;gap:6px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px 4px 4px;flex:none;color:var(--ink);text-align:left}
+.frmem span{display:flex;flex-direction:column;line-height:1.15}
+.frmem small{color:var(--mut);font-size:12px}
+.frchat{display:flex;flex-direction:column;gap:6px}
+.frmsgs{height:calc(100dvh - 330px);min-height:280px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--line);border-radius:18px;padding:10px 10px 14px;overscroll-behavior:contain}
+.frempty{text-align:center;color:var(--mut);margin:40px 16px}
+.frsys{text-align:center;color:var(--mut);font-size:12.5px;margin:10px 0}
+.frmh{display:flex;gap:6px;align-items:center;margin:12px 0 3px;font-size:13px;flex-wrap:wrap}
+.frmh.me{justify-content:flex-end}
+.frnow{color:var(--mut);font-size:12px}
+.frt{color:var(--mut);font-size:11px;margin-left:auto}
+.frmh.me .frt{margin-left:6px}
+.frm{display:flex;flex-direction:column;align-items:flex-start;margin:2px 0}
+.frm.me{align-items:flex-end}
+.frbub{max-width:84%;background:var(--bg);border:1px solid var(--line);border-radius:6px 18px 18px 18px;padding:8px 12px;cursor:pointer;-webkit-user-select:none;user-select:none;overflow-wrap:anywhere}
+.frm.me .frbub{background:color-mix(in srgb,var(--btn) 16%,var(--card));border-color:color-mix(in srgb,var(--btn) 30%,var(--line));border-radius:18px 6px 18px 18px}
+.frm.plain .frbub{background:none;border:0;padding:0}
+.frtx{white-space:normal;line-height:1.4}
+.frtx.big{font-size:44px;line-height:1.1}
+.frtx a{color:var(--acc)}
+.frbook{font-size:11.5px;color:var(--mut);margin-top:4px}
+.frre{font-size:12.5px;border-left:3px solid var(--acc);padding:2px 8px;margin-bottom:6px;color:var(--mut);max-height:3em;overflow:hidden}
+.frsp{position:relative;min-width:200px}
+.frspin{filter:blur(9px);opacity:.6;pointer-events:none;min-height:40px}
+.frspl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:13.5px}
+.frspl small{font-weight:400;color:var(--mut)}
+.frrx{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+.frrx button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:1px 8px;font-size:14px;min-height:26px;color:var(--ink)}
+.frrx button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card))}
+.frstk{width:120px;height:120px;object-fit:contain;display:block}
+.frimg{border:0;padding:0;background:none;display:block}
+.frimg img{display:block;max-width:min(260px,100%);width:260px;border-radius:12px;background:var(--line);object-fit:cover}
+.frvoice{display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--ink);padding:2px 0;min-width:190px}
+.frpl{width:36px;height:36px;border-radius:50%;background:var(--btn);color:var(--btnink);display:inline-flex;align-items:center;justify-content:center;opacity:.55;font-size:15px}
+.frpl.ok{opacity:1}
+.frwave{display:flex;gap:2px;align-items:center;flex:1;height:26px}
+.frwave i{display:block;width:3px;border-radius:2px;background:color-mix(in srgb,var(--acc) 55%,transparent)}
+.frwave i:nth-child(3n){height:60%}.frwave i:nth-child(3n+1){height:35%}.frwave i:nth-child(3n+2){height:85%}.frwave i:nth-child(5n){height:45%}
+.frvoice.on .frwave i{animation:frw .9s ease-in-out infinite alternate}
+.frvoice.on .frwave i:nth-child(2n){animation-delay:.3s}
+@keyframes frw{to{transform:scaleY(.4)}}
+.frfile{display:flex;gap:10px;align-items:center;min-width:200px}
+.frfile small{display:block;color:var(--mut)}
+.frfi{font-size:30px}
+.frquote{background:var(--qc);color:#2b2b2b;border-radius:14px;padding:14px 16px;font-family:Lora,serif;font-style:italic;min-width:200px}
+.frquote p{margin:0 0 8px;line-height:1.45}
+.frquote footer{font:700 12.5px Nunito,sans-serif;font-style:normal;color:#555}
+.frpoll{display:flex;flex-direction:column;gap:6px;min-width:230px}
+.frpoll button{position:relative;display:flex;align-items:center;gap:8px;text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:linear-gradient(90deg,color-mix(in srgb,var(--btn) 22%,transparent) var(--f),transparent var(--f)),var(--card);color:var(--ink);font-weight:600}
+.frpoll button span{flex:1}
+.frpoll button small{color:var(--mut);font-size:11px;font-weight:400}
+.frpoll button em{font-style:normal;font-weight:800;font-size:13px}
+.frpoll button.on{border-color:var(--btn)}
+.frgoal,.frnudge{display:flex;flex-direction:column;gap:2px}
+.frgoal small,.frnudge span{color:var(--mut);font-size:12.5px}
+.frcomp{display:flex;flex-direction:column;gap:6px}
+.frreply{display:flex;align-items:center;gap:8px;font-size:13px;background:var(--card);border-left:3px solid var(--acc);border-radius:8px;padding:6px 10px;color:var(--mut)}
+.frreply button{margin-left:auto;border:0;background:none;font-size:20px;color:var(--mut)}
+.frtags{display:flex;gap:6px;overflow-x:auto;align-items:center;padding-bottom:2px}
+.frtags .chip{flex:none;min-height:32px;font-size:13px}
+.frtags .mut{flex:none;font-size:13px}
+.frbar{display:flex;gap:6px;align-items:flex-end}
+.frbar>button{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:20px;color:var(--ink);display:flex;align-items:center;justify-content:center}
+.frbar .frsend{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.frbar textarea{flex:1;min-height:44px;max-height:140px;resize:none;border-radius:22px;padding:11px 14px;margin:0;line-height:1.3;font-size:16px}
+.frrec{display:flex;gap:8px;align-items:center;border:1.5px solid #e5484d;border-radius:22px;padding:6px 6px 6px 14px;background:var(--card)}
+.frdot{width:12px;height:12px;border-radius:50%;background:#e5484d;animation:frblink 1s infinite}
+@keyframes frblink{50%{opacity:.25}}
+.frhint{font-size:12px;color:var(--mut);margin:0}
+.frpanel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;max-height:300px;overflow-y:auto}
+.fremo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:2px}
+.fremo-grid button{border:0;background:none;font-size:26px;height:44px;border-radius:10px}
+.frstk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px}
+.frstk-grid button,.frstkadd{border:0;background:none;padding:4px;border-radius:12px;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.frstk-grid img{width:100%;height:100%;object-fit:contain}
+.frstkadd{flex-direction:column;border:2px dashed var(--line);font-size:26px;color:var(--mut);cursor:pointer}
+.frstkadd small{font-size:12px}
+.frattach{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.frattach>*{display:flex;flex-direction:column;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:14px 6px;font-size:30px;cursor:pointer;color:var(--ink)}
+.frattach span{font-size:13px;font-weight:700;text-align:center}
+.frreact{display:flex;justify-content:space-around;margin:26px 0 12px;flex-wrap:wrap}
+.frreact button{border:0;background:none;font-size:34px;border-radius:14px;padding:4px 6px}
+.frreact button.on{background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.fracts{display:flex;flex-direction:column;gap:6px}
+.fracts button{border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:46px;text-align:left;padding:0 14px;font-weight:700;color:var(--ink)}
+.frrace{display:grid;grid-template-columns:minmax(90px,34%) 1fr auto;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.frrn{display:flex;gap:5px;align-items:center;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frbar2{height:10px;border-radius:5px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden}
+.frbar2 i{display:block;height:100%;border-radius:5px;transition:width .4s}
+.frrace small{font-size:12px;text-align:right;min-width:48px}
+.frbookc.cur{border-color:var(--btn);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--btn) 40%,transparent)}
+.frcur{font-size:13px;font-weight:700;color:var(--acc);margin-top:2px}
+.frraces{margin-top:10px}
+.frpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-bottom:10px}
+.frpick button{border:0;background:none;display:flex;flex-direction:column;gap:3px;align-items:center;text-align:center;font-size:12.5px;font-weight:700;color:var(--ink)}
+.frpick .cover{width:80px;height:118px}
+.frcode{font:800 34px/1 Nunito,monospace;letter-spacing:6px;text-align:center;margin:18px 0 6px;color:var(--acc)}
+.frchart{width:100%;height:auto;display:block}
+.frchart text{font-size:9px;fill:var(--mut)}
+.frleg{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin-top:6px}
+.frleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+.frtrack{position:relative;padding:4px 30px 4px 0;background:repeating-linear-gradient(90deg,transparent 0 9.5%,color-mix(in srgb,var(--line) 80%,transparent) 9.5% 10%);border-radius:8px}
+.frlane{position:relative;height:36px;border-bottom:1.5px dashed var(--line)}
+.frrun{position:absolute;top:4px;transition:left .6s}
+.frrun .frava{width:30px;height:30px}
+.frfin{position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:22px}
+.frbks{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.frbk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:8px 10px;font-size:13.5px}
+.frbk b{width:100%}
+.frbk span{display:inline-flex;gap:4px;align-items:center}
+.frmyq{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto}
+.frmyq button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 10px;font-family:Lora,serif;font-style:italic;color:var(--ink)}
+.frcol{width:38px;padding:0;border:2px solid var(--line)}
+.frcol.on{border-color:var(--ink)}
+.frpo{display:flex;flex-direction:column;gap:6px}
+.frnote summary{font-weight:800;cursor:pointer}
+.seg.mini button{min-height:36px;font-size:13px}
+.frrec[hidden],.frbar[hidden],.frpanel[hidden]{display:none}
+.frchart{max-height:210px}
+.frhead h1{font-size:clamp(24px,6vw,40px)}
+.frm .btn{white-space:nowrap}
+@media(max-width:430px){.frbar>button{width:40px;height:40px;font-size:18px}.frbar{gap:4px}.frmsgs{height:calc(100dvh - 360px)}}

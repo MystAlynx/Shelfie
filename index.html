@@ -378,13 +378,159 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 .kans summary::-webkit-details-marker{display:none}
 .kans summary::after{content:'›';float:right;color:var(--mut);transition:transform .2s}
 .kans[open] summary::after{transform:rotate(90deg)}
+
+/* ---------- Друзья: клубы ---------- */
+.frbadge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#e5484d;color:#fff;font:800 11px/1 Nunito,sans-serif;font-style:normal;writing-mode:horizontal-tb}
+.tab .frbadge{margin-top:4px}
+.frtoast{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 10px);z-index:120;max-width:min(92vw,440px);display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:0 8px 28px rgba(0,0,0,.18);font-size:14px;animation:frdrop .25s ease-out}
+.frtoast b{font-size:13px}
+@keyframes frdrop{from{transform:translate(-50%,-20px);opacity:0}}
+.frjhint{background:color-mix(in srgb,var(--btn) 12%,var(--card));border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:14px;text-align:left}
+.frwarn{border-color:#e5a34d}
+.frintro .frlist{padding-left:4px;list-style:none;margin:8px 0}
+.frintro .frlist li{margin:6px 0}
+.frclub{display:flex;gap:12px;align-items:center;width:100%;text-align:left;color:var(--ink)}
+.frclub .grow{display:flex;flex-direction:column;gap:3px;min-width:0}
+.frclub .frlast{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fremo{font-size:36px;line-height:1}
+.frmembers{display:flex;gap:2px}
+.frava{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:color-mix(in srgb,var(--fc) 18%,var(--card));border:2px solid var(--fc);font-size:19px;overflow:hidden;flex:none}
+.frava img{width:100%;height:100%;object-fit:cover}
+.frava.sm{width:24px;height:24px;font-size:13px;border-width:1.5px}
+.frava.lg{width:72px;height:72px;font-size:40px;border-width:3px}
+.frhead{align-items:center}
+.frhead h1{flex:1}
+.frback{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;font:800 14px Nunito,sans-serif;min-height:36px;padding:0 12px;margin-right:10px;color:var(--acc)}
+.frwho{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;margin-top:4px}
+.frmem{display:flex;gap:6px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px 4px 4px;flex:none;color:var(--ink);text-align:left}
+.frmem span{display:flex;flex-direction:column;line-height:1.15}
+.frmem small{color:var(--mut);font-size:12px}
+.frchat{display:flex;flex-direction:column;gap:6px}
+.frmsgs{height:calc(100dvh - 330px);min-height:280px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--line);border-radius:18px;padding:10px 10px 14px;overscroll-behavior:contain}
+.frempty{text-align:center;color:var(--mut);margin:40px 16px}
+.frsys{text-align:center;color:var(--mut);font-size:12.5px;margin:10px 0}
+.frmh{display:flex;gap:6px;align-items:center;margin:12px 0 3px;font-size:13px;flex-wrap:wrap}
+.frmh.me{justify-content:flex-end}
+.frnow{color:var(--mut);font-size:12px}
+.frt{color:var(--mut);font-size:11px;margin-left:auto}
+.frmh.me .frt{margin-left:6px}
+.frm{display:flex;flex-direction:column;align-items:flex-start;margin:2px 0}
+.frm.me{align-items:flex-end}
+.frbub{max-width:84%;background:var(--bg);border:1px solid var(--line);border-radius:6px 18px 18px 18px;padding:8px 12px;cursor:pointer;-webkit-user-select:none;user-select:none;overflow-wrap:anywhere}
+.frm.me .frbub{background:color-mix(in srgb,var(--btn) 16%,var(--card));border-color:color-mix(in srgb,var(--btn) 30%,var(--line));border-radius:18px 6px 18px 18px}
+.frm.plain .frbub{background:none;border:0;padding:0}
+.frtx{white-space:normal;line-height:1.4}
+.frtx.big{font-size:44px;line-height:1.1}
+.frtx a{color:var(--acc)}
+.frbook{font-size:11.5px;color:var(--mut);margin-top:4px}
+.frre{font-size:12.5px;border-left:3px solid var(--acc);padding:2px 8px;margin-bottom:6px;color:var(--mut);max-height:3em;overflow:hidden}
+.frsp{position:relative;min-width:200px}
+.frspin{filter:blur(9px);opacity:.6;pointer-events:none;min-height:40px}
+.frspl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:13.5px}
+.frspl small{font-weight:400;color:var(--mut)}
+.frrx{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+.frrx button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:1px 8px;font-size:14px;min-height:26px;color:var(--ink)}
+.frrx button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card))}
+.frstk{width:120px;height:120px;object-fit:contain;display:block}
+.frimg{border:0;padding:0;background:none;display:block}
+.frimg img{display:block;max-width:min(260px,100%);width:260px;border-radius:12px;background:var(--line);object-fit:cover}
+.frvoice{display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--ink);padding:2px 0;min-width:190px}
+.frpl{width:36px;height:36px;border-radius:50%;background:var(--btn);color:var(--btnink);display:inline-flex;align-items:center;justify-content:center;opacity:.55;font-size:15px}
+.frpl.ok{opacity:1}
+.frwave{display:flex;gap:2px;align-items:center;flex:1;height:26px}
+.frwave i{display:block;width:3px;border-radius:2px;background:color-mix(in srgb,var(--acc) 55%,transparent)}
+.frwave i:nth-child(3n){height:60%}.frwave i:nth-child(3n+1){height:35%}.frwave i:nth-child(3n+2){height:85%}.frwave i:nth-child(5n){height:45%}
+.frvoice.on .frwave i{animation:frw .9s ease-in-out infinite alternate}
+.frvoice.on .frwave i:nth-child(2n){animation-delay:.3s}
+@keyframes frw{to{transform:scaleY(.4)}}
+.frfile{display:flex;gap:10px;align-items:center;min-width:200px}
+.frfile small{display:block;color:var(--mut)}
+.frfi{font-size:30px}
+.frquote{background:var(--qc);color:#2b2b2b;border-radius:14px;padding:14px 16px;font-family:Lora,serif;font-style:italic;min-width:200px}
+.frquote p{margin:0 0 8px;line-height:1.45}
+.frquote footer{font:700 12.5px Nunito,sans-serif;font-style:normal;color:#555}
+.frpoll{display:flex;flex-direction:column;gap:6px;min-width:230px}
+.frpoll button{position:relative;display:flex;align-items:center;gap:8px;text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:linear-gradient(90deg,color-mix(in srgb,var(--btn) 22%,transparent) var(--f),transparent var(--f)),var(--card);color:var(--ink);font-weight:600}
+.frpoll button span{flex:1}
+.frpoll button small{color:var(--mut);font-size:11px;font-weight:400}
+.frpoll button em{font-style:normal;font-weight:800;font-size:13px}
+.frpoll button.on{border-color:var(--btn)}
+.frgoal,.frnudge{display:flex;flex-direction:column;gap:2px}
+.frgoal small,.frnudge span{color:var(--mut);font-size:12.5px}
+.frcomp{display:flex;flex-direction:column;gap:6px}
+.frreply{display:flex;align-items:center;gap:8px;font-size:13px;background:var(--card);border-left:3px solid var(--acc);border-radius:8px;padding:6px 10px;color:var(--mut)}
+.frreply button{margin-left:auto;border:0;background:none;font-size:20px;color:var(--mut)}
+.frtags{display:flex;gap:6px;overflow-x:auto;align-items:center;padding-bottom:2px}
+.frtags .chip{flex:none;min-height:32px;font-size:13px}
+.frtags .mut{flex:none;font-size:13px}
+.frbar{display:flex;gap:6px;align-items:flex-end}
+.frbar>button{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:20px;color:var(--ink);display:flex;align-items:center;justify-content:center}
+.frbar .frsend{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.frbar textarea{flex:1;min-height:44px;max-height:140px;resize:none;border-radius:22px;padding:11px 14px;margin:0;line-height:1.3;font-size:16px}
+.frrec{display:flex;gap:8px;align-items:center;border:1.5px solid #e5484d;border-radius:22px;padding:6px 6px 6px 14px;background:var(--card)}
+.frdot{width:12px;height:12px;border-radius:50%;background:#e5484d;animation:frblink 1s infinite}
+@keyframes frblink{50%{opacity:.25}}
+.frhint{font-size:12px;color:var(--mut);margin:0}
+.frpanel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;max-height:300px;overflow-y:auto}
+.fremo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:2px}
+.fremo-grid button{border:0;background:none;font-size:26px;height:44px;border-radius:10px}
+.frstk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px}
+.frstk-grid button,.frstkadd{border:0;background:none;padding:4px;border-radius:12px;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.frstk-grid img{width:100%;height:100%;object-fit:contain}
+.frstkadd{flex-direction:column;border:2px dashed var(--line);font-size:26px;color:var(--mut);cursor:pointer}
+.frstkadd small{font-size:12px}
+.frattach{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.frattach>*{display:flex;flex-direction:column;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:14px 6px;font-size:30px;cursor:pointer;color:var(--ink)}
+.frattach span{font-size:13px;font-weight:700;text-align:center}
+.frreact{display:flex;justify-content:space-around;margin:26px 0 12px;flex-wrap:wrap}
+.frreact button{border:0;background:none;font-size:34px;border-radius:14px;padding:4px 6px}
+.frreact button.on{background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.fracts{display:flex;flex-direction:column;gap:6px}
+.fracts button{border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:46px;text-align:left;padding:0 14px;font-weight:700;color:var(--ink)}
+.frrace{display:grid;grid-template-columns:minmax(90px,34%) 1fr auto;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.frrn{display:flex;gap:5px;align-items:center;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frbar2{height:10px;border-radius:5px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden}
+.frbar2 i{display:block;height:100%;border-radius:5px;transition:width .4s}
+.frrace small{font-size:12px;text-align:right;min-width:48px}
+.frbookc.cur{border-color:var(--btn);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--btn) 40%,transparent)}
+.frcur{font-size:13px;font-weight:700;color:var(--acc);margin-top:2px}
+.frraces{margin-top:10px}
+.frpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-bottom:10px}
+.frpick button{border:0;background:none;display:flex;flex-direction:column;gap:3px;align-items:center;text-align:center;font-size:12.5px;font-weight:700;color:var(--ink)}
+.frpick .cover{width:80px;height:118px}
+.frcode{font:800 34px/1 Nunito,monospace;letter-spacing:6px;text-align:center;margin:18px 0 6px;color:var(--acc)}
+.frchart{width:100%;height:auto;display:block}
+.frchart text{font-size:9px;fill:var(--mut)}
+.frleg{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin-top:6px}
+.frleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+.frtrack{position:relative;padding:4px 30px 4px 0;background:repeating-linear-gradient(90deg,transparent 0 9.5%,color-mix(in srgb,var(--line) 80%,transparent) 9.5% 10%);border-radius:8px}
+.frlane{position:relative;height:36px;border-bottom:1.5px dashed var(--line)}
+.frrun{position:absolute;top:4px;transition:left .6s}
+.frrun .frava{width:30px;height:30px}
+.frfin{position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:22px}
+.frbks{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.frbk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:8px 10px;font-size:13.5px}
+.frbk b{width:100%}
+.frbk span{display:inline-flex;gap:4px;align-items:center}
+.frmyq{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto}
+.frmyq button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 10px;font-family:Lora,serif;font-style:italic;color:var(--ink)}
+.frcol{width:38px;padding:0;border:2px solid var(--line)}
+.frcol.on{border-color:var(--ink)}
+.frpo{display:flex;flex-direction:column;gap:6px}
+.frnote summary{font-weight:800;cursor:pointer}
+.seg.mini button{min-height:36px;font-size:13px}
+.frrec[hidden],.frbar[hidden],.frpanel[hidden]{display:none}
+.frchart{max-height:210px}
+.frhead h1{font-size:clamp(24px,6vw,40px)}
+.frm .btn{white-space:nowrap}
+@media(max-width:430px){.frbar>button{width:40px;height:40px;font-size:18px}.frbar{gap:4px}.frmsgs{height:calc(100dvh - 360px)}}
 </style>
 </head>
 <body>
 <div class="book" id="book"><main class="page" id="app"><p class="mut">Открываю дневник…</p></main><nav class="tabs" id="nav"></nav></div><button class="tglob" id="tglob" hidden></button>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
-<script src="fb.js?v=20261205200630"></script>
-<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.2 · 05.12 20:06";</script>
+<script src="fb.js?v=20261205205614"></script>
+<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.3 · 05.12 20:56";</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -549,7 +695,7 @@ const calHTML=()=>{
 const ring=(v,max,label,f)=>`<div class="goal">${gauge(max?v/max:0,92)}<div><h3>${label}</h3><div class="mut">${f?f(v):v} из ${max?(f?f(max):max):'—'}</div></div></div>`;
 
 // ---------- разделы ----------
-const ADULT_TABS=[['read','Читаю',[['today','Сегодня'],['cal','Календарь'],['stats','Аналитика']]],['shelf','Полка',[['reading','Читаю'],['want','Хочу'],['done','Прочитано'],['dropped','Бросил(а)'],['series','Серии']]],['goals','Цели',[['month','Мои цели'],['year','Год'],['review','Обзор'],['chal','Вызовы'],['kids','Дети']]],['quotes','Любимое',[['q','Цитаты'],['notes','Заметки'],['books','Книги'],['authors','Авторы']]],['cat','Каталог',[['free','📖 Читать'],['search','Поиск'],['genres','Жанры'],['top','Популярное'],['foryou','Для вас']]],['me','Профиль',[]]];
+const ADULT_TABS=[['read','Читаю',[['today','Сегодня'],['cal','Календарь'],['stats','Аналитика']]],['shelf','Полка',[['reading','Читаю'],['want','Хочу'],['done','Прочитано'],['dropped','Бросил(а)'],['series','Серии']]],['goals','Цели',[['month','Мои цели'],['year','Год'],['review','Обзор'],['chal','Вызовы'],['kids','Дети']]],['quotes','Любимое',[['q','Цитаты'],['notes','Заметки'],['books','Книги'],['authors','Авторы']]],['cat','Каталог',[['free','📖 Читать'],['search','Поиск'],['genres','Жанры'],['top','Популярное'],['foryou','Для вас']]],['friends','Друзья',[]],['me','Профиль',[]]];
 const pring=v=>`<span class="ring" style="--v:${v}"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="rb"/><circle cx="22" cy="22" r="18" class="rf" pathLength="100" style="stroke-dasharray:${v} 100"/></svg><b>${v}%</b></span>`;
 const kidFav=()=>kid()&&['8–10','11–12','13–14'].includes(me().age);
 const KID_TABS0=[['read','Читаю',[['today','Сегодня'],['cal','Календарь'],['tech','Техника']]],['books','Мои книжки',[['reading','Читаю'],['done','Прочитано'],['want','Хочу прочитать'],['summer','☀️ Летом']]],['prize','Награды',[]],['fav','Любимое',[['q','Цитаты'],['notes','Заметки']]],['cat','Библиотека',[['free','📖 Читать'],['age','По возрасту'],['search','Поиск']]],['me','Профиль',[]]];
@@ -966,14 +1112,14 @@ function goalProg(g){
  const [a,b]=periodRange(g),inR=d=>d&&d>=a&&d<=b,L=myLogs().filter(l=>inR(l.date)),D=myBooks().filter(x=>x.status==='done'&&inR(x.finished));
  const gl=norm(g.genre||''),genreOk=x=>{const c=x.cat&&ITEMS[x.cat];return norm(x.genre).includes(gl)||(c&&(c.genres||[]).some(id=>norm(AG[id]).includes(gl)))||(c&&norm(c.genre).includes(gl))};
  let v=0;
- if(g.m==='books')v=D.length;else if(g.m==='pages')v=L.reduce((s,l)=>s+l.pages,0);else if(g.m==='minutes')v=L.reduce((s,l)=>s+l.minutes,0);else if(g.m==='days')v=new Set(L.filter(l=>l.minutes||l.pages).map(l=>l.date)).size;
+ if(g.m==='cbook'){const x=myBooks().find(y=>frMatch(g.bk,y));v=x?frPctF(x):0}else if(g.m==='books')v=D.length;else if(g.m==='pages')v=L.reduce((s,l)=>s+l.pages,0);else if(g.m==='minutes')v=L.reduce((s,l)=>s+l.minutes,0);else if(g.m==='days')v=new Set(L.filter(l=>l.minutes||l.pages).map(l=>l.date)).size;
  else if(g.m==='genre')v=D.filter(genreOk).length;else if(g.m==='author')v=D.filter(x=>norm(x.author).includes(norm(g.author||''))).length;
  else if(g.m==='series'){const o={};myBooks().filter(x=>x.series).forEach(x=>(o[x.series]=o[x.series]||[]).push(x));v=Object.values(o).filter(B=>{const tot=Math.max(B.length,...B.map(x=>x.sno||0),(B.find(x=>x.stot)||{}).stot||0);const dn=B.filter(x=>x.status==='done');return dn.length>=tot&&dn.some(x=>inR(x.finished))}).length}
  return {v,a,b};
 }
 const gTitle=g=>g.title||((GMET.find(x=>x[0]===g.m)||[])[2]+': '+(g.m==='minutes'?fmtMin(g.n):g.n)+(g.rep?' '+{day:'в день',week:'в неделю',month:'в месяц',year:'в год'}[g.rep]:'')+(g.m==='genre'&&g.genre?' · '+g.genre:'')+(g.m==='author'&&g.author?' · '+g.author:''));
 function goalCard(g){
- const {v,a,b}=goalProg(g),f=Math.min(1,g.n?v/g.n:0),done=v>=g.n,td=today(),left=Math.round((new Date(b+'T12:00')-new Date(td+'T12:00'))/864e5)+1,met=GMET.find(x=>x[0]===g.m)||GMET[0],over=!done&&td>b;
+ const {v,a,b}=goalProg(g),f=Math.min(1,g.n?v/g.n:0),done=v>=g.n,td=today(),left=Math.round((new Date(b+'T12:00')-new Date(td+'T12:00'))/864e5)+1,met=GMET.find(x=>x[0]===g.m)||(g.m==='cbook'?['cbook','📖','Книга','%']:GMET[0]),over=!done&&td>b;
  const per=!done&&left>1&&['pages','minutes','books'].includes(g.m)&&(g.m!=='books'||left>=14)?(g.n-v)/left:0,fv=x=>g.m==='minutes'?fmtMin(x):x+' '+met[3];
  const when=g.rep?{day:'сегодня',week:'на этой неделе',month:'в этом месяце',year:'в этом году'}[g.rep]+(g.rep!=='day'?' · до '+dm(b):''):over?'срок прошёл '+dm(b):a>td?'начнётся '+dm(a):'осталось '+left+' дн. · до '+dm(b);
  return `<div class="card goalc ${done?'ok':''} ${window.__gflash===g.id?'flash':''}" id="g_${g.id}"><div class="row" style="align-items:center;gap:12px">${gauge(f,74)}<div class="grow"><div class="row"><b class="grow">${done?'🏆 ':met[1]+' '}${esc(gTitle(g))}</b><button class="linkbtn" data-gedit="${g.id}">изменить</button></div>
@@ -1121,9 +1267,9 @@ function render(){
  applyLook();
  if(!TABS().some(t=>t[0]===tab))tab='read';
  const top=`<div class="top"><button class="who" data-go="me">${avaHTML(me())}${esc(me().name)}</button><span class="brand"><img src="icon-64.png" alt="">shelfie</span></div>`;
- const V=kid()?{read:vKidRead,books:vKidBooks,prize:vKidPrize,fav:vFav,cat:vCat,me:vProfile}:{read:vRead,shelf:vShelf,goals:vGoals,quotes:vFav,cat:vCat,me:vProfile};
+ const V=kid()?{read:vKidRead,books:vKidBooks,prize:vKidPrize,fav:vFav,cat:vCat,me:vProfile}:{read:vRead,shelf:vShelf,goals:vGoals,quotes:vFav,cat:vCat,friends:vFriends,me:vProfile};
  $('#app').innerHTML=top+V[tab]();try{applyIll2()}catch(e){console.log('ill',e)}setTimeout(tglob,0);
- $('#nav').innerHTML=TABS().map(([k,t],i)=>`<button class="tab ${tab===k?'on':''} ${i>=3?'hi':''}" style="--tc:linear-gradient(180deg,color-mix(in srgb,var(--btn) ${12+i*7}%,var(--bg)),color-mix(in srgb,var(--btn) ${19+i*7}%,var(--bg)))" data-go="${k}">${t}</button>`).join('');
+ $('#nav').innerHTML=TABS().map(([k,t],i)=>`<button class="tab ${tab===k?'on':''} ${i>=3?'hi':''}" style="--tc:linear-gradient(180deg,color-mix(in srgb,var(--btn) ${12+i*7}%,var(--bg)),color-mix(in srgb,var(--btn) ${19+i*7}%,var(--bg)))" data-go="${k}">${t}${k==='friends'?frBadge():''}</button>`).join('');
 }
 
 const openSheet=h=>{$('#panel').innerHTML='<button class="x" data-close aria-label="Закрыть">×</button>'+h;$('#sheet').classList.add('open')};
@@ -1133,7 +1279,7 @@ function bookSheet(id){
  const b=S.books.find(x=>x.id===id);if(!b)return;
  const st=[['want','Хочу'],['reading','Читаю'],['done','Прочитано'],['dropped','Бросил(а)']],rv=b.review||{};
  openSheet(`<div class="row" style="align-items:flex-start;margin-top:8px">${coverHTML(b,'lg')}<div class="grow"><h2>${esc(b.title)}</h2><div class="mut">${esc(b.author)}${b.genre?' · '+esc(b.genre):''}</div><div class="mut">${{paper:'Бумажная',ebook:'Электронная',audio:'Аудиокнига'}[b.format]} · ${b.pages} ${unit(b)}</div><label for="cv">Своя обложка (фото)</label><input id="cv" type="file" accept="image/*" data-cover="${b.id}"></div></div>
- ${rdBookCard(b)}<div class="seg" style="margin:16px 0">${st.map(([k,t])=>`<button class="${b.status===k?'on':''}" data-status="${k}" data-b="${b.id}">${t}</button>`).join('')}</div>
+ ${rdBookCard(b)}${frBookCard(b)}<div class="seg" style="margin:16px 0">${st.map(([k,t])=>`<button class="${b.status===k?'on':''}" data-status="${k}" data-b="${b.id}">${t}</button>`).join('')}</div>
  ${b.status==='dropped'?`<label for="dr">Почему бросил(а)?</label><input id="dr" value="${esc(b.dropReason||'')}" data-drop="${b.id}">`:''}
  <div class="card"><div class="row"><h3 class="grow">Прогресс</h3><b>${pct(b)}%</b></div><div class="bar" style="margin:10px 0"><i style="width:${pct(b)}%"></i></div><div class="row"><input id="pg" type="number" inputmode="numeric" value="${b.page}" aria-label="Где я сейчас"><span class="mut" style="white-space:nowrap">из</span><input id="tp" type="number" inputmode="numeric" value="${b.pages}" aria-label="Всего" style="max-width:84px"><span class="mut">${unit(b)}</span><button class="btn small" data-setpage="${b.id}">OK</button></div>
  ${kid()?`<button class="btn full" style="margin-top:12px" data-timer="${b.id}">▶ Читать — включить таймер</button><button class="btn ghost full" style="margin-top:8px" data-quiz="${b.id}">Вопросы после книжки 🎉</button>`:`<button class="btn full" style="margin-top:12px" data-timer="${b.id}">▶ Читаю — включить таймер</button>`}</div>
@@ -1355,7 +1501,7 @@ document.addEventListener('click',e=>{
  if(d.nfcheck!==undefined){t.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('on'));t.classList.add('on');return}
  if('nfsave' in d){const n=NF(),c=document.querySelector('[data-nfcheck].on');n.dailyOn=$('#nfon').checked;n.daily=$('#nftime').value||n.daily;if(c)n.check=+c.dataset.nfcheck;save();t.textContent='Сохранено ✓';return}
  if('gnew' in d)return goalSheet();
- if(d.gedit)return goalSheet(d.gedit);
+ if(d.gedit){const gg=myGoals().find(x=>x.id===d.gedit);if(gg&&gg.club)return frGoalInfo(gg);return goalSheet(d.gedit)}
  if(d.gm){gRead();const was=gDraft.m;gDraft.m=d.gm;if((was==='minutes')!==(d.gm==='minutes'))gDraft.n=d.gm==='minutes'?60:5;return goalSheet(null,true)}
  if(d.gper){gRead();gDraft.per=d.gper;if(d.gper==='custom'&&gDraft.from===gDraft.to)gDraft.to=addDays(gDraft.from,29);return goalSheet(null,true)}
  if(d.ghow){gRead();gDraft.how=d.ghow;return goalSheet(null,true)}
@@ -2021,6 +2167,459 @@ const EMO={"2️⃣": "32-fe0f-20e3", "2⃣": "32-fe0f-20e3", "3️⃣": "33-fe0
  // WebP есть почти везде (iOS 14+); если нет — остаются системные эмодзи
  const t=new Image();t.onload=()=>{if(t.width>0){if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}};t.src='data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA';
 })();
+
+// ---------- ДРУЗЬЯ: читательские клубы ----------
+// Данные клуба — в Firestore: clubs/{c} (название, участники, книги, цели), clubs/{c}/msgs (чат),
+// clubs/{c}/prog/{uid} (прогресс участника, собирается из его личных книг и записей), clubs/{c}/blobs (фото, голос, файлы кусками),
+// clubs/{c}/stk (свои стикеры), invites/{код} (приглашение). Книги клуба = обычные личные книги (без дублей).
+const FR={uid:null,clubs:{},msgs:{},prog:{},stk:{},un:{},cur:null,view:'chat',tag:{},reply:null,open:{},rec:null,blob:{},loading:{},lastPub:{},first:{},chP:7,chM:'m',panel:'',pendingJoin:null,err:null,boot:Date.now()};
+let FRSEEN={};
+const FR_LIMIT=5*1024*1024,FR_CHUNK=900000;
+const FR_COL=['#e07a5f','#3d8b7d','#8e6bbf','#d4a017','#4a7fc1','#c2577a','#6a994e','#b5651d'];
+const FR_EMO=['📚','🍵','🌙','🌸','🦉','🔥','🍷','🎄','☕','🌿','✨','🐈'];
+const FR_REACT=['❤️','😂','😮','😢','👍','🔥','🤯','🙈'];
+const frFS=()=>window.SFB&&window.SFB.fs?window.SFB.fs():null;
+const frRef=(...p)=>frFS().doc(frFS().db,...p);
+const frCol=(...p)=>frFS().collection(frFS().db,...p);
+const frCode=n=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(n));return [...r].map(x=>A[x%A.length]).join('')};
+const frUser=()=>{try{return CU}catch(e){return null}};
+const frClub=c=>FR.clubs[c];
+const frMember=(c,u)=>{const C=frClub(c);return (C&&C.mi&&C.mi[u])||{n:'Друг',a:'🙂'}};
+const frName=(c,u)=>u===FR.uid?'Я':(frMember(c,u).n||'Друг');
+const frCol8=(c,u)=>{const C=frClub(c);const i=C?Math.max(0,(C.members||[]).indexOf(u)):0;return FR_COL[i%FR_COL.length]};
+const frAva=(c,u,cls='')=>{const m=frMember(c,u),P=(FR.prog[c]||{})[u]||{},ph=m.ph||P.ph,a=m.a||P.a||'🙂';return `<span class="frava ${cls}" style="--fc:${frCol8(c,u)}">${ph?`<img alt="" src="${esc(ph)}">`:esc(a)}</span>`};
+const frTime=t=>{const d=new Date(t),td=new Date();const hm=pad(d.getHours())+':'+pad(d.getMinutes());if(d.toDateString()===td.toDateString())return hm;const y=new Date();y.setDate(y.getDate()-1);if(d.toDateString()===y.toDateString())return 'вчера '+hm;return pad(d.getDate())+'.'+pad(d.getMonth()+1)+' '+hm};
+const frSize=n=>n>1048576?(n/1048576).toFixed(1).replace('.',',')+' МБ':Math.max(1,Math.round(n/1024))+' КБ';
+const frPid=c=>{const C=frClub(c),m=C&&C.mi&&C.mi[FR.uid];const p=m&&S.profiles.find(x=>x.id===m.pid&&x.kind!=='child');return (p||S.profiles.find(x=>x.kind!=='child')||me()).id};
+// одна и та же книга: встроенная (lib), из каталога (cat) или по названию
+const frMatch=(cb,b)=>!!(cb&&b&&((cb.lib&&b.lib===cb.lib)||(cb.cat&&b.cat===cb.cat)||norm(b.title)===norm(cb.t)));
+const frMyBook=(c,cb)=>cb&&S.books.find(b=>b.profile===frPid(c)&&frMatch(cb,b));
+const frCB=(c,k)=>((frClub(c)||{}).books||[]).find(x=>x.k===k);
+const frPctF=b=>b?(b.status==='done'?100:b.pages?Math.min(100,Math.round(b.page/b.pages*1000)/10):0):0;
+const frMyPct=(c,k)=>frPctF(frMyBook(c,frCB(c,k)));
+const frMi=()=>{const p=me(),ph=p.photo&&p.photo.length<60000?p.photo:'';return {n:p.name,a:ph?'':(p.ava||'🙂'),ph,pid:p.id,j:Date.now()}};
+const frUnread=c=>(FR.msgs[c]||[]).filter(m=>m.u!==FR.uid&&m.t>(FRSEEN[c]||0)&&m.ty!=='sys').length;
+const frUnreadAll=()=>Object.keys(FR.clubs).reduce((s,c)=>s+frUnread(c),0);
+const frBadge=()=>{const n=FR.uid?frUnreadAll():0;return n?`<i class="frbadge">${n>99?'99+':n}</i>`:''};
+function frSeen(c){const L=FR.msgs[c]||[];const t=L.length?L[L.length-1].t:0;if(t>(FRSEEN[c]||0)){FRSEEN[c]=t;try{localStorage.setItem('fr_seen_'+FR.uid,JSON.stringify(FRSEEN))}catch(e){}frNav()}}
+function frNav(){const b=document.querySelector('#nav [data-go="friends"]');if(!b)return;const o=b.querySelector('.frbadge');if(o)o.remove();const n=frBadge();if(n)b.insertAdjacentHTML('beforeend',n)}
+function frToast(html,c){let t=$('#frtoast');if(t)t.remove();t=document.createElement('button');t.id='frtoast';t.className='frtoast';t.innerHTML=html;if(c)t.dataset.fr='openclub',t.dataset.c=c;document.body.appendChild(t);setTimeout(()=>{if(t.isConnected)t.remove()},6500)}
+const frBusy=m=>frToast('<span>'+esc(m)+'</span>');
+
+// ---------- подключение к облаку ----------
+function frStop(){Object.values(FR.un).forEach(f=>{try{f()}catch(e){}});FR.un={};FR.clubs={};FR.msgs={};FR.prog={};FR.stk={};FR.uid=null;FR.cur=null}
+function frStart(u){const F=frFS();if(!F)return;FR.uid=u;try{FRSEEN=JSON.parse(localStorage.getItem('fr_seen_'+u)||'{}')}catch(e){FRSEEN={}}
+ FR.un.clubs=F.onSnapshot(F.query(frCol('clubs'),F.where('members','array-contains',u)),s=>{FR.err=null;const ids=new Set();
+  s.docs.forEach(d=>{ids.add(d.id);FR.clubs[d.id]={id:d.id,...d.data()};if(!FR.un['m_'+d.id])frSub(d.id)});
+  Object.keys(FR.clubs).forEach(c=>{if(!ids.has(c)){delete FR.clubs[c];['m_','p_','s_'].forEach(k=>{if(FR.un[k+c]){FR.un[k+c]();delete FR.un[k+c]}});if(FR.cur===c)FR.cur=null}});
+  frMirror();frRefresh();if(FR.pendingJoin)frJoinAsk()},e=>{FR.err=e&&e.code;console.log('clubs',e);frRefresh()})}
+function frSub(c){const F=frFS();FR.first[c]=true;
+ FR.un['m_'+c]=F.onSnapshot(F.query(frCol('clubs',c,'msgs'),F.orderBy('t'),F.limitToLast(250)),s=>{
+  const first=FR.first[c];FR.first[c]=false;FR.msgs[c]=s.docs.map(d=>({id:d.id,...d.data()}));
+  if(!first)s.docChanges().forEach(ch=>{if(ch.type==='added'&&!ch.doc.metadata.hasPendingWrites)frIncoming(c,{id:ch.doc.id,...ch.doc.data()})});
+  frRefresh(c)},e=>console.log('msgs',e));
+ FR.un['p_'+c]=F.onSnapshot(frCol('clubs',c,'prog'),s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());FR.prog[c]=o;frRefresh(c,1)},e=>console.log('prog',e));
+ FR.un['s_'+c]=F.onSnapshot(frCol('clubs',c,'stk'),s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());FR.stk[c]=o},e=>console.log('stk',e))}
+function frIncoming(c,m){if(m.u===FR.uid||m.ty==='sys'||Date.now()-m.t>36e5)return;const C=frClub(c);if(!C)return;
+ const who=frMember(c,m.u).n||'Друг',forMe=m.to===FR.uid||m.to==='all'||(m.g&&(m.g.who===FR.uid||m.g.who==='all'));
+ const txt=m.ty==='nudge'?`👋 ${who} зовёт ${m.to==='all'?'всех':'тебя'} почитать!`:m.ty==='goal'?`🎯 ${who}: новая цель${forMe?' для тебя':''} — ${m.g.title}`:m.ty==='voice'?`🎤 ${who}: голосовое`:m.ty==='img'?`📷 ${who}: фото`:m.ty==='stk'?`${who}: стикер`:m.ty==='file'?`📎 ${who}: ${m.bl&&m.bl.name||'файл'}`:m.ty==='poll'?`📊 ${who}: опрос`:m.ty==='quote'?`💬 ${who}: цитата`:`${who}: ${String(m.tx||'').slice(0,80)}`;
+ const looking=tab==='friends'&&FR.cur===c&&FR.view==='chat'&&!document.hidden;
+ if(document.hidden&&window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification((C.emo||'📚')+' '+(C.name||'Клуб'),{body:frSpoilerSafe(c,m,txt),tag:'club-'+c,icon:'icon-192.png',badge:'icon-64.png',data:{url:location.pathname+'#club='+c}})).catch(()=>{});
+ else if(!looking&&!kid())frToast(`<b>${esc(C.emo||'📚')} ${esc(C.name||'')}</b><span>${esc(frSpoilerSafe(c,m,txt))}</span>`,c);
+ try{if(navigator.setAppBadge)navigator.setAppBadge(frUnreadAll()).catch(()=>{})}catch(e){}}
+const frSpoilerSafe=(c,m,txt)=>m.k&&m.at&&frMyPct(c,m.k)<m.at.p?`${frMember(c,m.u).n||'Друг'}: 🙈 сообщение со стр. ${m.at.pg||'?'} — откроется, когда дочитаешь`:txt;
+function frRefresh(c,progOnly){frNav();if(tab!=='friends'||!S||kid())return;const sh=$('#sheet');
+ if(FR.cur&&FR.view==='chat'&&$('#frmsgs')){if(!c||c===FR.cur){frDrawMsgs();frSeen(FR.cur)}return}
+ const a=document.activeElement;if((sh&&sh.classList.contains('open'))||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))return;
+ if(progOnly&&FR.view==='chat')return;const y=scrollY;render();scrollTo(0,y)}
+setInterval(()=>{const u=frUser(),id=u&&u.uid||null;if(id!==FR.uid){frStop();if(id&&window.SFB&&window.SFB.fs)frStart(id);if(tab==='friends'&&S)render()}
+ if(FR.pendingJoin&&!id){const a=$('#auth');if(a&&!a.hidden&&!$('#frjhint')){const bx=a.querySelector('.abox');if(bx)bx.insertAdjacentHTML('afterbegin',`<div id="frjhint" class="frjhint">🤝 Вас пригласили в читательский клуб.<br>Войдите, и вы сразу вступите.<br><span class="mut">Если Shelfie уже стоит у вас на главном экране, откройте его: «Друзья» → «Вступить по коду» → <b>${esc(FR.pendingJoin)}</b></span></div>`)}}},1500);
+setInterval(()=>{if(FR.uid&&S&&!document.hidden)frPublish()},5000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&FR.uid&&S){frPublish();try{if(navigator.setAppBadge)navigator.setAppBadge(frUnreadAll()).catch(()=>{})}catch(e){}}});
+(()=>{const m=location.hash.match(/join=([A-Za-z0-9]{6,12})/);if(m){FR.pendingJoin=m[1].toUpperCase();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+ const k=location.hash.match(/club=([A-Za-z0-9]+)/);if(k){FR.openAfter=k[1];try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}})();
+if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.club&&FR.clubs[d.club]){FR.cur=d.club;FR.view='chat';tab='friends';closeSheet();render()}});
+
+// ---------- мой прогресс для клубов (из личных книг и записей) ----------
+function frPublish(){const F=frFS();if(!F)return;Object.keys(FR.clubs).forEach(c=>{try{
+ const C=frClub(c),pid=frPid(c),p=S.profiles.find(x=>x.id===pid)||me(),L=S.logs.filter(l=>l.profile===pid),B=S.books.filter(b=>b.profile===pid);
+ const days={},d0=new Date();d0.setDate(d0.getDate()-34);const from=ymd(d0);L.forEach(l=>{if(l.date>=from){const x=days[l.date]=days[l.date]||[0,0];x[0]+=l.minutes||0;x[1]+=l.pages||0}});
+ const books={};(C.books||[]).forEach(cb=>{const b=B.find(x=>frMatch(cb,x));if(b){const rv=b.review||{},sc=['story','world','chars','style'].map(k=>rv[k]).filter(Boolean);books[cb.k]={pg:b.page||0,tot:b.pages||0,p:frPctF(b),st:b.status,rt:sc.length?Math.round(sc.reduce((a,v)=>a+v,0)/sc.length*10)/10:0,fin:b.finished||''}}});
+ const lastLog={};L.forEach(l=>{if(!lastLog[l.book]||l.date>lastLog[l.book])lastLog[l.book]=l.date});
+ const R=B.filter(b=>b.status==='reading').sort((a,b)=>String(lastLog[b.id]||b.started||'').localeCompare(String(lastLog[a.id]||a.started||'')));
+ const ccb=C.cur&&(C.books||[]).find(x=>x.k===C.cur),cb0=ccb&&B.find(x=>frMatch(ccb,x)&&x.status==='reading');const cbk=cb0||R[0];
+ const cur=cbk?{t:cbk.title,pg:cbk.page||0,tot:cbk.pages||0,p:frPctF(cbk),k:((C.books||[]).find(x=>frMatch(x,cbk))||{}).k||'',au:cbk.format==='audio'?1:0}:null;
+ const set=new Set(L.map(l=>l.date));let st=0,d=new Date();if(!set.has(ymd(d)))d.setDate(d.getDate()-1);while(set.has(ymd(d))){st++;d.setDate(d.getDate()-1)}
+ const g={},keep=S.active;try{S.active=pid;(S.cgoals&&S.cgoals[pid]||[]).filter(x=>x.club===c).forEach(x=>{const r=goalProg(x);g[x.cg]=[Math.round(r.v*10)/10,x.n]})}finally{S.active=keep}
+ const yr=new Date().getFullYear()+'',done=B.filter(b=>b.status==='done'&&String(b.finished||'').startsWith(yr)).length;
+ const obj={n:p.name,a:p.photo?'':(p.ava||'🙂'),ph:p.photo&&p.photo.length<60000?p.photo:'',days,books,cur,st,g,yd:done};
+ const j=JSON.stringify(obj);if(FR.lastPub[c]===j)return;FR.lastPub[c]=j;obj.upd=Date.now();
+ // события в чат: начал(а), половина, дочитал(а)
+ const prev=((FR.prog[c]||{})[FR.uid]||{}).books||{};if(FR.prog[c]&&(FR.prog[c][FR.uid]||Object.keys(FR.prog[c]).length))Object.entries(books).forEach(([k,v])=>{const o=prev[k],cb=frCB(c,k);if(!cb)return;
+  if(v.st==='done'&&(!o||o.st!=='done'))frSys(c,`🎉 ${p.name} дочитал(а) «${cb.t}»${v.rt?' · оценка '+v.rt+' ⭐':''}`);
+  else if(o&&o.p<50&&v.p>=50&&v.st!=='done')frSys(c,`🏃 ${p.name} на середине «${cb.t}»`)});
+ F.setDoc(frRef('clubs',c,'prog',FR.uid),obj).catch(e=>{FR.lastPub[c]='';console.log('prog',e)})}catch(e){console.log('pub',e)}})}
+function frSys(c,tx){const F=frFS();F.addDoc(frCol('clubs',c,'msgs'),{u:FR.uid,ty:'sys',tx,t:Date.now()}).catch(()=>{})}
+
+// ---------- цели клуба в личных целях ----------
+function frMirror(){if(!S)return;S.frx=S.frx||{m:[],x:[]};const X=S.frx;let ch=false;const live=new Set();
+ Object.values(FR.clubs).forEach(C=>{const pid=frPid(C.id);S.cgoals=S.cgoals||{};const list=S.cgoals[pid]=S.cgoals[pid]||[];
+  (C.goals||[]).forEach(g=>{if(!(g.who==='all'||g.who===FR.uid))return;const id='cg_'+g.id;live.add(id);
+   const ex=list.find(x=>x.id===id);if(ex)return;if(X.m.includes(id)){if(!X.x.includes(id)){X.x.push(id);ch=true}return}if(X.x.includes(id))return;
+   const by=g.by===FR.uid?'':' · 🤝 '+(frMember(C.id,g.by).n||'друг');
+   list.push({id,cg:g.id,club:C.id,m:g.m,n:g.n,rep:g.rep||'',per:g.rep||'custom',how:g.rep?'rep':'now',from:g.from||today(),to:g.to||today(),bk:g.bk||null,title:(C.emo||'🤝')+' '+g.title+by});X.m.push(id);ch=true})});
+ Object.keys(S.cgoals||{}).forEach(pid=>{const L=S.cgoals[pid];if(!Array.isArray(L))return;for(let i=L.length-1;i>=0;i--){const g=L[i];if(g&&g.club&&FR.clubs[g.club]&&!live.has(g.id)){L.splice(i,1);ch=true}}});
+ if(ch)save()}
+function frGoalInfo(g){const C=frClub(g.club);openSheet(`<h2 style="margin-top:8px">${esc(g.title)}</h2><p class="mut">Цель из клуба ${C?esc((C.emo||'')+' «'+C.name+'»'):''}. Её прогресс видят друзья в клубе.</p>
+ <button class="btn full" data-fr="openclub" data-c="${esc(g.club)}" data-v="goals">Открыть цели клуба</button><button class="btn ghost full" style="margin-top:8px" data-fr="gdrop" data-id="${esc(g.id)}">Убрать из моих целей</button>`)}
+
+// ---------- экраны ----------
+function vFriends(){
+ if(FR.openAfter&&FR.clubs[FR.openAfter]){FR.cur=FR.openAfter;FR.view='chat';FR.openAfter=null}
+ const u=frUser();
+ if(!u)return head('друзья')+`<div class="card"><h3>🤝 Читательские клубы</h3><p>Читайте вместе с сестрой, подругой, друзьями: общие книги и цели, прогресс друг друга, чат без спойлеров.</p><p class="mut">Клубы хранятся в облаке, поэтому нужен вход в аккаунт.</p><button class="btn full" data-fr="login">Войти</button></div>`;
+ if(FR.cur&&FR.clubs[FR.cur])return vClub(FR.cur);
+ const ids=Object.keys(FR.clubs).sort((a,b)=>frLastT(b)-frLastT(a));
+ const err=FR.err==='permission-denied'?`<div class="card frwarn">⚠️ Облако пока не пускает в клубы. Нужно один раз обновить правила базы в Firebase (инструкция у Алёны).</div>`:'';
+ return head('друзья')+err+(ids.length?ids.map(frClubCard).join(''):`<div class="card frintro"><h3>🤝 Читательские клубы</h3>
+  <ul class="frlist"><li>📚 общие книги: кто на какой странице</li><li>🎯 цели друг другу и общие цели клуба</li><li>💬 чат без спойлеров: сообщение с дальних страниц размыто, пока не дочитаешь</li><li>🎤 голосовые, фото, стикеры, цитаты-карточки, опросы, файлы книг</li><li>📈 графики: кто сколько читал за неделю и месяц</li></ul>
+  <p class="mut">Всё, что читаете в клубе, идёт в вашу статистику, цели и «Читаю» — это те же ваши книги.</p></div>`)
+ +`<div class="row wrap" style="gap:8px"><button class="btn grow" data-fr="new">＋ Новый клуб</button><button class="btn ghost grow" data-fr="code">🔑 Вступить по коду</button></div>`
+ +frNotifCard();
+}
+const frLastT=c=>{const L=FR.msgs[c]||[];return L.length?L[L.length-1].t:((frClub(c)||{}).t||0)};
+function frClubCard(c){const C=frClub(c),n=frUnread(c),L=(FR.msgs[c]||[]).filter(m=>m.ty!=='sys'),last=L[L.length-1],cb=C.cur&&frCB(c,C.cur);
+ return `<button class="card frclub" data-fr="openclub" data-c="${c}"><span class="fremo">${esc(C.emo||'📚')}</span><span class="grow"><b>${esc(C.name||'Клуб')}</b>
+ <span class="frmembers">${(C.members||[]).map(u=>frAva(c,u,'sm')).join('')}</span>
+ ${cb?`<span class="mut">📖 читаем «${esc(cb.t)}»</span>`:''}${last?`<span class="mut frlast">${esc(frName(c,last.u))}: ${esc(frShort(c,last))}</span>`:''}</span>${n?`<i class="frbadge">${n}</i>`:''}</button>`}
+const frShort=(c,m)=>m.k&&m.at&&m.u!==FR.uid&&frMyPct(c,m.k)<m.at.p?'🙈 спойлер':({stk:'стикер',img:'📷 фото',voice:'🎤 голосовое',file:'📎 '+((m.bl||{}).name||'файл'),poll:'📊 '+((m.poll||{}).q||'опрос'),quote:'💬 «'+String((m.q||{}).x||'').slice(0,40)+'»',goal:'🎯 '+((m.g||{}).title||'цель'),nudge:'👋 зовёт почитать'})[m.ty]||String(m.tx||'').slice(0,60);
+function frNotifCard(){const N=window.Notification,st=N?N.permission:'none',sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ return `<details class="card frnote"><summary>🔔 Уведомления</summary><p>Новые сообщения, цели и «зовёт почитать» видны значком на вкладке «Друзья» и всплывают внутри приложения.</p>
+ ${st==='granted'?'<p>✓ Уведомления телефона включены: придут, пока Shelfie открыт или недавно свёрнут.</p>':st==='denied'?'<p class="mut">Уведомления запрещены в настройках телефона.</p>':N?`<button class="btn ghost small" data-fr="notif">Включить уведомления телефона</button>`:`<p class="mut">${sa?'Этот телефон не даёт уведомления приложению.':'На iPhone уведомления работают, только если Shelfie добавлен на главный экран.'}</p>`}
+ <p class="mut" style="font-size:13px">Когда приложение полностью закрыто, оно само не разбудит телефон: для этого нужен платный сервер. Поэтому после цели или «позвать почитать» можно одним нажатием отправить напоминание в WhatsApp или Telegram.</p></details>`}
+
+function vClub(c){const C=frClub(c),v=FR.view,own=C.owner===FR.uid;
+ const tabs=[['chat','💬 Чат'],['books','📚 Книги'],['goals','🎯 Цели'],['stats','📈 Прогресс'],['club','⚙️ Клуб']];
+ return `<div class="head frhead"><button class="frback" data-fr="back" aria-label="Все клубы">‹ клубы</button><h1>${esc(C.emo||'📚')} ${esc(C.name||'клуб')}</h1></div>
+ <div class="frwho">${(C.members||[]).map(u=>{const P=(FR.prog[c]||{})[u]||{},cu=P.cur;return `<button class="frmem" data-fr="member" data-u="${u}">${frAva(c,u)}<span><b>${esc(frName(c,u))}</b><small>${cu?(cu.au?'🎧 ':'')+'стр. '+cu.pg+(cu.tot?' из '+cu.tot:''):'—'}${P.st?' · '+P.st+'🔥':''}</small></span></button>`}).join('')}</div>
+ <div class="sub">${tabs.map(([k,t])=>`<button class="${v===k?'on':''}" data-fr="view" data-v="${k}">${t}${k==='chat'&&frUnread(c)&&v!=='chat'?` <i class="frbadge">${frUnread(c)}</i>`:''}</button>`).join('')}</div>`
+ +(v==='books'?frBooksV(c):v==='goals'?frGoalsV(c):v==='stats'?frStatsV(c):v==='club'?frClubV(c,own):frChatV(c));
+}
+
+// ---------- чат ----------
+function frChatV(c){const C=frClub(c);if(FR.tag[c]===undefined){const cb=C.cur&&frCB(c,C.cur);FR.tag[c]=cb&&frMyBook(c,cb)?cb.k:''}
+ const B=(C.books||[]).filter(cb=>frMyBook(c,cb));
+ setTimeout(()=>{frDrawMsgs(true);frSeen(c)},0);
+ return `<div class="frchat"><div id="frmsgs" class="frmsgs"></div>
+ <div class="frcomp">${FR.reply&&FR.reply.c===c?`<div class="frreply">↩︎ ${esc(FR.reply.n)}: ${esc(FR.reply.tx)}<button data-fr="noreply" aria-label="Не отвечать">×</button></div>`:''}
+ ${B.length?`<div class="frtags"><span class="mut">Про книгу:</span><button class="chip ${!FR.tag[c]?'on':''}" data-fr="tag" data-k="">без книги</button>${B.map(cb=>{const b=frMyBook(c,cb);return `<button class="chip ${FR.tag[c]===cb.k?'on':''}" data-fr="tag" data-k="${cb.k}">📖 ${esc(cb.t.slice(0,22))}${b?' · стр. '+b.page:''}</button>`}).join('')}</div>`:''}
+ <div id="frrec" class="frrec" hidden></div>
+ <div class="frbar" id="frbar"><button data-fr="attach" aria-label="Прикрепить">＋</button><button data-fr="panel" data-p="emo" aria-label="Смайлики">😊</button><textarea id="frtx" rows="1" placeholder="Сообщение" maxlength="4000"></textarea><button data-fr="mic" id="frmic" aria-label="Голосовое">🎤</button><button data-fr="send" class="frsend" aria-label="Отправить">➤</button></div>
+ <div id="frpanel" class="frpanel" ${FR.panel?'':'hidden'}>${FR.panel?frPanelHTML(c):''}</div>
+ ${FR.tag[c]?`<p class="frhint">🙈 Сообщения про книгу помечаются твоей страницей. Кто ещё не дошёл — увидит их размытыми.</p>`:''}</div></div>`}
+function frDrawMsgs(force){const el=$('#frmsgs'),c=FR.cur;if(!el||!c)return;const near=force||el.scrollHeight-el.scrollTop-el.clientHeight<120;
+ const L=FR.msgs[c]||[];let h='',prev=null;
+ if(!L.length)h=`<div class="frempty">Здесь пока тихо. Напишите первое сообщение, отправьте стикер или голосовое 🎤</div>`;
+ L.forEach(m=>{h+=frMsgHTML(c,m,prev);prev=m});el.innerHTML=h;
+ el.querySelectorAll('[data-frauto]').forEach(x=>frLoadInto(c,x));
+ if(near)el.scrollTop=el.scrollHeight}
+function frMsgHTML(c,m,prev){
+ if(m.ty==='sys')return `<div class="frsys">${esc(m.tx)}</div>`;
+ const mine=m.u===FR.uid,P=(FR.prog[c]||{})[m.u]||{},grp=!prev||prev.u!==m.u||prev.ty==='sys'||m.t-prev.t>6e5;
+ let hd='';if(grp){const cu=P.cur,cb=m.k&&P.books&&P.books[m.k];const now=cb?(cb.st==='done'?'дочитал(а)':`сейчас на ${cb.pg} стр.`):cu?(cu.au?'слушает':'сейчас на '+cu.pg+' стр.')+(cu.t?' «'+cu.t.slice(0,24)+'»':''):'';
+  hd=`<div class="frmh ${mine?'me':''}">${mine?'':frAva(c,m.u,'sm')}<b style="color:${frCol8(c,m.u)}">${esc(mine?'Я':frName(c,m.u))}</b>${now?`<span class="frnow">· ${esc(now)}</span>`:''}<span class="frt">${frTime(m.t)}</span></div>`}
+ let body='';
+ if(m.ty==='stk')body=`<img class="frstk" alt="стикер" src="${esc(frStkSrc(c,m.s))}">`;
+ else if(m.ty==='img')body=`<button class="frimg" data-fr="viewimg" data-id="${m.id}"><img alt="фото" data-frauto="${esc(m.bl.id)}" data-n="${m.bl.n}" data-mime="${esc(m.bl.mime)}" style="aspect-ratio:${m.bl.w||4}/${m.bl.h||3}"></button>${m.tx?`<div class="frtx">${frLink(m.tx)}</div>`:''}`;
+ else if(m.ty==='voice')body=`<button class="frvoice" data-fr="play" data-id="${m.id}"><span class="frpl" data-frauto="${esc(m.bl.id)}" data-n="${m.bl.n}" data-mime="${esc(m.bl.mime)}" data-audio="1">▶</span><span class="frwave">${'<i></i>'.repeat(18)}</span><span>${frDur(m.dur)}</span></button>`;
+ else if(m.ty==='file'){const isB=/\.(epub|fb2|fb2\.zip|pdf|txt|zip)$/i.test(m.bl.name||'');body=`<div class="frfile"><span class="frfi">${isB?'📚':'📎'}</span><span class="grow"><b>${esc(m.bl.name)}</b><small>${frSize(m.bl.size)}</small></span></div><div class="row" style="gap:6px;margin-top:6px">${isB&&!kid()?`<button class="btn small" data-fr="bookin" data-id="${m.id}">📚 В мою читалку</button>`:''}<button class="btn ghost small" data-fr="dl" data-id="${m.id}">Открыть</button></div>${m.tx?`<div class="frtx">${frLink(m.tx)}</div>`:''}`}
+ else if(m.ty==='quote'){const q=m.q||{};body=`<div class="frquote" style="--qc:${esc(q.col||'#f4e7c9')}"><p>${esc(q.x)}</p><footer>${esc(q.b||'')}${q.a?' · '+esc(q.a):''}${q.pg?' · стр. '+esc(q.pg):''}</footer></div><button class="linkbtn" data-fr="qimg" data-id="${m.id}">🖼 картинкой</button>${q.save!==false&&!mine?` <button class="linkbtn" data-fr="qsave" data-id="${m.id}">♡ себе в цитаты</button>`:''}`}
+ else if(m.ty==='poll'){const p=m.poll||{},V=m.votes||{},tot=Object.keys(V).length,my=V[FR.uid]||[];body=`<div class="frpoll"><b>📊 ${esc(p.q)}</b>${(p.o||[]).map((o,i)=>{const n=Object.values(V).filter(a=>a.includes(i)).length,f=tot?Math.round(n/tot*100):0;return `<button class="${my.includes(i)?'on':''}" data-fr="vote" data-id="${m.id}" data-i="${i}" style="--f:${f}%"><span>${my.includes(i)?'✓ ':''}${esc(o)}</span><small>${n?Object.entries(V).filter(([u,a])=>a.includes(i)).map(([u])=>esc(frName(c,u))).join(', '):''}</small><em>${f}%</em></button>`}).join('')}<small class="mut">${p.multi?'можно несколько · ':''}${tot} ${tot===1?'голос':tot>1&&tot<5?'голоса':'голосов'}</small></div>`}
+ else if(m.ty==='goal'){const g=m.g||{},to=g.who==='all'?'всем':g.who===FR.uid?'тебе':frName(c,g.who);body=`<div class="frgoal">🎯 <b>${esc(g.title)}</b><small>${esc(frName(c,m.u))} → ${esc(to)}${g.to&&!g.rep?' · до '+dm(g.to):''}</small>${g.who===FR.uid||g.who==='all'?'<small>✓ Добавлено в «Цели → Мои цели»</small>':''}</div>${m.tx?`<div class="frtx">${frLink(m.tx)}</div>`:''}`}
+ else if(m.ty==='nudge')body=`<div class="frnudge">👋 <b>${esc(mine?'Ты зовёшь':frName(c,m.u)+' зовёт')} ${m.to==='all'?'всех':m.to===FR.uid?'тебя':esc(frName(c,m.to))} почитать!</b>${m.tx?`<span>${esc(m.tx)}</span>`:''}</div>`;
+ else body=`<div class="frtx ${/^\p{Extended_Pictographic}{1,3}$/u.test(String(m.tx||'').replace(/️/g,'').trim())?'big':''}">${frLink(m.tx)}</div>`;
+ const cb=m.k&&frCB(c,m.k);const tag=cb?`<div class="frbook">📖 «${esc(cb.t)}»${m.at?' · стр. '+m.at.pg+(m.at.p!=null?' ('+Math.round(m.at.p)+'%)':''):''}</div>`:'';
+ const sp=!mine&&m.k&&m.at&&!FR.open[m.id]&&frMyPct(c,m.k)<m.at.p;
+ const re=m.re?`<div class="frre">↩︎ <b>${esc(m.re.n)}</b> ${esc(m.re.tx)}</div>`:'';
+ const R=m.r||{},cnt={};Object.entries(R).forEach(([u,e])=>{(cnt[e]=cnt[e]||[]).push(u)});
+ const rx=Object.keys(cnt).length?`<div class="frrx ${mine?'me':''}">${Object.entries(cnt).map(([e,us])=>`<button class="${us.includes(FR.uid)?'on':''}" data-fr="react" data-id="${m.id}" data-e="${e}" title="${esc(us.map(u=>frName(c,u)).join(', '))}">${e}${us.length>1?' '+us.length:''}</button>`).join('')}</div>`:'';
+ const plain=['stk'].includes(m.ty);
+ return `${hd}<div class="frm ${mine?'me':''} ${plain?'plain':''}" id="m_${m.id}"><div class="frbub" data-fr="msg" data-id="${m.id}" role="button">${re}${sp?`<div class="frsp"><div class="frspin">${body}</div><span class="frspl">🙈 Спойлер со стр. ${m.at.pg} (${Math.round(m.at.p)}%)<br><small>У тебя ${Math.round(frMyPct(c,m.k))}%. Нажми, чтобы открыть</small></span></div>`:body}${tag}</div>${rx}</div>`}
+const frLink=t=>esc(t||'').replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`).replace(/\n/g,'<br>');
+const frDur=s=>Math.floor((s||0)/60)+':'+pad(Math.round(s||0)%60);
+const FR_STK=Object.values(EMO).filter((v,i,A)=>A.indexOf(v)===i&&!/^3[2-5]-|^1f1/.test(v));
+const FR_EMOJI=(()=>{const seen=new Set();return Object.keys(EMO).filter(k=>{const v=EMO[k];if(seen.has(v)||/^3[2-5]-/.test(v))return false;seen.add(v);return true})})();
+const frStkSrc=(c,s)=>{s=String(s||'');if(s.startsWith('e:'))return 'emo/'+s.slice(2)+'.webp';if(s.startsWith('c:')){const x=(FR.stk[c]||{})[s.slice(2)];return x?x.d:''}return ''};
+function frPanelHTML(c){const p=FR.panel,my=Object.entries(FR.stk[c]||{}).sort((a,b)=>(b[1].t||0)-(a[1].t||0));
+ return `<div class="seg mini" style="margin-bottom:8px">${[['emo','😊 Смайлики'],['stk','🎁 Стикеры'],['own','✂️ Наши']].map(([k,t])=>`<button class="${p===k?'on':''}" data-fr="panel" data-p="${k}">${t}</button>`).join('')}</div>`
+ +(p==='emo'?`<div class="fremo-grid">${FR_EMOJI.map(e=>`<button data-fr="emoji" data-e="${e}">${e}</button>`).join('')}</div>`
+ :p==='stk'?`<div class="frstk-grid">${FR_STK.map(v=>`<button data-fr="stk" data-s="e:${v}"><img alt="" loading="lazy" src="emo/${v}.webp"></button>`).join('')}</div>`
+ :`<div class="frstk-grid"><label class="frstkadd">＋<small>свой</small><input type="file" accept="image/*" data-frfile="stk" hidden></label>${my.map(([id,x])=>`<button data-fr="stk" data-s="c:${id}"><img alt="" src="${esc(x.d)}"></button>`).join('')}</div><p class="mut" style="font-size:13px">Свой стикер: любая картинка или фото. Он появится у всех в клубе. Удалить свой — нажать на стикер в чате.</p>`)}
+async function frSend(c,o){const F=frFS(),C=frClub(c);if(!F||!C)return;const m={u:FR.uid,t:Date.now(),ty:'text',...o};
+ const k=o.k!==undefined?o.k:FR.tag[c];if(k&&!['nudge','goal','sys'].includes(m.ty)){const b=frMyBook(c,frCB(c,k));if(b){m.k=k;m.at={pg:b.page||0,p:frPctF(b)}}}else delete m.k;
+ if(FR.reply&&FR.reply.c===c&&!o.noReply){m.re={id:FR.reply.id,n:FR.reply.n,tx:FR.reply.tx.slice(0,80)};FR.reply=null;const r=$('.frreply');if(r)r.remove()}delete m.noReply;
+ try{await F.addDoc(frCol('clubs',c,'msgs'),m)}catch(e){frBusy('Не отправилось: '+(e.code||e.message||e))}}
+async function frUpload(c,blob,meta){const F=frFS(),id=frCode(14),u8=new Uint8Array(await blob.arrayBuffer()),n=Math.max(1,Math.ceil(u8.length/FR_CHUNK));
+ for(let i=0;i<n;i++){if(n>1)frBusy(`Отправляю… ${Math.round(i/n*100)}%`);await F.setDoc(frRef('clubs',c,'blobs',id+'_'+i),{d:F.Bytes.fromUint8Array(u8.subarray(i*FR_CHUNK,(i+1)*FR_CHUNK)),i,n,by:FR.uid,t:Date.now()})}
+ const t=$('#frtoast');if(t)t.remove();const url=URL.createObjectURL(blob);FR.blob[id]=url;return {id,n,mime:blob.type||meta.mime||'application/octet-stream',size:u8.length,...meta}}
+async function frBlob(c,bl){if(FR.blob[bl.id])return FR.blob[bl.id];if(FR.loading[bl.id])return FR.loading[bl.id];
+ return FR.loading[bl.id]=(async()=>{const F=frFS(),parts=[];for(let i=0;i<bl.n;i++){const s=await F.getDoc(frRef('clubs',c,'blobs',bl.id+'_'+i));if(!s.exists())throw new Error('файл не найден');parts.push(s.data().d.toUint8Array())}
+  const url=URL.createObjectURL(new Blob(parts,{type:bl.mime||''}));FR.blob[bl.id]=url;return url})().finally(()=>{delete FR.loading[bl.id]})}
+function frLoadInto(c,x){const bl={id:x.dataset.frauto,n:+x.dataset.n||1,mime:x.dataset.mime};frBlob(c,bl).then(u=>{if(x.tagName==='IMG')x.src=u;else x.classList.add('ok')}).catch(()=>{if(x.tagName==='IMG')x.alt='не загрузилось'})}
+const frMsg=id=>(FR.msgs[FR.cur]||[]).find(m=>m.id===id);
+
+// голосовые: запись (iPhone — AAC/mp4, Android — mp4 или webm/opus), до 2 минут
+async function frRecStart(){if(FR.rec)return;if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder)return frBusy('Этот браузер не умеет записывать голос. Обновите телефон или напишите текстом.');
+ let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){return frBusy('Нет доступа к микрофону. Разрешите его в настройках браузера.')}
+ const mt=['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/aac','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
+ let r;try{r=new MediaRecorder(st,mt?{mimeType:mt,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000})}catch(e){r=new MediaRecorder(st)}
+ const R=FR.rec={r,st,ch:[],t0:Date.now(),send:false,c:FR.cur,mt};r.ondataavailable=e=>{if(e.data&&e.data.size)R.ch.push(e.data)};
+ r.onstop=async()=>{st.getTracks().forEach(t=>t.stop());clearInterval(R.iv);FR.rec=null;frRecUI();if(!R.send)return;const dur=(Date.now()-R.t0)/1000;if(dur<0.8)return;
+  const blob=new Blob(R.ch,{type:(r.mimeType||mt||'audio/mp4').split(';')[0]});if(blob.size>FR_LIMIT)return frBusy('Слишком длинное голосовое');
+  try{const bl=await frUpload(R.c,blob,{name:'voice'});await frSend(R.c,{ty:'voice',bl,dur:Math.round(dur)})}catch(e){frBusy('Не отправилось: '+(e.code||e.message||e))}};
+ r.start(1000);R.iv=setInterval(()=>{const s=(Date.now()-R.t0)/1000;const el=$('#frrect');if(el)el.textContent=frDur(s);if(s>=120)frRecStop(true)},250);frRecUI()}
+function frRecStop(send){const R=FR.rec;if(!R)return;R.send=send;try{R.r.requestData&&R.r.requestData()}catch(e){}try{R.r.stop()}catch(e){}}
+function frRecUI(){const bar=$('#frbar'),rc=$('#frrec');if(!bar||!rc)return;if(FR.rec){bar.hidden=true;rc.hidden=false;rc.innerHTML=`<span class="frdot"></span><b id="frrect">0:00</b><span class="mut grow">запись… до 2 минут</span><button class="btn ghost small" data-fr="recx">Отмена</button><button class="btn small" data-fr="recok">Отправить ➤</button>`}else{bar.hidden=false;rc.hidden=true;rc.innerHTML=''}}
+function frPlay(id){const m=frMsg(id);if(!m)return;const url=FR.blob[m.bl.id];const a=FR.audio=FR.audio||new Audio();
+ if(FR.playing===id&&!a.paused){a.pause();return frPlayUI(null)}
+ if(!url){frBlob(FR.cur,m.bl).then(()=>frBusy('Голосовое загружено — нажмите ещё раз'));return}
+ a.src=url;a.onended=()=>frPlayUI(null);a.play().then(()=>frPlayUI(id)).catch(e=>frBusy('Не получилось включить звук: '+(e.message||e)))}
+function frPlayUI(id){FR.playing=id;document.querySelectorAll('.frvoice').forEach(b=>{b.classList.toggle('on',b.dataset.id===id);const s=b.querySelector('.frpl');if(s)s.textContent=b.dataset.id===id?'⏸':'▶'})}
+
+// фото: сжать до 1280 px
+function frImgBlob(file,max=1280,q=.78,type='image/jpeg'){return new Promise((ok,no)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{const r=Math.min(1,max/Math.max(img.width,img.height)),w=Math.round(img.width*r),h=Math.round(img.height*r),cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');if(type!=='image/jpeg')x.clearRect(0,0,w,h);else{x.fillStyle='#fff';x.fillRect(0,0,w,h)}x.drawImage(img,0,0,w,h);URL.revokeObjectURL(url);cv.toBlob(b=>b?ok({b,w,h,cv}):no(new Error('картинка')),type,q)};img.onerror=()=>no(new Error('Не получилось открыть картинку'));img.src=url})}
+async function frFile(kind,file){const c=FR.cur;if(!c||!file)return;closeSheet();
+ try{if(kind==='img'){const {b,w,h}=await frImgBlob(file);const bl=await frUpload(c,b,{name:'photo.jpg',w,h});await frSend(c,{ty:'img',bl})}
+  else if(kind==='stk'){const {cv}=await frImgBlob(file,240,.85,'image/png');let d=cv.toDataURL('image/webp',.8);if(!d.startsWith('data:image/webp'))d=cv.toDataURL('image/png');if(d.length>300000)return frBusy('Картинка слишком большая');
+   const F=frFS(),id=frCode(10);await F.setDoc(frRef('clubs',c,'stk',id),{d,by:FR.uid,t:Date.now()});FR.panel='own';await frSend(c,{ty:'stk',s:'c:'+id});const p=$('#frpanel');if(p)p.innerHTML=frPanelHTML(c)}
+  else{if(file.size>FR_LIMIT)return openSheet(`<h2 style="margin-top:8px">Файл слишком большой</h2><p>${esc(file.name)} — ${frSize(file.size)}. В чат можно отправить файл до 5 МБ.</p><p class="mut">Книги FB2 и EPUB обычно меньше. Большие файлы (PDF со сканами) отправьте в мессенджере.</p>`);
+   const bl=await frUpload(c,file,{name:file.name.slice(0,140),mime:file.type});await frSend(c,{ty:'file',bl})}}catch(e){frBusy('Не отправилось: '+(e.code||e.message||e))}}
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.frfile)return;const f=t.files&&t.files[0];t.value='';if(f)frFile(t.dataset.frfile,f)});
+
+// цитата картинкой
+function frQuoteCanvas(q){const W=1080,H=1080,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ x.fillStyle=q.col||'#f4e7c9';x.fillRect(0,0,W,H);x.fillStyle='rgba(0,0,0,.06)';x.font='700 420px Lora,Georgia,serif';x.fillText('“',40,380);
+ x.fillStyle='#2b2b2b';let fs=58;const wrap=s=>{const out=[];String(s).split('\n').forEach(par=>{let line='';par.split(' ').forEach(w=>{const t=line?line+' '+w:w;if(x.measureText(t).width>W-200&&line){out.push(line);line=w}else line=t});out.push(line)});return out};
+ let L;do{x.font=`italic 500 ${fs}px Lora,Georgia,serif`;L=wrap(q.x);fs-=4}while(L.length*fs*1.35>H-380&&fs>26);fs+=4;
+ const top=(H-L.length*fs*1.35)/2-40;L.forEach((l,i)=>x.fillText(l,100,top+i*fs*1.35+fs));
+ x.font='700 36px Nunito,Arial,sans-serif';x.fillStyle='#3e5940';x.fillText(String(q.b||'').slice(0,40),100,H-170);x.font='400 32px Nunito,Arial,sans-serif';x.fillStyle='#555';x.fillText([q.a,q.pg?'стр. '+q.pg:''].filter(Boolean).join(' · ').slice(0,50),100,H-120);
+ x.font='800 30px Nunito,Arial,sans-serif';x.fillStyle='rgba(0,0,0,.35)';x.fillText('shelfie',W-220,H-60);return cv}
+function frQuoteImg(q){const cv=frQuoteCanvas(q),url=cv.toDataURL('image/png');FR.qfile=null;cv.toBlob(b=>{if(b)FR.qfile=new File([b],'shelfie-quote.png',{type:'image/png'})},'image/png');
+ openSheet(`<h2 style="margin-top:8px">Цитата картинкой</h2><img src="${url}" alt="цитата" style="width:100%;border-radius:14px"><p class="mut">Можно нажать на картинку и подержать, чтобы сохранить в фото.</p><button class="btn full" data-fr="qshare">📤 Поделиться</button>`)}
+
+// ---------- книги клуба ----------
+function frBooksV(c){const C=frClub(c),B=C.books||[];
+ return (B.length?B.map(cb=>{const mine=frMyBook(c,cb),isCur=C.cur===cb.k;
+  const rows=(C.members||[]).map(u=>{const P=(FR.prog[c]||{})[u]||{},x=(P.books||{})[cb.k];const f=x?x.p:0;return `<div class="frrace"><span class="frrn">${frAva(c,u,'sm')}${esc(frName(c,u))}</span><span class="frbar2"><i style="width:${f}%;background:${frCol8(c,u)}"></i></span><small>${x?(x.st==='done'?'✓'+(x.rt?' '+x.rt+'⭐':''):x.st==='want'?'хочет':x.st==='dropped'?'бросил(а)':x.pg+' стр.'):'—'}</small></div>`}).join('');
+  return `<div class="card frbookc ${isCur?'cur':''}"><div class="row" style="align-items:flex-start">${coverHTML({title:cb.t,cover:cb.cv||null,status:mine&&mine.status,page:mine?mine.page:0,pages:mine?mine.pages:1})}<div class="grow"><b>${esc(cb.t)}</b><div class="mut">${esc(cb.a||'')}</div>${isCur?'<div class="frcur">⭐ читаем сейчас</div>':''}
+  <div class="row wrap" style="gap:6px;margin-top:8px">${mine?(mine.status==='reading'?`<button class="btn small" data-timer="${mine.id}">${rdHas(mine)?'📖 Читать':'▶ Читаю'}</button>`:mine.status==='done'?'<span class="mut">✓ прочитано</span>':`<button class="btn small" data-fr="join" data-k="${cb.k}">▶ Начать</button>`)+`<button class="btn ghost small" data-open="${mine.id}">Моя книга</button>`:`<button class="btn small" data-fr="join" data-k="${cb.k}">＋ Читаю вместе</button>`}
+  <button class="btn ghost small" data-fr="talk" data-k="${cb.k}">💬 Обсудить</button></div></div></div>
+  <div class="frraces">${rows}</div><div class="row" style="gap:12px;margin-top:6px">${isCur?'':`<button class="linkbtn" data-fr="setcur" data-k="${cb.k}">⭐ Сделать текущей</button>`}<button class="linkbtn" data-fr="delbook" data-k="${cb.k}">Убрать из клуба</button></div></div>`}).join(''):`<div class="card"><p>Добавьте книгу, которую читаете вместе. Она появится у вас в «Читаю», а друзья увидят, кто на какой странице.</p></div>`)
+ +`<div class="row wrap" style="gap:8px"><button class="btn grow" data-fr="addbook">＋ Книга в клуб</button>${B.length>1?`<button class="btn ghost grow" data-fr="votebook">🗳 Что читаем дальше?</button>`:''}</div>`}
+function frAddBookSheet(c){const C=frClub(c),has=x=>(C.books||[]).some(cb=>frMatch(cb,x)),pid=frPid(c);
+ const mine=S.books.filter(b=>b.profile===pid&&b.status!=='dropped'&&!has(b)).sort((a,b)=>({reading:0,want:1,done:2}[a.status]-({reading:0,want:1,done:2}[b.status])));
+ const lib=RD_LIB.filter(x=>x.g!=='tale'&&!has({title:x.t,lib:x.id}));
+ openSheet(`<h2 style="margin-top:8px">Книга в клуб</h2>
+ ${mine.length?`<h3>Мои книги</h3><div class="frpick">${mine.slice(0,40).map(b=>`<button data-fr="addmine" data-id="${b.id}">${coverHTML(b)}<span>${esc(b.title)}</span><small class="mut">${{reading:'читаю',want:'хочу',done:'прочитано'}[b.status]||''}</small></button>`).join('')}</div>`:''}
+ <h3>Можно читать прямо в Shelfie</h3><div class="frpick">${lib.map(x=>`<button data-fr="addlib" data-id="${x.id}">${coverHTML({title:x.t,cover:'books/'+x.id+'.jpg'})}<span>${esc(x.t)}</span><small class="mut">${esc(x.a.split(' ').slice(-1)[0])}</small></button>`).join('')}</div>
+ <h3>Другая книга</h3><input id="frbt" placeholder="Название"><input id="frba" placeholder="Автор" style="margin-top:8px"><input id="frbp" type="number" inputmode="numeric" placeholder="Страниц (можно не писать)" style="margin-top:8px"><button class="btn full" style="margin-top:10px" data-fr="addnew">Добавить</button>
+ <p class="mut" style="font-size:13px">Свой файл книги (EPUB, FB2) можно отправить в чат — друзья одним нажатием добавят его в свою читалку.</p>`)}
+async function frAddBook(c,cb){const C=frClub(c);if(!C)return;cb.k=frCode(8);cb.by=FR.uid;cb.ts=Date.now();if(cb.cv&&String(cb.cv).startsWith('data:')&&cb.cv.length>40000)cb.cv='';
+ const books=[...(C.books||[]),cb];try{await frFS().updateDoc(frRef('clubs',c),{books,...(C.cur?{}:{cur:cb.k})});frSys(c,`📚 ${me().name} добавил(а) книгу «${cb.t}»`);closeSheet();FR.view='books';render()}catch(e){frBusy('Не получилось: '+(e.code||e.message))}}
+function frJoinBook(c,k){const cb=frCB(c,k);if(!cb)return;let b=frMyBook(c,cb);const pid=frPid(c);
+ if(!b){if(cb.lib){FR.tag[c]=k;rdLibOpen(cb.lib);return}
+  b=newBook({title:cb.t,author:cb.a||'',genre:cb.g||'',pages:+cb.pg||300,format:'paper',status:'reading'});b.profile=pid;if(cb.cv)b.cover=cb.cv;if(cb.cat)b.cat=cb.cat;S.books.push(b)}
+ else if(b.status!=='reading'){b.status='reading';b.started=b.started||today()}
+ FR.tag[c]=k;save();render();rdAppToast('Книга в «Читаю» ✓ Отмечайте чтение как обычно — друзья увидят прогресс')}
+
+// ---------- цели клуба ----------
+const FR_GM=[['minutes','⏱','Минуты','мин'],['pages','📄','Страницы','стр.'],['books','📚','Книги','кн.'],['days','🗓','Дни с чтением','дн.'],['cbook','📖','Дочитать книгу','%']];
+function frGoalsV(c){const C=frClub(c),G=(C.goals||[]).slice().sort((a,b)=>(b.t||0)-(a.t||0));
+ return (G.length?G.map(g=>{const who=g.who==='all'?(C.members||[]):[g.who];const met=FR_GM.find(x=>x[0]===g.m)||FR_GM[0];
+  const rows=who.map(u=>{const P=(FR.prog[c]||{})[u]||{},r=(P.g||{})[g.id],v=r?r[0]:0,f=Math.min(100,g.n?v/g.n*100:0);return `<div class="frrace"><span class="frrn">${frAva(c,u,'sm')}${esc(frName(c,u))}</span><span class="frbar2"><i style="width:${f}%;background:${frCol8(c,u)}"></i></span><small>${f>=100?'🏆':g.m==='minutes'?fmtMin(v):Math.round(v)+' '+met[3]}</small></div>`}).join('');
+  return `<div class="card"><div class="row"><b class="grow">${met[1]} ${esc(g.title)}</b>${g.by===FR.uid||C.owner===FR.uid?`<button class="linkbtn" data-fr="delgoal" data-id="${g.id}">убрать</button>`:''}</div>
+  <div class="mut" style="font-size:13px">${esc(frName(c,g.by))} → ${g.who==='all'?'всем':esc(frName(c,g.who))} · ${g.rep?{day:'каждый день',week:'каждую неделю',month:'каждый месяц',year:'каждый год'}[g.rep]:'до '+dm(g.to)}</div><div class="frraces">${rows}</div>
+  ${g.who!==FR.uid?`<button class="linkbtn" data-fr="nudge" data-to="${g.who}">👋 подбодрить</button>`:''}</div>`}).join(''):`<div class="card"><p>Ставьте цели всему клубу или другу: «дочитать к 31 декабря», «20 минут каждый день». Цель сразу появится у человека в «Цели → Мои цели», а здесь будет видно, кто как идёт.</p></div>`)
+ +`<button class="btn full" data-fr="addgoal">＋ Цель</button>`}
+function frGoalSheet(c){const C=frClub(c),D=FR.gd=FR.gd||{who:'all',m:'minutes',n:20,rep:'day',to:addDays(today(),13),k:(C.cur||'')};
+ const B=C.books||[];if(D.m==='cbook'&&!D.k&&B[0])D.k=B[0].k;
+ openSheet(`<h2 style="margin-top:8px">Новая цель в клубе</h2><label>Для кого</label><div class="chips">${[['all','👥 Всем'],...(C.members||[]).map(u=>[u,u===FR.uid?'🙋 Себе':frName(c,u)])].map(([k,t])=>`<button class="chip ${D.who===k?'on':''}" data-fr="gd" data-f="who" data-v="${k}">${esc(t)}</button>`).join('')}</div>
+ <label>Что</label><div class="chips">${FR_GM.filter(x=>x[0]!=='cbook'||B.length).map(([k,e,t])=>`<button class="chip ${D.m===k?'on':''}" data-fr="gd" data-f="m" data-v="${k}">${e} ${t}</button>`).join('')}</div>
+ ${D.m==='cbook'?`<label>Какую книгу</label><div class="chips">${B.map(cb=>`<button class="chip ${D.k===cb.k?'on':''}" data-fr="gd" data-f="k" data-v="${cb.k}">${esc(cb.t)}</button>`).join('')}</div><label for="frgto">К какому дню</label><input id="frgto" type="date" value="${D.to}">`
+ :`<label for="frgn">Сколько</label><input id="frgn" type="number" inputmode="numeric" value="${D.n}"><label>За какой срок</label><div class="chips">${[['day','в день'],['week','в неделю'],['month','в месяц'],['year','в год'],['','до даты']].map(([k,t])=>`<button class="chip ${D.rep===k?'on':''}" data-fr="gd" data-f="rep" data-v="${k}">${t}</button>`).join('')}</div>${D.rep===''?`<input id="frgto" type="date" value="${D.to}">`:''}`}
+ <label for="frgt">Своими словами (можно не писать)</label><input id="frgt" maxlength="80" placeholder="Например: дочитать до Нового года!" value="${esc(D.title||'')}">
+ <button class="btn full" style="margin-top:14px" data-fr="savegoal">Поставить цель</button><p class="mut" style="font-size:13px">Цель появится в «Цели → Мои цели» у ${D.who==='all'?'всех участников':D.who===FR.uid?'вас':'друга'}, её прогресс считается сам по чтению.</p>`)}
+async function frSaveGoal(c){const C=frClub(c),D=FR.gd;const gt=$('#frgt'),gn=$('#frgn'),gto=$('#frgto');D.title=(gt&&gt.value||'').trim();if(gn)D.n=Math.max(1,+gn.value||1);if(gto&&gto.value)D.to=gto.value;
+ const met=FR_GM.find(x=>x[0]===D.m);const g={id:frCode(8),m:D.m,who:D.who,by:FR.uid,t:Date.now()};
+ if(D.m==='cbook'){const cb=frCB(c,D.k);if(!cb)return;g.n=100;g.from=today();g.to=D.to;g.bk={t:cb.t,a:cb.a||'',lib:cb.lib||'',cat:cb.cat||''};g.title=D.title||`Дочитать «${cb.t}» до ${dm(D.to)}`}
+ else{g.n=D.n;g.rep=D.rep;if(!D.rep){g.from=today();g.to=D.to}g.title=D.title||`${met[2]}: ${D.m==='minutes'?fmtMin(D.n):D.n+' '+met[3]} ${D.rep?{day:'в день',week:'в неделю',month:'в месяц',year:'в год'}[D.rep]:'до '+dm(D.to)}`}
+ try{await frFS().updateDoc(frRef('clubs',c),{goals:frFS().arrayUnion(g)});await frSend(c,{ty:'goal',g,noReply:1,k:''})}catch(e){return frBusy('Не получилось: '+(e.code||e.message))}
+ FR.gd=null;FR.view='goals';const to=g.who==='all'?'всем':g.who===FR.uid?'':frName(c,g.who);
+ if(g.who!==FR.uid)frShareSheet(`Цель поставлена ✓`,`🎯 ${to==='всем'?'Новая цель в клубе':'Я поставила тебе цель'} «${C.name}» в Shelfie: ${g.title}. Открой Shelfie → Друзья 📚`);else{closeSheet();render()}}
+
+// ---------- прогресс и графики ----------
+function frStatsV(c){const C=frClub(c),M=C.members||[],n=FR.chP,met=FR.chM,days=[];for(let i=n-1;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(ymd(d))}
+ const val=(u,d)=>{const P=(FR.prog[c]||{})[u]||{},x=(P.days||{})[d];return x?(met==='m'?x[0]:x[1]):0};
+ const tot=M.map(u=>({u,v:days.reduce((s,d)=>s+val(u,d),0),dd:days.filter(d=>val(u,d)>0).length})).sort((a,b)=>b.v-a.v),max=Math.max(1,...tot.map(x=>x.v)),sum=tot.reduce((s,x)=>s+x.v,0);
+ const fv=v=>met==='m'?fmtMin(v):Math.round(v)+' стр.';
+ const dayMax=Math.max(1,...days.map(d=>M.reduce((s,u)=>s+val(u,d),0)));const W=320,H=150,bw=W/n;
+ const bars=days.map((d,i)=>{let y=H;return M.map(u=>{const v=val(u,d);if(!v)return '';const h=v/dayMax*(H-14);y-=h;return `<rect x="${i*bw+bw*.15}" y="${y}" width="${bw*.7}" height="${h}" rx="2" fill="${frCol8(c,u)}"><title>${esc(frName(c,u))}: ${fv(v)}, ${dm(d)}</title></rect>`}).join('')}).join('');
+ const lbl=days.map((d,i)=>(n<=7||i%5===0||i===n-1)?`<text x="${i*bw+bw/2}" y="${H+14}" text-anchor="middle">${n<=7?['вс','пн','вт','ср','чт','пт','сб'][new Date(d+'T12:00').getDay()]:dm(d)}</text>`:'').join('');
+ const yd=M.map(u=>((FR.prog[c]||{})[u]||{}).yd||0),fin=(C.books||[]).reduce((s,cb)=>s+M.filter(u=>((((FR.prog[c]||{})[u]||{}).books||{})[cb.k]||{}).st==='done').length,0);
+ const cb=C.cur&&frCB(c,C.cur);
+ return `<div class="seg mini" style="margin-bottom:8px">${[[7,'7 дней'],[30,'30 дней']].map(([k,t])=>`<button class="${n===k?'on':''}" data-fr="chp" data-v="${k}">${t}</button>`).join('')}${[['m','Минуты'],['p','Страницы']].map(([k,t])=>`<button class="${met===k?'on':''}" data-fr="chm" data-v="${k}">${t}</button>`).join('')}</div>
+ <div class="stats"><div class="stat"><b>${met==='m'?fmtMin(sum):sum}</b>${met==='m'?'вместе':'страниц вместе'}</div><div class="stat"><b>${fin}</b>дочитано книг клуба</div><div class="stat"><b>${Math.max(0,...M.map(u=>((FR.prog[c]||{})[u]||{}).st||0))} 🔥</b>лучшая серия</div></div>
+ <div class="card"><h3>🏅 Кто больше читал</h3>${tot.map((x,i)=>`<div class="frrace"><span class="frrn">${i===0&&x.v?'🥇':i===1&&x.v?'🥈':i===2&&x.v?'🥉':''}${frAva(c,x.u,'sm')}${esc(frName(c,x.u))}</span><span class="frbar2"><i style="width:${x.v/max*100}%;background:${frCol8(c,x.u)}"></i></span><small>${fv(x.v)}<br><span class="mut">${x.dd} дн.</span></small></div>`).join('')}</div>
+ <div class="card"><h3>📊 По дням</h3><svg class="frchart" viewBox="0 0 ${W} ${H+18}" role="img" aria-label="Чтение по дням">${bars}${lbl}</svg><div class="frleg">${M.map(u=>`<span><i style="background:${frCol8(c,u)}"></i>${esc(frName(c,u))}</span>`).join('')}</div></div>
+ ${cb?`<div class="card"><h3>🏁 Гонка: «${esc(cb.t)}»</h3><div class="frtrack">${M.map(u=>{const x=((((FR.prog[c]||{})[u]||{}).books)||{})[cb.k];const f=x?x.p:0;return `<div class="frlane"><span class="frrun" style="left:calc(${f}% - ${f/100*34}px)">${frAva(c,u,'sm')}</span></div>`}).join('')}<div class="frfin">🏁</div></div>
+ <p class="mut" style="font-size:13px">${M.map(u=>{const x=((((FR.prog[c]||{})[u]||{}).books)||{})[cb.k];return esc(frName(c,u))+': '+(x?x.st==='done'?'дочитал(а)':Math.round(x.p)+'%':'не начал(а)')}).join(' · ')}</p></div>`:''}
+ <div class="card"><h3>📅 В этом году прочитано</h3>${M.map((u,i)=>`<div class="frrace"><span class="frrn">${frAva(c,u,'sm')}${esc(frName(c,u))}</span><span class="frbar2"><i style="width:${yd[i]/Math.max(1,...yd)*100}%;background:${frCol8(c,u)}"></i></span><small>${yd[i]} кн.</small></div>`).join('')}</div>`}
+
+// ---------- настройки клуба ----------
+function frClubV(c,own){const C=frClub(c);
+ return `<div class="card"><h3>Участники</h3>${(C.members||[]).map(u=>`<div class="row" style="margin:8px 0">${frAva(c,u)}<b class="grow">${esc(frName(c,u))}${u===C.owner?' <small class="mut">создатель</small>':''}</b>${own&&u!==FR.uid?`<button class="linkbtn" data-fr="kick" data-u="${u}">убрать</button>`:''}</div>`).join('')}
+ <button class="btn full" data-fr="invite">📤 Пригласить друга</button></div>
+ <div class="card"><h3>Название</h3><input id="frcn" maxlength="40" value="${esc(C.name||'')}"><div class="chips" style="margin-top:8px">${FR_EMO.map(e=>`<button class="chip ${C.emo===e?'on':''}" data-fr="cemo" data-e="${e}">${e}</button>`).join('')}</div><button class="btn ghost full" data-fr="cname">Сохранить</button></div>
+ ${frNotifCard()}
+ <button class="btn ghost full" data-fr="${own?'delclub':'leave'}" style="margin-bottom:20px">${own?'Удалить клуб':'Выйти из клуба'}</button>`}
+
+// ---------- создать, пригласить, вступить ----------
+function frNewSheet(){FR.ne=FR.ne||'📚';openSheet(`<h2 style="margin-top:8px">Новый читательский клуб</h2><label for="frnn">Название</label><input id="frnn" maxlength="40" placeholder="Например: Сёстры и книги">
+ <label>Значок</label><div class="chips">${FR_EMO.map(e=>`<button class="chip ${FR.ne===e?'on':''}" data-fr="ne" data-e="${e}">${e}</button>`).join('')}</div><button class="btn full" style="margin-top:14px" data-fr="create">Создать</button>`)}
+async function frCreate(){const n=($('#frnn').value||'').trim();if(!n)return $('#frnn').focus();const F=frFS();
+ try{const r=await F.addDoc(frCol('clubs'),{name:n,emo:FR.ne||'📚',owner:FR.uid,members:[FR.uid],mi:{[FR.uid]:frMi()},books:[],goals:[],cur:'',t:Date.now()});FR.cur=r.id;FR.view='club';frSys(r.id,`✨ ${me().name} создал(а) клуб`);await frInviteSheet(r.id)}catch(e){frBusy(e.code==='permission-denied'?'Облако не пускает: нужно обновить правила базы в Firebase.':'Не получилось: '+(e.code||e.message))}}
+async function frInviteSheet(c){const C=frClub(c)||{name:($('#frnn')||{}).value||'',emo:FR.ne};const code=frCode(8);
+ try{await frFS().setDoc(frRef('invites',code),{club:c,name:C.name||'',emo:C.emo||'📚',by:me().name,t:Date.now()})}catch(e){return frBusy('Не получилось создать приглашение: '+(e.code||e.message))}
+ const url=location.origin+location.pathname+'#join='+code;FR.inv={code,url,text:`Привет! Приглашаю в мой читательский клуб ${C.emo||'📚'} «${C.name}» в Shelfie. Будем читать вместе 📖\n\nОткрой ссылку: ${url}\n\nЕсли Shelfie уже на главном экране: «Друзья» → «Вступить по коду» → ${code}`};
+ openSheet(`<h2 style="margin-top:8px">Пригласить в «${esc(C.name)}»</h2><p>Отправьте приглашение в WhatsApp, Telegram или СМС.</p><button class="btn full" data-fr="share">📤 Поделиться приглашением</button><button class="btn ghost full" style="margin-top:8px" data-fr="copy">Скопировать текст</button>
+ <div class="frcode">${code}</div><p class="mut" style="font-size:13px">Код для входа в клуб: друг вводит его в «Друзья» → «Вступить по коду». Нужен вход в Shelfie (почта или Google).</p>`);render()}
+function frCodeSheet(){openSheet(`<h2 style="margin-top:8px">Вступить по коду</h2><p class="mut">Код из приглашения друга, 8 букв и цифр.</p><input id="frjc" maxlength="12" autocapitalize="characters" autocomplete="off" placeholder="Например: K7M2QXPA" style="text-transform:uppercase;letter-spacing:2px;font-weight:800"><button class="btn full" style="margin-top:12px" data-fr="joincode">Вступить</button>`)}
+async function frJoinAsk(code){code=code||FR.pendingJoin;if(!code||!FR.uid||!S)return;if(kid()){return}FR.pendingJoin=null;
+ let inv;try{const s=await frFS().getDoc(frRef('invites',code.toUpperCase()));if(!s.exists())return openSheet(`<h2 style="margin-top:8px">Приглашение не найдено</h2><p>Проверьте код: <b>${esc(code)}</b>. Попросите друга прислать новое приглашение.</p>`);inv=s.data()}catch(e){return openSheet(`<h2 style="margin-top:8px">Не получилось</h2><p class="mut">${esc(e.code||e.message)}</p>`)}
+ if(FR.clubs[inv.club]){FR.cur=inv.club;FR.view='chat';tab='friends';closeSheet();return render()}
+ FR.ji={code:code.toUpperCase(),...inv};tab='friends';render();openSheet(`<div style="text-align:center;margin-top:8px"><div style="font-size:54px">${esc(inv.emo||'📚')}</div><h2>«${esc(inv.name)}»</h2><p>${esc(inv.by||'Друг')} приглашает вас в читательский клуб.</p><p class="mut">Друзья увидят ваше имя, на какой странице вы в книгах клуба и сколько читаете. Остальные ваши записи остаются личными.</p></div><button class="btn full" data-fr="joinok">Вступить</button>`)}
+async function frJoinOk(){const J=FR.ji;if(!J)return;const F=frFS();
+ try{await F.updateDoc(frRef('clubs',J.club),{members:F.arrayUnion(FR.uid),['mi.'+FR.uid]:frMi(),inv:J.code});FR.cur=J.club;FR.view='chat';tab='friends';closeSheet();frSys(J.club,`👋 ${me().name} в клубе!`);render()}
+ catch(e){openSheet(`<h2 style="margin-top:8px">Не получилось вступить</h2><p class="mut">${esc(e.code||e.message)}</p>`)}}
+function frShareSheet(title,text){FR.sh={text,url:location.origin+location.pathname};openSheet(`<h2 style="margin-top:8px">${esc(title)}</h2><p>Отправить напоминание в WhatsApp или Telegram? Так друг точно увидит, даже если Shelfie закрыт.</p><div class="card" style="white-space:pre-wrap">${esc(text)}</div><button class="btn full" data-fr="share2">📤 Отправить в мессенджер</button><button class="btn ghost full" style="margin-top:8px" data-close>Не нужно</button>`);render()}
+function frDoShare(o){if(navigator.share){navigator.share(o).catch(()=>{})}else frCopy(o.text+(o.url&&!o.text.includes(o.url)?'\n'+o.url:''))}
+function frCopy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>frBusy('Скопировано ✓')).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');frBusy('Скопировано ✓')}catch(e){}a.remove()})}
+
+// личная карточка книги: кто из друзей её читает
+function frBookCard(b){if(!FR.uid||kid())return '';const out=[];Object.values(FR.clubs).forEach(C=>{const cb=(C.books||[]).find(x=>frMatch(x,b));if(!cb)return;
+ out.push(`<div class="frbk"><b>${esc(C.emo||'🤝')} ${esc(C.name)}</b>${(C.members||[]).filter(u=>u!==FR.uid).map(u=>{const x=((((FR.prog[C.id]||{})[u]||{}).books)||{})[cb.k];return `<span>${frAva(C.id,u,'sm')}${esc(frName(C.id,u))}: ${x?x.st==='done'?'✓':x.pg+' стр.':'—'}</span>`}).join('')}<button class="btn ghost small" data-fr="talk" data-c="${C.id}" data-k="${cb.k}">💬 Обсудить</button></div>`)});
+ return out.length?`<div class="frbks">${out.join('')}</div>`:''}
+
+// ---------- нажатия ----------
+window.addEventListener('click',e=>{const t=e.target.closest('[data-fr]');if(!t)return;
+ if(e.target.closest('a'))return;e.stopPropagation();e.preventDefault();const d=t.dataset,c=d.c||FR.cur,a=d.fr,F=frFS();
+ const C=c&&frClub(c);
+ if(a==='login')return authScreen();
+ if(a==='openclub'){FR.cur=d.c;FR.view=d.v||'chat';tab='friends';closeSheet();const x=$('#frtoast');if(x&&x.contains(t))x.remove();render();scrollTo(0,0);return}
+ if(a==='back'){FR.cur=null;FR.panel='';return render()}
+ if(a==='view'){FR.view=d.v;FR.panel='';render();scrollTo(0,0);return}
+ if(a==='new')return frNewSheet();
+ if(a==='ne'){FR.ne=d.e;document.querySelectorAll('[data-fr="ne"]').forEach(b=>b.classList.toggle('on',b===t));return}
+ if(a==='create')return frCreate();
+ if(a==='code')return frCodeSheet();
+ if(a==='joincode'){const v=($('#frjc').value||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(v.length<6)return $('#frjc').focus();return frJoinAsk(v)}
+ if(a==='joinok')return frJoinOk();
+ if(a==='invite')return frInviteSheet(c);
+ if(a==='share'&&FR.inv)return frDoShare({title:'Shelfie',text:FR.inv.text});
+ if(a==='copy'&&FR.inv)return frCopy(FR.inv.text);
+ if(a==='share2'&&FR.sh){frDoShare({title:'Shelfie',text:FR.sh.text+'\n'+FR.sh.url});return}
+ if(a==='notif'){if(window.Notification)Notification.requestPermission().then(()=>render());return}
+ if(!C)return;
+ // чат
+ if(a==='send'){const tx=($('#frtx').value||'').trim();if(!tx)return;$('#frtx').value='';$('#frtx').style.height='';frSend(c,{tx});return}
+ if(a==='tag'){FR.tag[c]=d.k;return render()}
+ if(a==='panel'){FR.panel=FR.panel===d.p&&t.closest('.frbar')?'':d.p;const p=$('#frpanel');if(p){p.hidden=!FR.panel;p.innerHTML=FR.panel?frPanelHTML(c):''}return}
+ if(a==='emoji'){const x=$('#frtx');if(x){const s=x.selectionStart??x.value.length;x.value=x.value.slice(0,s)+d.e+x.value.slice(x.selectionEnd??s)}return}
+ if(a==='stk'){frSend(c,{ty:'stk',s:d.s,k:''});return}
+ if(a==='mic')return frRecStart();
+ if(a==='recx')return frRecStop(false);
+ if(a==='recok')return frRecStop(true);
+ if(a==='play')return frPlay(d.id);
+ if(a==='noreply'){FR.reply=null;const r=$('.frreply');if(r)r.remove();return}
+ if(a==='attach')return openSheet(`<h2 style="margin-top:8px">Отправить</h2><div class="frattach">
+  <label>📷<span>Фото</span><input type="file" accept="image/*" data-frfile="img" hidden></label>
+  <label>📎<span>Файл или книга</span><input type="file" data-frfile="file" hidden></label>
+  <button data-fr="quote">💬<span>Цитата</span></button><button data-fr="poll">📊<span>Опрос</span></button>
+  <button data-fr="addgoal">🎯<span>Цель</span></button><button data-fr="nudge">👋<span>Позвать почитать</span></button></div>
+  <p class="mut" style="font-size:13px">Файлы до 5 МБ: книги EPUB/FB2/PDF, опросники, документы. Книгу друзья одним нажатием добавят в свою читалку.</p>`);
+ if(a==='msg'){const m=frMsg(d.id);if(!m)return;const sp=t.querySelector('.frsp');if(sp&&!FR.open[m.id]){FR.open[m.id]=1;return frDrawMsgs()}
+  if(m.ty==='img'&&e.target.closest('.frimg'))return frViewImg(m);if(m.ty==='voice'&&e.target.closest('.frvoice'))return frPlay(m.id);if(e.target.closest('.frpoll,.linkbtn,.btn'))return;
+  const mine=m.u===FR.uid,txt=m.tx||(m.q&&m.q.x)||'';
+  return openSheet(`<div class="frreact">${FR_REACT.map(x=>`<button data-fr="react" data-id="${m.id}" data-e="${x}" class="${(m.r||{})[FR.uid]===x?'on':''}">${x}</button>`).join('')}</div>
+  <div class="fracts"><button data-fr="reply" data-id="${m.id}">↩︎ Ответить</button>${txt?`<button data-fr="copytx" data-id="${m.id}">📋 Скопировать</button>`:''}${m.ty==='quote'?`<button data-fr="qimg" data-id="${m.id}">🖼 Картинкой</button>`:''}${m.ty==='stk'&&String(m.s).startsWith('c:')&&((FR.stk[c]||{})[String(m.s).slice(2)]||{}).by===FR.uid?`<button data-fr="delstk" data-s="${esc(m.s)}">🗑 Удалить мой стикер из набора</button>`:''}${mine?`<button data-fr="delmsg" data-id="${m.id}">🗑 Удалить</button>`:''}</div>`)}
+ if(a==='react'){const m=frMsg(d.id);if(!m)return;const cur=(m.r||{})[FR.uid];F.updateDoc(frRef('clubs',c,'msgs',m.id),{['r.'+FR.uid]:cur===d.e?F.deleteField():d.e}).catch(er=>frBusy('Не получилось: '+er.code));if($('#sheet').classList.contains('open'))closeSheet();return}
+ if(a==='reply'){const m=frMsg(d.id);if(!m)return;FR.reply={c,id:m.id,n:frName(c,m.u),tx:frShort(c,m)};closeSheet();FR.view='chat';render();setTimeout(()=>{const x=$('#frtx');if(x)x.focus()},50);return}
+ if(a==='copytx'){const m=frMsg(d.id);closeSheet();return frCopy(m.tx||(m.q&&m.q.x)||'')}
+ if(a==='delmsg'){const m=frMsg(d.id);if(!m)return;if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Точно удалить? Нажмите ещё раз';return}closeSheet();F.deleteDoc(frRef('clubs',c,'msgs',m.id)).catch(()=>{});if(m.bl)for(let i=0;i<m.bl.n;i++)F.deleteDoc(frRef('clubs',c,'blobs',m.bl.id+'_'+i)).catch(()=>{});return}
+ if(a==='delstk'){closeSheet();F.deleteDoc(frRef('clubs',c,'stk',String(d.s).slice(2))).catch(()=>{});return}
+ if(a==='viewimg'){const m=frMsg(d.id);if(m)frViewImg(m);return}
+ if(a==='dl'||a==='bookin'){const m=frMsg(d.id);if(!m)return;frBusy('Загружаю файл…');frBlob(c,m.bl).then(async url=>{const x=$('#frtoast');if(x)x.remove();
+   if(a==='bookin'){const r=await fetch(url),b=await r.blob();rdImport(new File([b],m.bl.name,{type:m.bl.mime||''}));return}
+   const l=document.createElement('a');l.href=url;l.download=m.bl.name||'file';l.target='_blank';document.body.appendChild(l);l.click();l.remove()}).catch(er=>frBusy('Не загрузилось: '+(er.message||er)));return}
+ if(a==='vote'){const m=frMsg(d.id);if(!m)return;const i=+d.i,cur=((m.votes||{})[FR.uid]||[]).slice();let nv;if((m.poll||{}).multi)nv=cur.includes(i)?cur.filter(x=>x!==i):[...cur,i];else nv=cur.includes(i)?[]:[i];
+  F.updateDoc(frRef('clubs',c,'msgs',m.id),{['votes.'+FR.uid]:nv.length?nv:F.deleteField()}).catch(er=>frBusy('Не получилось: '+er.code));return}
+ if(a==='qimg'){const m=frMsg(d.id);if(m)frQuoteImg(m.q||{});return}
+ if(a==='qshare'){if(FR.qfile&&navigator.canShare&&navigator.canShare({files:[FR.qfile]}))navigator.share({files:[FR.qfile]}).catch(()=>{});else frBusy('Нажмите на картинку и подержите, чтобы сохранить');return}
+ if(a==='qsave'){const m=frMsg(d.id);if(!m)return;const q=m.q||{};const b=S.books.find(x=>x.profile===S.active&&norm(x.title)===norm(q.b||''));if(!b)return frBusy('Сначала добавьте эту книгу себе — тогда цитата сохранится к ней');
+  (b.quotes=b.quotes||[]).push({id:uid(),text:q.x,page:q.pg||'',date:today(),fav:true,note:'от '+frName(c,m.u)});save();return frBusy('Цитата сохранена в «Любимое» ♡')}
+ if(a==='quote')return frQuoteSheet(c);
+ if(a==='qb'){FR.qb=d.id;return frQuoteSheet(c,true)}
+ if(a==='qcol'){FR.qcol=d.col;document.querySelectorAll('[data-fr="qcol"]').forEach(b=>b.classList.toggle('on',b===t));return}
+ if(a==='qmy'){const b=S.books.find(x=>x.id===FR.qb),q=b&&(b.quotes||[]).find(x=>x.id===d.id);if(!q)return;closeSheet();frSend(c,{ty:'quote',q:{x:q.text,b:b.title,a:b.author||'',pg:q.page||'',col:FR.qcol||'#f4e7c9'},k:frKeyOf(c,b)});return}
+ if(a==='qsend'){const x=($('#frqx').value||'').trim();if(!x)return $('#frqx').focus();const b=S.books.find(y=>y.id===FR.qb);closeSheet();frSend(c,{ty:'quote',q:{x,b:b?b.title:($('#frqb')||{}).value||'',a:b?b.author||'':'',pg:($('#frqp').value||'').trim(),col:FR.qcol||'#f4e7c9'},k:b?frKeyOf(c,b):''});return}
+ if(a==='poll')return frPollSheet(c);
+ if(a==='popt'){const w=$('#frpo');if(w&&w.children.length<8)w.insertAdjacentHTML('beforeend',`<input placeholder="Вариант ${w.children.length+1}" maxlength="80">`);return}
+ if(a==='psend'){const q=($('#frpq').value||'').trim(),o=[...document.querySelectorAll('#frpo input')].map(x=>x.value.trim()).filter(Boolean);if(!q||o.length<2)return frBusy('Нужен вопрос и хотя бы 2 варианта');closeSheet();frSend(c,{ty:'poll',poll:{q,o,multi:$('#frpm').checked},votes:{},k:''});return}
+ if(a==='votebook'){const B=(C.books||[]);FR.view='chat';closeSheet();frSend(c,{ty:'poll',poll:{q:'Что читаем дальше?',o:B.map(x=>x.t).slice(0,8),multi:true},votes:{},k:''}).then(()=>render());return}
+ if(a==='nudge')return openSheet(`<h2 style="margin-top:8px">👋 Позвать почитать</h2><div class="chips">${[['all','👥 Всех'],...(C.members||[]).filter(u=>u!==FR.uid).map(u=>[u,frName(c,u)])].map(([k,n])=>`<button class="chip ${(d.to||'all')===k?'on':''}" data-fr="nto" data-v="${k}">${esc(n)}</button>`).join('')}</div><input id="frnt" maxlength="120" placeholder="Пара слов (можно не писать)" style="margin-top:8px"><button class="btn full" style="margin-top:12px" data-fr="nsend" data-to="${d.to||'all'}">Позвать</button>`);
+ if(a==='nto'){document.querySelectorAll('[data-fr="nto"]').forEach(b=>b.classList.toggle('on',b===t));$('[data-fr="nsend"]').dataset.to=d.v;return}
+ if(a==='nsend'){const to=d.to||'all',tx=($('#frnt').value||'').trim();frSend(c,{ty:'nudge',to,tx,k:'',noReply:1});frShareSheet('Позвали ✓',`👋 ${to==='all'?'Друзья':frName(c,to)}, пора почитать! ${tx?tx+' ':''}Жду в клубе ${C.emo||''} «${C.name}» в Shelfie 📚`);return}
+ // книги
+ if(a==='addbook')return frAddBookSheet(c);
+ if(a==='addmine'){const b=S.books.find(x=>x.id===d.id);if(b)frAddBook(c,{t:b.title,a:b.author||'',pg:b.pages||0,cv:b.cover||'',lib:b.lib||'',cat:b.cat||'',g:b.genre||''});return}
+ if(a==='addlib'){const x=RD_LIB.find(y=>y.id===d.id);if(x)frAddBook(c,{t:x.t,a:x.a,pg:0,cv:'books/'+x.id+'.jpg',lib:x.id,cat:'',g:''});return}
+ if(a==='addnew'){const tt=($('#frbt').value||'').trim();if(!tt)return $('#frbt').focus();frAddBook(c,{t:tt,a:($('#frba').value||'').trim(),pg:+$('#frbp').value||0,cv:'',lib:'',cat:'',g:''});return}
+ if(a==='join')return frJoinBook(c,d.k);
+ if(a==='talk'){FR.cur=c;FR.view='chat';FR.tag[c]=frMyBook(c,frCB(c,d.k))?d.k:'';tab='friends';closeSheet();render();return}
+ if(a==='setcur'){F.updateDoc(frRef('clubs',c),{cur:d.k}).catch(()=>{});return}
+ if(a==='delbook'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Точно убрать? Нажмите ещё раз';return}const books=(C.books||[]).filter(x=>x.k!==d.k);F.updateDoc(frRef('clubs',c),{books,...(C.cur===d.k?{cur:(books[0]||{}).k||''}:{})}).catch(()=>{});return}
+ // цели
+ if(a==='addgoal'){FR.gd=null;return frGoalSheet(c)}
+ if(a==='gd'){const D=FR.gd;const gn=$('#frgn'),gto=$('#frgto'),gt=$('#frgt');if(gn)D.n=+gn.value||D.n;if(gto&&gto.value)D.to=gto.value;if(gt)D.title=gt.value;D[d.f]=d.v;return frGoalSheet(c)}
+ if(a==='savegoal')return frSaveGoal(c);
+ if(a==='delgoal'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='точно убрать?';return}F.updateDoc(frRef('clubs',c),{goals:(C.goals||[]).filter(g=>g.id!==d.id)}).catch(()=>{});return}
+ if(a==='gdrop'){Object.values(S.cgoals||{}).forEach(L=>{if(Array.isArray(L)){const i=L.findIndex(x=>x.id===d.id);if(i>=0)L.splice(i,1)}});S.frx=S.frx||{m:[],x:[]};if(!S.frx.x.includes(d.id))S.frx.x.push(d.id);save();closeSheet();render();return}
+ // графики
+ if(a==='chp'){FR.chP=+d.v;return render()}
+ if(a==='chm'){FR.chM=d.v;return render()}
+ if(a==='member'){const P=(FR.prog[c]||{})[d.u]||{},cu=P.cur;const wk=Object.entries(P.days||{}).filter(([k])=>k>=addDays(today(),-6)).reduce((s,[,v])=>[s[0]+v[0],s[1]+v[1]],[0,0]);
+  return openSheet(`<div style="text-align:center;margin-top:8px">${frAva(c,d.u,'lg')}<h2>${esc(frName(c,d.u))}</h2></div><div class="stats"><div class="stat"><b>${P.st||0} 🔥</b>дней подряд</div><div class="stat"><b>${fmtMin(wk[0])}</b>за 7 дней</div><div class="stat"><b>${P.yd||0}</b>книг в этом году</div></div>
+  ${cu?`<div class="card">📖 Сейчас: <b>«${esc(cu.t)}»</b> — ${cu.au?'':'стр. '+cu.pg+(cu.tot?' из '+cu.tot:'')+' · '}${Math.round(cu.p)}%</div>`:''}${d.u!==FR.uid?`<div class="row" style="gap:8px"><button class="btn grow" data-fr="nudge" data-to="${d.u}">👋 Позвать почитать</button><button class="btn ghost grow" data-fr="addgoal">🎯 Цель</button></div>`:''}${P.upd?`<p class="mut" style="font-size:13px;text-align:center">обновлено ${frTime(P.upd)}</p>`:''}`)}
+ // клуб
+ if(a==='cemo'){F.updateDoc(frRef('clubs',c),{emo:d.e}).catch(()=>{});return}
+ if(a==='cname'){const v=($('#frcn').value||'').trim();if(v)F.updateDoc(frRef('clubs',c),{name:v}).then(()=>frBusy('Сохранено ✓')).catch(()=>{});return}
+ if(a==='kick'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='точно?';return}F.updateDoc(frRef('clubs',c),{members:F.arrayRemove(d.u)}).catch(er=>frBusy(er.code));return}
+ if(a==='leave'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Точно выйти? Нажмите ещё раз';return}frSys(c,`🚪 ${me().name} вышел(ла) из клуба`);F.deleteDoc(frRef('clubs',c,'prog',FR.uid)).catch(()=>{}).then(()=>F.updateDoc(frRef('clubs',c),{members:F.arrayRemove(FR.uid)})).then(()=>{FR.cur=null;render()}).catch(er=>frBusy(er.code));return}
+ if(a==='delclub'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Удалить клуб для всех? Нажмите ещё раз';return}F.deleteDoc(frRef('clubs',c)).then(()=>{FR.cur=null;render()}).catch(er=>frBusy(er.code));return}
+},true);
+document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='frtx'&&e.key==='Enter'&&!e.shiftKey&&!/iPhone|iPad|Android/.test(navigator.userAgent)){e.preventDefault();const b=$('[data-fr="send"]');if(b)b.click()}});
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='frtx'){const x=e.target;x.style.height='';x.style.height=Math.min(140,x.scrollHeight)+'px'}});
+const frKeyOf=(c,b)=>((frClub(c).books||[]).find(x=>frMatch(x,b))||{}).k||'';
+function frViewImg(m){frBlob(FR.cur,m.bl).then(u=>openSheet(`<img src="${u}" alt="фото" style="width:100%;border-radius:12px;margin-top:30px">${m.tx?`<p>${frLink(m.tx)}</p>`:''}`)).catch(()=>{})}
+function frQuoteSheet(c,keep){const pid=frPid(c),B=S.books.filter(b=>b.profile===pid&&(b.status==='reading'||(b.quotes||[]).length));if(!keep)FR.qb=(B.find(b=>frKeyOf(c,b)===FR.tag[c])||B[0]||{}).id;const b=B.find(x=>x.id===FR.qb);
+ const cols=['#f4e7c9','#dbe8d4','#d6e4f0','#ecd9ec','#f6d5cf','#fdf3b5'];FR.qcol=FR.qcol||cols[0];
+ openSheet(`<h2 style="margin-top:8px">💬 Цитата</h2><label>Из какой книги</label><div class="chips">${B.slice(0,12).map(x=>`<button class="chip ${x.id===FR.qb?'on':''}" data-fr="qb" data-id="${x.id}">${esc(x.title.slice(0,26))}</button>`).join('')}</div>
+ <label>Цвет карточки</label><div class="chips">${cols.map(x=>`<button class="chip frcol ${FR.qcol===x?'on':''}" data-fr="qcol" data-col="${x}" style="background:${x}" aria-label="цвет"></button>`).join('')}</div>
+ ${b&&(b.quotes||[]).length?`<label>Мои цитаты — нажмите, чтобы отправить</label><div class="frmyq">${b.quotes.slice().reverse().slice(0,20).map(q=>`<button data-fr="qmy" data-id="${q.id}">«${esc(String(q.text).slice(0,140))}»${q.page?` <small>стр. ${esc(q.page)}</small>`:''}</button>`).join('')}</div>`:''}
+ <label for="frqx">Или новая</label><textarea id="frqx" placeholder="Текст цитаты"></textarea>${b?'':'<input id="frqb" placeholder="Книга" style="margin-top:8px">'}<input id="frqp" placeholder="Страница" inputmode="numeric" style="margin-top:8px" value="${b?b.page||'':''}"><button class="btn full" style="margin-top:12px" data-fr="qsend">Отправить</button>`)}
+function frPollSheet(c){openSheet(`<h2 style="margin-top:8px">📊 Опрос</h2><label for="frpq">Вопрос</label><input id="frpq" maxlength="140" placeholder="Например: Кто любимый герой?"><label>Варианты</label><div id="frpo" class="frpo"><input placeholder="Вариант 1" maxlength="80"><input placeholder="Вариант 2" maxlength="80"><input placeholder="Вариант 3" maxlength="80"></div><button class="linkbtn" data-fr="popt">＋ ещё вариант</button>
+ <label class="row" style="gap:8px;margin-top:10px"><input type="checkbox" id="frpm" style="width:auto"> можно выбрать несколько</label><button class="btn full" style="margin-top:12px" data-fr="psend">Отправить опрос</button>`)}
+window.__shelfie=()=>({S,save,render,today,ymd,myGoals,goalProg,FR}); // для проверки и отладки
 
 // ---------- PWA: вход, облако, офлайн ----------
 const PMAP=['goals','ygoals','stickers','stcyc','tech','techUsed','timers','mood','chal','summer','smark','kaward','kgoals','cgoals','qday','notif'];

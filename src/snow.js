@@ -1,6 +1,6 @@
 // ---------- зимний снежок (1 декабря — конец февраля) ----------
 const SNOW={k:'shelfie_snow',busy:false,t:0};
-const snowCfg=()=>{let c={};try{c=JSON.parse(localStorage.getItem(SNOW.k)||'{}')}catch(e){}return {on:c.on!==false,min:Math.max(1,Math.min(120,+c.min||30)),n:+c.n||0}};
+const snowCfg=()=>{let c={};try{c=JSON.parse(localStorage.getItem(SNOW.k)||'{}')}catch(e){}return {on:c.on!==false,min:Math.max(1,Math.min(120,+c.min||5)),n:+c.n||0}};
 const snowSave=c=>{try{localStorage.setItem(SNOW.k,JSON.stringify(c))}catch(e){}};
 const snowSeason=()=>{const m=new Date().getMonth();return m===11||m===0||m===1};
 function snowPlan(first){clearTimeout(SNOW.t);const c=snowCfg();if(!c.on||!snowSeason())return;SNOW.t=setTimeout(()=>{snowRun();snowPlan()},first?2500:c.min*60000)}

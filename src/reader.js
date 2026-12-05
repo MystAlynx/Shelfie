@@ -463,3 +463,32 @@ function rdFinishBook(){const b=rdBook();if(!b)return;RD.atEnd=true;
  const ak=$('#apptoast');if(ak)ak.remove();
  if(kid())return quizSheet(b.id);
  bookSheet(b.id);rdAppToast('Книга прочитана ✓ Можно поставить оценку и написать отзыв')}
+
+// --- уровни вопросов после книги: формат зависит от уровня и возраста ---
+const QL_REC={'1–3':'baby','4–5':'baby','6–7':'mid','8–10':'mid','11–12':'big','13–14':'big'};
+const QL_AGE=a=>['1–3','4–5','6–7','8–10','11–12','13–14'].indexOf(a);
+// какой «вариант» уровня включён для этого возраста
+function qlBand(lvl,age){const i=QL_AGE(age);if(lvl==='baby')return i>=1?'b2':'b1';if(lvl==='mid')return i>=0&&i<=2?'m1':'m2';return i>=5?'g2':'g1'}
+const QL_TXT={
+ b1:'<b>Малыш, вариант для 1–3 лет.</b> 4 вопроса-картинки, на каждый 2 большие картинки. Неправильных ответов нет: ребёнок просто показывает, а взрослый читает вопрос вслух (кнопка 🔊). Потом «Тебе понравилось?».',
+ b2:'<b>Малыш, вариант для 4 лет и старше.</b> 6 вопросов-картинок, по 3 картинки, верная одна. Если ошибся, можно попробовать ещё, а после второй ошибки верная картинка подсветится. Вопрос можно прослушать (🔊).',
+ m1:'<b>Средний, вариант до 7 лет.</b> 5 вопросов, по 3 варианта с картинкой и словом, верный один. Потом игра «разложи по порядку» из 4 картинок сказки.',
+ m2:'<b>Средний, вариант для 8 лет и старше.</b> 7 вопросов, по 4 варианта, верный один. Потом «разложи по порядку» все сцены книги.',
+ g1:'<b>Старший, вариант до 12 лет.</b> Ребёнок выбирает: ответить на 3–5 вопросов своими словами (к каждому есть подсказка) или пересказать книгу по плану из 6 пунктов. Можно печатать или говорить голосом.',
+ g2:'<b>Старший, вариант для 13–14 лет.</b> Вопросы глубже: кроме вопросов по книге ещё «Что бы ты сделал(а) на месте героя?» и «Согласен(на) ли ты с концовкой?». Пересказ по плану, пункты плана открываются по одному, только если нужна подсказка. Текстом или голосом.'};
+const QL_NAME={baby:'Малыш',mid:'Средний',big:'Старший'};
+function qlDescHTML(p){const lvl=p.level||'mid',age=p.age||'6–7',rec=QL_REC[age];
+ return `<p class="mut" style="margin:10px 0 4px">${QL_TXT[qlBand(lvl,age)]}</p>${rec&&rec!==lvl?`<p class="note" style="margin:6px 0 0">Для ${age} лет обычно подходит «${QL_NAME[rec]}». <button class="linkbtn" data-level="${rec}" style="border:0;background:none;color:var(--acc);font-weight:700;padding:0">Выбрать</button></p>`:''}`}
+function quizTune(big){const p=me()||{},band=qlBand(quiz.lvl,p.age),pickO=(s,n)=>{if(!s.o||s.o.length<=n)return s;const ok=s.free?null:s.o.find(o=>o[1]===s.ok);let rest=s.o.filter(o=>o!==ok);rest=shuffle(rest).slice(0,ok?n-1:n);return {...s,o:shuffle(ok?[ok,...rest]:rest)}};
+ if(big){if(band==='g2'&&quiz.mode==='qa'){quiz.steps.push({q:'Что бы ты сделал(а) на месте главного героя? Почему?',h:'Вспомни самый трудный момент для героя',text:true},{q:'Согласен(на) ли ты с концовкой? Как бы ты её изменил(а)?',h:'Что могло пойти иначе?',text:true})}
+  if(band==='g1'&&quiz.mode==='qa'&&quiz.steps.length>5)quiz.steps=quiz.steps.slice(0,5);return}
+ if(quiz.mode==='baby'){
+  if(band==='b1'){quiz.steps=quiz.steps.slice(0,4).map(s=>({...s,o:s.o.slice(0,2),free:true}))}
+  else{const pool=[];quiz.steps.forEach(s=>s.o.forEach(o=>{if(!pool.some(x=>x[1]===o[1]))pool.push(o)}));
+   quiz.steps=quiz.steps.slice(0,6).map(s=>{if(!s.okp)return s;const ex=shuffle(pool.filter(o=>!s.o.some(x=>x[1]===o[1]))).slice(0,1);return {...s,o:shuffle([...s.o,...ex]),free:false,ok:s.okp[1]}})}
+  return}
+ if(quiz.mode==='mid'){const ord=quiz.steps.filter(s=>s.order),qs=quiz.steps.filter(s=>!s.order);
+  if(band==='m1'){let q2=qs.filter(s=>!s.part).slice(0,5).map(s=>pickO(s,3));const parts=qs.filter(s=>s.part).map(s=>pickO(s,3));
+   if(ord.length&&quiz.sc&&quiz.sc.length>4){const n=quiz.sc.length,keep=[0,Math.round((n-1)/3),Math.round(2*(n-1)/3),n-1].filter((x,i,A)=>A.indexOf(x)===i);quiz.sc=keep.map(i=>quiz.sc[i]);ord[0].idx=shuffle(quiz.sc.map((_,i)=>i))}
+   quiz.steps=[...q2,...parts,...ord]}
+  return}}

@@ -72,6 +72,11 @@ function startLocal(){""")
 rep("pr.done>=pr.n?'🏆':PLANT[", "pr.done>=pr.n?'🌳':PLANT[")
 rep("<span class=\"pl\">${done?'🌟':PLANT[", "<span class=\"pl\">${done?'🌳':PLANT[")
 rep("sp.done>=sp.n?'🏆':'☀️'", "sp.done>=sp.n?'🌳':PLANT[Math.min(3,Math.floor((sp.n?sp.done/sp.n:0)*4))]")
+
+# уровни вопросов: формат по уровню и возрасту, своё описание
+rep("else{quiz.mode=null;quiz.p=p}\n quizRender();\n}", "else{quiz.mode=null;quiz.p=p}\n quizTune();quizRender();\n}")
+rep("plan:true}];quizRender()}", "plan:true}];quizTune(true);quizRender()}")
+rep('<p class="mut">Малыш — 5–6 вопросов по 2 картинки. Средний — вопросы с 4 вариантами, правильный один, потом «собери историю по порядку». Старший — сложные вопросы или пересказ своими словами, текстом или голосом.</p><label>Возраст (для библиотеки)</label>', '${qlDescHTML(me())}<label>Возраст (для библиотеки и вопросов)</label>')
 rep('function hourCheck(){if(!S)return;', 'function hourCheck(){if(!S||window.__rdOpen)return;')
 rep("if($('#sheet')&&$('#sheet').classList.contains('open'))return;location.reload()", "if(($('#sheet')&&$('#sheet').classList.contains('open'))||window.__rdOpen)return;location.reload()")
 # удаление книги — удалить и файл

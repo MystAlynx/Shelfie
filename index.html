@@ -1403,7 +1403,9 @@ const accountCard=()=>`<div class="card"><h3>Аккаунт</h3>${CU?`<p style="
 let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e});
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const installCard=()=>isStandalone()?'':`<div class="card"><h3>Значок на экране</h3>${bip?'<button class="btn full" data-install>Установить Shelfie</button>':/iPhone|iPad|Macintosh/.test(navigator.userAgent)?'<p class="mut">Откройте эту страницу в Safari, нажмите «Поделиться» (квадрат со стрелкой) → «На экран “Домой”» → «Добавить».</p>':'<p class="mut">В Chrome нажмите ⋮ (три точки) → «Установить приложение» или «Добавить на главный экран».</p>'}</div>`;
-document.addEventListener('click',e=>{const t=e.target.closest('[data-logout],[data-install],[data-login]');if(t&&'login' in t.dataset){e.stopPropagation();if(window.SFB&&window.FBCONF&&window.FBCONF.apiKey)authScreen();return}if(!t)return;e.stopPropagation();
+document.addEventListener('click',e=>{const cfg=window.SFB&&window.FBCONF&&window.FBCONF.apiKey;
+ const ak=e.target.closest('[data-addkid]');if(ak&&!CU&&cfg){e.stopPropagation();openSheet('<div style="text-align:center;font-size:44px;margin-top:8px">🔒</div><h2 style="text-align:center">Нужен вход в аккаунт</h2><p class="mut" style="text-align:center">Чтобы создать детский профиль, пожалуйста, войдите в аккаунт. Так записи ребёнка сохранятся в облаке и будут видны вам на всех устройствах.</p><button class="btn full" data-login>Войти или создать аккаунт</button><button class="btn ghost full" style="margin-top:8px" data-close>Не сейчас</button>');return}
+ const t=e.target.closest('[data-logout],[data-install],[data-login]');if(t&&'login' in t.dataset){e.stopPropagation();if(cfg){closeSheet();authScreen()}return}if(!t)return;e.stopPropagation();
  if('logout' in t.dataset){if(confirm('Выйти из аккаунта на этом устройстве?')){try{localStorage.removeItem(cacheK())}catch(x){}window.SFB.logout()}}
  if('install' in t.dataset&&bip){bip.prompt();bip=null}},true);
 // ---------- запуск ----------

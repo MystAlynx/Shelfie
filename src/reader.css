@@ -22,13 +22,13 @@ mark.hl{color:inherit;border-radius:3px;padding:0 1px;background:color-mix(in sr
 mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 .rpin{display:inline-block;font-size:.75em;vertical-align:super;line-height:0;cursor:pointer;text-indent:0;user-select:none;-webkit-user-select:none}
 /* угол: таймер и страница */
-.rclock{position:absolute;top:calc(64px + env(safe-area-inset-top));right:10px;z-index:4;border:0;border-radius:999px;padding:4px 10px;font:700 12.5px Nunito,sans-serif;color:var(--mut);background:color-mix(in srgb,var(--rbg,var(--card)) 70%,transparent);opacity:.55;transition:opacity .2s,top .25s;min-height:28px;font-variant-numeric:tabular-nums}
+.rclock{position:absolute;top:calc(64px + env(safe-area-inset-top));right:10px;z-index:4;display:inline-flex;align-items:center;gap:6px;border:1px solid color-mix(in srgb,var(--mut) 45%,transparent);border-radius:999px;padding:3px 6px 3px 10px;font:700 12.5px Nunito,sans-serif;color:var(--mut);background:color-mix(in srgb,var(--rbg,var(--card)) 86%,transparent);box-shadow:0 1px 4px #0001;opacity:.85;transition:opacity .2s,top .25s;min-height:28px;font-variant-numeric:tabular-nums}
 #reader.clean .rclock{top:calc(8px + env(safe-area-inset-top))}
 .rclock:hover,.rclock:focus-visible{opacity:1}
-.rclock.paused{opacity:.85;color:var(--acc)}
+.rclock.paused{opacity:1;color:var(--acc);border-color:var(--acc)}
 .rpage{position:absolute;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:4;font:700 12px Nunito,sans-serif;color:var(--mut);background:color-mix(in srgb,var(--rbg,var(--card)) 80%,transparent);padding:2px 8px;border-radius:999px;pointer-events:none}
 .rtool{position:absolute;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:4;display:flex;flex-direction:column;gap:6px}
-.rtool button{width:44px;height:44px;border-radius:50%;background:color-mix(in srgb,var(--rbg,var(--card)) 82%,transparent);box-shadow:0 2px 8px #0002;opacity:.7;font-size:20px}
+.rtool button{width:52px;height:52px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1;background:color-mix(in srgb,var(--rbg,var(--card)) 82%,transparent);box-shadow:0 2px 8px #0002;opacity:.7;font-size:20px}
 .rtool button.on{opacity:1;box-shadow:0 0 0 3px var(--hc,var(--acc))}
 /* всплывающие панели читалки */
 .rpop{position:absolute;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(64px + env(safe-area-inset-bottom));width:min(94%,520px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px #0004;padding:12px 14px;max-height:70%;overflow:auto}
@@ -71,3 +71,18 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 .impcov .cover{width:110px}
 .apptoast{position:fixed;z-index:70;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));background:var(--btn);color:var(--btnink);padding:10px 16px;border-radius:16px;font-weight:700;font-size:14px;box-shadow:0 6px 18px #0003;max-width:92%;display:flex;gap:10px;align-items:center}
 .apptoast button{border:0;background:#fff3;color:inherit;border-radius:10px;padding:6px 10px;font-weight:800}
+
+.rclock .rci{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:color-mix(in srgb,var(--mut) 16%,transparent);color:inherit}
+.rclock.paused .rci{background:var(--acc);color:#fff}
+.rclock .rcd{width:6px;height:6px;border-radius:50%;background:#d9534f;animation:rdblink 1.6s infinite}
+.rclock .rcl{font-weight:800;text-transform:lowercase}
+@keyframes rdblink{50%{opacity:.25}}
+.rtool button small{font:700 9.5px Nunito,sans-serif;color:var(--mut);letter-spacing:.01em}
+.rtool button{opacity:.85}
+#reader.hint .rclock,#reader.hint .rtool button{animation:rdpulse 1.4s ease-in-out 3}
+@keyframes rdpulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 0%,transparent)}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--acc) 30%,transparent);opacity:1}}
+#rtips{position:absolute;inset:0;z-index:20}
+#rtips .rtring{position:absolute;border-radius:18px;box-shadow:0 0 0 9999px #0008,0 0 0 3px var(--acc);pointer-events:none;transition:all .25s}
+#rtips .rtbub{position:absolute;left:16px;right:16px;max-width:420px;margin:0 auto;background:var(--card);color:var(--ink);border-radius:18px;padding:14px 16px;box-shadow:0 8px 30px #0004;font:15px/1.45 Nunito,sans-serif}
+#rtips .rtbub p{margin:6px 0 10px}
+#rtips .rtbub .row{display:flex;gap:8px;align-items:center}

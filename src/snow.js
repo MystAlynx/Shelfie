@@ -35,7 +35,7 @@ function snowRun(force){const c=snowCfg();if(SNOW.busy||(!force&&(!c.on||!snowSe
    x.globalAlpha=al;x.beginPath();x.arc(fx,f.y,f.r,0,7);x.fill()});
   if(t>FALL*.35)F.forEach(f=>{if(f.land&&kind===0&&t<FALL&&Math.random()<.02){f.land=false;f.y=R(-30,-10);f.x=R(0,W)}});
   x.shadowBlur=0;
-  if(kind===0)pile(al,1-melt*.6,16*Math.min(1,t/FALL));
+  if(kind===0)pile(al,1-melt*.6,30*Math.min(1,t/FALL));
   if(kind===1){const g=Math.max(0,Math.min(1,(t-FALL*.4)/900));pile(al,1);snowman(al,(1-Math.pow(1-g,3))*(1-melt*.5))}
   if(kind===2){const g=Math.max(0,Math.min(1,(t-FALL*.35)/1400));glass(al*g,.6+.4*g)}
   if(t<FALL+MELT)requestAnimationFrame(frame);else{cv.remove();SNOW.busy=false}}

@@ -359,8 +359,8 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 <body>
 <div class="book" id="book"><main class="page" id="app"><p class="mut">Открываю дневник…</p></main><nav class="tabs" id="nav"></nav></div><button class="tglob" id="tglob" hidden></button>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
-<script src="fb.js?v=20261205053013"></script>
-<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.2 · 05.12 05:30";</script>
+<script src="fb.js?v=20261205053904"></script>
+<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.2 · 05.12 05:39";</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1842,7 +1842,7 @@ function snowRun(force){const c=snowCfg();if(SNOW.busy||(!force&&(!c.on||!snowSe
    x.globalAlpha=al;x.beginPath();x.arc(fx,f.y,f.r,0,7);x.fill()});
   if(t>FALL*.35)F.forEach(f=>{if(f.land&&kind===0&&t<FALL&&Math.random()<.02){f.land=false;f.y=R(-30,-10);f.x=R(0,W)}});
   x.shadowBlur=0;
-  if(kind===0)pile(al,1-melt*.6,16*Math.min(1,t/FALL));
+  if(kind===0)pile(al,1-melt*.6,30*Math.min(1,t/FALL));
   if(kind===1){const g=Math.max(0,Math.min(1,(t-FALL*.4)/900));pile(al,1);snowman(al,(1-Math.pow(1-g,3))*(1-melt*.5))}
   if(kind===2){const g=Math.max(0,Math.min(1,(t-FALL*.35)/1400));glass(al*g,.6+.4*g)}
   if(t<FALL+MELT)requestAnimationFrame(frame);else{cv.remove();SNOW.busy=false}}

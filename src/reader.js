@@ -160,7 +160,8 @@ function rdKind(name,buf){const u=new Uint8Array(buf.slice(0,8)),ext=(name.split
  if(u[0]===0x25&&u[1]===0x50&&u[2]===0x44&&u[3]===0x46)return 'pdf';
  if(u[0]===0x50&&u[1]===0x4b)return ext==='zip'&&/\.fb2\.zip$/i.test(name)?'fb2zip':ext==='epub'?'epub':'zip';
  if(ext==='fb2')return 'fb2';const head=new TextDecoder('utf-8').decode(new Uint8Array(buf.slice(0,600)));if(/<FictionBook/i.test(head))return 'fb2';
- if(ext==='epub')return 'epub';if(ext==='pdf')return 'pdf';if(['mobi','azw','azw3','djvu','doc','docx','rtf','cbz'].includes(ext))return 'no:'+ext;return 'txt'}
+ if(ext==='epub')return 'epub';if(ext==='pdf')return 'pdf';if(['mobi','azw','azw3','djvu','doc','docx','rtf','cbz','jpg','jpeg','png','heic','gif','webp','mp3','m4a','m4b','mp4','mov','xls','xlsx','ppt','pptx','pages','key','numbers'].includes(ext))return 'no:'+ext;
+ {const h=new Uint8Array(buf.slice(0,2000));let bad=0;for(const c of h)if(c===0||(c<9))bad++;if(bad>h.length*.02)return 'no:'+(ext||'?')}return 'txt'}
 async function rdParse(kind,buf,name){
  if(kind==='pdf')return rdParsePdf(buf);
  if(kind==='epub')return rdParseEpub(buf);
@@ -178,8 +179,9 @@ function rdCoverURL(src){return new Promise(res=>{if(!src)return res(null);
  const u=URL.createObjectURL(src),im=new Image();im.onload=()=>{draw(im);URL.revokeObjectURL(u)};im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u})}
 // --- загрузка файла ---
 let rdImp=null;
-const RD_ACCEPT='.epub,.fb2,.pdf,.txt,.zip,application/epub+zip,application/pdf,text/plain';
-const rdFileBtn=(label,attach,cls='btn')=>`<label class="${cls}" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer">${label}<input type="file" accept="${RD_ACCEPT}" data-rdfile="${attach||''}" hidden></label>`;
+// accept не ставим: iPhone/Android не знают тип .fb2 и делают такие файлы серыми. Формат проверяем сами.
+const RD_ACCEPT='';
+const rdFileBtn=(label,attach,cls='btn')=>`<label class="${cls}" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer">${label}<input type="file" data-rdfile="${attach||''}" hidden></label>`;
 async function rdImport(file,attachId){
  openSheet(`<div class="rload"><div style="font-size:40px">📖</div><b>Открываю «${esc(file.name)}»…</b><span class="mut">Большая книга может читаться полминуты.</span></div>`);
  try{const buf=await file.arrayBuffer(),kind=rdKind(file.name,buf);
@@ -367,7 +369,7 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('[data-rd],[data-rdst]');if(!t)return;
  if(t.dataset.rdst!==undefined){t.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===t));return}
  const k=t.dataset.rd,c=t.dataset.c,b=rdBook();e.stopPropagation();
- if(k==='upload'){const i=document.createElement('input');i.type='file';i.accept=RD_ACCEPT;i.onchange=()=>{if(i.files[0])rdImport(i.files[0])};i.click();return}
+ if(k==='upload'){const i=document.createElement('input');i.type='file';i.onchange=()=>{if(i.files[0])rdImport(i.files[0])};i.click();return}
  if(k==='impsave')return rdImpSave();
  if(k==='lib')return rdLibOpen(t.dataset.id);
  if(k==='read')return rdOpen(t.dataset.id);

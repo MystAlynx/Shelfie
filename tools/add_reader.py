@@ -12,7 +12,7 @@ root = os.path.dirname(os.path.abspath(__file__)) + '/..'
 h = open(base, encoding='utf-8').read()
 assert 'rdOpen' not in h, 'в base уже есть читалка — нужен index.html версии 6.1'
 css = open(root + '/src/reader.css', encoding='utf-8').read()
-js = open(root + '/src/reader.js', encoding='utf-8').read()
+js = open(root + '/src/reader.js', encoding='utf-8').read() + '\n' + open(root + '/src/snow.js', encoding='utf-8').read()
 
 def rep(a, b, count=1):
     global h
@@ -49,6 +49,8 @@ rep('function hourCheck(){if(!S)return;', 'function hourCheck(){if(!S||window.__
 rep("if($('#sheet')&&$('#sheet').classList.contains('open'))return;location.reload()", "if(($('#sheet')&&$('#sheet').classList.contains('open'))||window.__rdOpen)return;location.reload()")
 # удаление книги — удалить и файл
 rep('if(t.dataset.sure){S.books=S.books.filter(x=>x!==b);', 'if(t.dataset.sure){rdForget(b.id);S.books=S.books.filter(x=>x!==b);')
+# снежок: настройка в профиле
+rep("return head('профиль')+", "return head('профиль')+snowCard()+")
 # версия
 ver = time.strftime('%Y%m%d%H%M%S')
 h, n = re.subn(r'window\.SHELFIE_VER="[^"]*"', 'window.SHELFIE_VER="6.2 · ' + time.strftime('%d.%m %H:%M') + '"', h)

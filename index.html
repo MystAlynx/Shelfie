@@ -373,13 +373,18 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 .rend{margin:36px auto 90px;max-width:420px;text-align:center;padding:22px 18px;border:1px dashed color-mix(in srgb,var(--mut) 50%,transparent);border-radius:20px;font-family:Nunito,sans-serif}
 .rend b{display:block;font-size:20px;margin:6px 0}
 .rend p{margin:4px 0 14px;font-size:14px}
+.kans{border-top:1px solid var(--line);padding:10px 0}
+.kans summary{cursor:pointer;list-style:none}
+.kans summary::-webkit-details-marker{display:none}
+.kans summary::after{content:'›';float:right;color:var(--mut);transition:transform .2s}
+.kans[open] summary::after{transform:rotate(90deg)}
 </style>
 </head>
 <body>
 <div class="book" id="book"><main class="page" id="app"><p class="mut">Открываю дневник…</p></main><nav class="tabs" id="nav"></nav></div><button class="tglob" id="tglob" hidden></button>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
-<script src="fb.js?v=20261205195707"></script>
-<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.2 · 05.12 19:57";</script>
+<script src="fb.js?v=20261205200630"></script>
+<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.2 · 05.12 20:06";</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -881,7 +886,7 @@ function vKidsStats(){
   <h3 style="margin-top:14px">Минуты за 7 дней</h3><div class="bars b7">${dm.map((v,i)=>`<div data-logs="${p.id}|${days[i]}|${days[i]}"><i style="height:${Math.round(v/mx*100)}%;${g.dmin&&v>=g.dmin?'':'opacity:.55'}"></i><b>${v||''}</b><span>${['вс','пн','вт','ср','чт','пт','сб'][new Date(days[i]+'T12:00').getDay()]}</span></div>`).join('')}</div>
   <div class="stats" style="margin-top:12px"><div class="stat"><b>${pr.mmin}</b>мин в этом месяце</div><div class="stat"><b>${pr.mbooks}</b>книг в этом месяце</div><div class="stat"><b>${B.filter(b=>(b.finished||'').startsWith(y)).length}</b>книг за ${y}</div></div>
   <h3 style="margin-top:14px">Минуты по месяцам</h3><div class="bars">${ym.map((v,i)=>`<div><i style="height:${Math.round(v/ymx*100)}%"></i><b>${v||''}</b><span>${MONTHS[i].slice(0,3)}</span></div>`).join('')}</div>
-  ${T.length?`<p style="margin-top:12px">Техника чтения: <b>${T[T.length-1].wpm}</b> слов в минуту${T.length>1?` (было ${T[0].wpm})`:''}</p>`:''}</div>`}).join('');
+  ${kidAnswersHTML(p)}${T.length?`<p style="margin-top:12px">Техника чтения: <b>${T[T.length-1].wpm}</b> слов в минуту${T.length>1?` (было ${T[0].wpm})`:''}</p>`:''}</div>`}).join('');
 }
 
 // ---------- настроение дня ----------
@@ -1241,7 +1246,7 @@ function quizAnswer(i){
   const fb=$('#fb');if(fb)fb.textContent=quiz.miss>1?'Подсказка: правильный ответ светится 👇':'Не совсем. Попробуй ещё раз!';
   if(quiz.miss>1){const k=s.o.findIndex(x=>x[1]===s.ok),g=document.querySelector(`[data-ans="${k}"]`);if(g)g.classList.add('on')}
   return}
- if(!s.free){quiz.gated++;if(!quiz.miss)quiz.first++}
+ if(!s.free){quiz.gated++;if(!quiz.miss)quiz.first++;(quiz.a.gq=quiz.a.gq||[]).push([s.q,s.ok,quiz.miss?0:1])}
  if(s.like){quiz.a.likeE=o[0];quiz.a.like=o[1]}
  else if(s.part){(quiz.build=quiz.build||{});(quiz.build[s.part]=quiz.build[s.part]||{})[s.role]=o}
  else if(quiz.mode==='baby'||quiz.generic)quiz.a.items.push([o[0],o[1],s.q,s.okp&&s.okp[1]!==o[1]?s.okp[0]+' '+s.okp[1]:'',s.okp?1:0]);
@@ -1926,6 +1931,14 @@ function quizTune(big){const p=me()||{},c=qlCfg(p);
  if(quiz.mode==='mid'){const qs=quiz.steps.filter(s=>!s.order&&!s.part),parts=quiz.steps.filter(s=>s.part);
   let st=qs.slice(0,c.n).map(s=>pickO(s,c.o));const ord=quiz.sc?qlScenes(c.ord):null;
   quiz.steps=[...st,...(ord?[ord]:parts)];if(c.open){const g=bigQ();quiz.steps.push({q:g.q,h:g.h,text:true})}}}
+
+// --- родителю: ответы ребёнка после книжек ---
+function kidAnswersHTML(p){const L=[];S.books.filter(b=>b.profile===p.id).forEach(b=>(b.retells||[]).forEach((r,i)=>L.push({b,r,i})));
+ if(!L.length)return `<h3 style="margin-top:14px">Ответы после книжек</h3><p class="mut">Пока нет. Когда ${esc(p.name)} дочитает книжку и ответит на вопросы, ответы появятся здесь.</p>`;
+ L.sort((x,y)=>(y.r.date||'').localeCompare(x.r.date||''));
+ const sum=r=>{const t=[];if(r.score)t.push(`верно с первой попытки ${r.score[0]} из ${r.score[1]}`);const w=(r.qa||[]).filter(x=>x.a).length;if(w)t.push(`ответов своими словами: ${w}`);if(r.text)t.push('пересказ');if((r.items||[]).length&&r.mode==='baby')t.push(`вопросов-картинок: ${r.items.length}`);if(r.likeE)t.push('понравилось '+r.likeE);return t.join(' · ')};
+ const gq=r=>(r.gq||[]).length?`<h3>Как отвечал(а)</h3>${r.gq.map(([q,ok,f])=>`<div class="qa"><div class="mut">${esc(q)}</div>${f?'✓ ':'↻ '}${esc(ok||'')}${f?'':' <span class="mut">(не с первой попытки)</span>'}</div>`).join('')}`:'';
+ return `<h3 style="margin-top:14px">Ответы после книжек</h3>${L.slice(0,30).map(({b,r})=>`<details class="kans"><summary><b>${esc(b.title)}</b> <span class="mut">· ${dm(r.date)}</span><div class="mut" style="font-size:13px">${esc(sum(r))||'ответы'}</div></summary>${gq(r)}${resultHTML(b,r,true)}</details>`).join('')}`}
 
 // ---------- зимний снежок (1 декабря — конец февраля) ----------
 const SNOW={k:'shelfie_snow',busy:false,t:0};

@@ -506,3 +506,11 @@ function quizTune(big){const p=me()||{},c=qlCfg(p);
  if(quiz.mode==='mid'){const qs=quiz.steps.filter(s=>!s.order&&!s.part),parts=quiz.steps.filter(s=>s.part);
   let st=qs.slice(0,c.n).map(s=>pickO(s,c.o));const ord=quiz.sc?qlScenes(c.ord):null;
   quiz.steps=[...st,...(ord?[ord]:parts)];if(c.open){const g=bigQ();quiz.steps.push({q:g.q,h:g.h,text:true})}}}
+
+// --- родителю: ответы ребёнка после книжек ---
+function kidAnswersHTML(p){const L=[];S.books.filter(b=>b.profile===p.id).forEach(b=>(b.retells||[]).forEach((r,i)=>L.push({b,r,i})));
+ if(!L.length)return `<h3 style="margin-top:14px">Ответы после книжек</h3><p class="mut">Пока нет. Когда ${esc(p.name)} дочитает книжку и ответит на вопросы, ответы появятся здесь.</p>`;
+ L.sort((x,y)=>(y.r.date||'').localeCompare(x.r.date||''));
+ const sum=r=>{const t=[];if(r.score)t.push(`верно с первой попытки ${r.score[0]} из ${r.score[1]}`);const w=(r.qa||[]).filter(x=>x.a).length;if(w)t.push(`ответов своими словами: ${w}`);if(r.text)t.push('пересказ');if((r.items||[]).length&&r.mode==='baby')t.push(`вопросов-картинок: ${r.items.length}`);if(r.likeE)t.push('понравилось '+r.likeE);return t.join(' · ')};
+ const gq=r=>(r.gq||[]).length?`<h3>Как отвечал(а)</h3>${r.gq.map(([q,ok,f])=>`<div class="qa"><div class="mut">${esc(q)}</div>${f?'✓ ':'↻ '}${esc(ok||'')}${f?'':' <span class="mut">(не с первой попытки)</span>'}</div>`).join('')}`:'';
+ return `<h3 style="margin-top:14px">Ответы после книжек</h3>${L.slice(0,30).map(({b,r})=>`<details class="kans"><summary><b>${esc(b.title)}</b> <span class="mut">· ${dm(r.date)}</span><div class="mut" style="font-size:13px">${esc(sum(r))||'ответы'}</div></summary>${gq(r)}${resultHTML(b,r,true)}</details>`).join('')}`}

@@ -524,13 +524,15 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 .frhead h1{font-size:clamp(24px,6vw,40px)}
 .frm .btn{white-space:nowrap}
 @media(max-width:430px){.frbar>button{width:40px;height:40px;font-size:18px}.frbar{gap:4px}.frmsgs{height:calc(100dvh - 360px)}}
+.tabs{height:calc(100vh - env(safe-area-inset-top));height:calc(100dvh - env(safe-area-inset-top));padding:58px 0 calc(env(safe-area-inset-bottom) + 10px);gap:4px}.tab{min-height:0;max-height:98px;overflow:hidden}@media(max-height:700px){.tabs{padding-top:48px;gap:3px}.tab{font-size:12px}}
+.avabtn{position:relative;border:0;background:none;padding:0;border-radius:50%;flex:none}.avabtn::after{content:"✎";position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--btn);color:var(--btnink);font-size:11px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--card)}
 </style>
 </head>
 <body>
 <div class="book" id="book"><main class="page" id="app"><p class="mut">Открываю дневник…</p></main><nav class="tabs" id="nav"></nav></div><button class="tglob" id="tglob" hidden></button>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
-<script src="fb.js?v=20261205205614"></script>
-<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.3 · 05.12 20:56";</script>
+<script src="fb.js?v=20261205210946"></script>
+<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.3 · 05.12 21:09";</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -763,7 +765,7 @@ function vCat(){
 }
 function vProfile(){
  const skins=[['classic','Ботаника','#3e5940','#ece6d8'],['space','Космос','#4a6fc0','#141d3f'],['garden','Сад','#a9496f','#f3e6ea'],['cafe','Кофейня','#8f5a3a','#eadfcf'],['mint','Море','#23808a','#e0f1f1'],['lavender','Лаванда','#7b6cc4','#ece8f6']];
- return head('профиль')+snowCard()+`<div class="card"><h3>Кто читает</h3>${S.profiles.map(p=>`<div class="row" style="margin-top:10px">${avaHTML(p)}<span class="grow"><b>${esc(p.name)}</b>${!kid()||p.id===S.active?` <button class="linkbtn" data-rename="${p.id}" aria-label="Переименовать">✎</button>`:''}<div class="mut">${p.kind==='child'?'Детский · вопросы «'+(QL_NAME[p.level||'mid'])+'»':'Взрослый'}</div></span>${!kid()&&p.kind==='child'?`<button class="btn ghost small" data-kgoal="${p.id}">Цели</button>`:''}${p.id===S.active?'<span class="mut">сейчас</span>':`<button class="btn small" data-switch="${p.id}">Выбрать</button>`}</div>`).join('')}<button class="btn ghost full" style="margin-top:14px" data-addkid>+ Детский профиль</button></div>
+ return head('профиль')+snowCard()+`<div class="card"><h3>Кто читает</h3>${S.profiles.map(p=>`<div class="row" style="margin-top:10px">${p.id===S.active?`<button class="avabtn" data-avaedit aria-label="Сменить картинку">${avaHTML(p)}</button>`:avaHTML(p)}<span class="grow"><b>${esc(p.name)}</b>${!kid()||p.id===S.active?` <button class="linkbtn" data-rename="${p.id}" aria-label="Переименовать">✎</button>`:''}<div class="mut">${p.kind==='child'?'Детский · вопросы «'+(QL_NAME[p.level||'mid'])+'»':'Взрослый'}</div></span>${!kid()&&p.kind==='child'?`<button class="btn ghost small" data-kgoal="${p.id}">Цели</button>`:''}${p.id===S.active?'<span class="mut">сейчас</span>':`<button class="btn small" data-switch="${p.id}">Выбрать</button>`}</div>`).join('')}<button class="btn ghost full" style="margin-top:14px" data-addkid>+ Детский профиль</button></div>
  ${kid()?`<p class="note">${S.pin?'🔒 Смена профиля и настройки защищены родительским ПИНом.':'ПИН не задан: его можно задать во взрослом профиле, тогда ребёнок не сможет сам переключать профиль.'}</p>`:pinCard()}
  ${kid()?`<div class="card"><h3>Вопросы после книги</h3><div class="seg" style="margin-top:10px">${[['baby','Лёгкий'],['mid','Средний'],['big','Сложный']].map(([k,t])=>`<button class="${(me().level||'mid')===k?'on':''}" data-level="${k}">${t}</button>`).join('')}</div><label>Возраст (вопросы и библиотека)</label><div class="seg">${AGES.map(a=>`<button class="${me().age===a?'on':''}" data-setage="${a}">${a}</button>`).join('')}</div>${qlDescHTML(me())}</div>`:''}
  <div class="card"><h3>Оформление</h3><div class="row wrap" style="margin-top:10px">${skins.map(([k,t,a,b])=>`<button class="swatch ${mySkin()===k?'on':''}" data-skin="${k}" style="background:linear-gradient(135deg,${b} 55%,${a} 55%)" aria-label="${t}"></button>`).join('')}</div><div class="mut" style="margin-top:6px">${skins.map(s=>s[1]).join(' · ')}</div>
@@ -1426,6 +1428,8 @@ document.addEventListener('click',e=>{
  if('close' in d)return closeSheet();
  if(d.go){tab=d.go;closeSheet();render();scrollTo(0,0);return}
  if(d.sub){sub[tab]=d.sub;return render()}
+ if('avaedit' in d){openSheet(avaCard().replace('<div class="card">','<div class="avasheet" style="margin-top:8px">'));return}
+ if(d.setava&&t.closest('#panel')){setTimeout(closeSheet,0)}
  if(d.rename){const p=S.profiles.find(x=>x.id===d.rename);if(!p)return;openSheet(`<h2 style="margin-top:8px">${p.id===S.active&&kid()?'Как тебя зовут?':'Новое имя профиля'}</h2><input id="rnv" maxlength="24" value="${esc(p.name)}"><button class="btn full" style="margin-top:12px" data-rnsave="${p.id}">Сохранить</button>`);setTimeout(()=>{const i=$('#rnv');if(i){i.focus();i.select()}},50);return}
  if(d.rnsave){const p=S.profiles.find(x=>x.id===d.rnsave),v=($('#rnv').value||'').trim();if(p&&v){p.name=v;save()}closeSheet();return render()}
  if(d.stp){stP=d.stp;stOff=0;return render()}
@@ -1556,7 +1560,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{if(e.target.id==='at'){const r=$('#asug');if(r)r.innerHTML=sugHTML(dirSearch(e.target.value))}if(e.target.id==='catq'){catQ=e.target.value;const r=$('#catres');if(r)r.innerHTML=catResHTML(catSearch(catQ,kid()?['kid']:['adult','kid']))}});
 document.addEventListener('change',e=>{
  const el=e.target;
- if(el.dataset.photo&&el.files&&el.files[0]){const p=S.profiles.find(x=>x.id===el.dataset.photo),img=new Image(),url=URL.createObjectURL(el.files[0]);img.onload=()=>{const c=document.createElement('canvas'),w=160;c.width=w;c.height=w;const x=c.getContext('2d'),r=Math.max(w/img.width,w/img.height);x.drawImage(img,(w-img.width*r)/2,(w-img.height*r)/2,img.width*r,img.height*r);p.photo=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(url);save();render()};img.src=url;return}
+ if(el.dataset.photo&&el.files&&el.files[0]){if(el.closest('#panel'))closeSheet();const p=S.profiles.find(x=>x.id===el.dataset.photo),img=new Image(),url=URL.createObjectURL(el.files[0]);img.onload=()=>{const c=document.createElement('canvas'),w=160;c.width=w;c.height=w;const x=c.getContext('2d'),r=Math.max(w/img.width,w/img.height);x.drawImage(img,(w-img.width*r)/2,(w-img.height*r)/2,img.width*r,img.height*r);p.photo=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(url);save();render()};img.src=url;return}
  if(el.dataset.import!==undefined&&el.files&&el.files[0]){el.files[0].text().then(tx=>{const o=JSON.parse(tx);if(!o||!o.profiles||!o.books)throw 0;S={...o,skin:S.skin,mode:S.mode};save();render();tab='me';render();const m=$('#bkmsg');if(m)m.textContent='Записи восстановлены ✓'}).catch(()=>{const m=$('#bkmsg');if(m)m.textContent='Это не файл копии Shelfie.'});return}
  if(el.dataset.drop){const b=S.books.find(x=>x.id===el.dataset.drop);b.dropReason=el.value;save()}
  if(el.dataset.cover&&el.files[0]){const b=S.books.find(x=>x.id===el.dataset.cover),img=new Image(),url=URL.createObjectURL(el.files[0]);

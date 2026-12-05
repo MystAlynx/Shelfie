@@ -1365,7 +1365,9 @@ function authScreen(step){let el=$('#auth');if(!el){el=document.createElement('d
  <input id="aem" type="email" autocomplete="username" inputmode="email" placeholder="Почта"><input id="apw" type="password" autocomplete="current-password" placeholder="Пароль (не меньше 6 знаков)">
  <button class="btn full" id="ain">Войти</button><button class="btn ghost full" id="aup">Создать аккаунт</button>
  <button class="linkbtn" id="arst">Забыли пароль?</button><div class="aor">или</div><button class="btn gbtn full" id="agg">${GICON} Войти через Google</button>
- <p class="aerr" id="aer"></p><p class="mut" style="font-size:12px">Записи хранятся в облаке и видны на всех устройствах, где вы вошли под этой почтой.</p></div>`;
+ <p class="aerr" id="aer"></p><p class="mut" style="font-size:12px">Записи хранятся в облаке и видны на всех устройствах, где вы вошли под этой почтой.</p>
+ <button class="btn ghost full" id="alater">Позже</button><p class="mut" style="font-size:12px;margin-top:-4px">Без входа записи хранятся только на этом устройстве. Войти можно потом в «Профиле», и всё перенесётся в облако.</p></div>`;
+ $('#alater').onclick=()=>{try{localStorage.setItem('shelfie_skip','1')}catch(e){}if(S&&!CU){el.hidden=true;return}startLocal()};
  const em=()=>($('#aem').value||'').trim(),pw=()=>$('#apw').value||'',msg=t=>{$('#aer').textContent=t},busy=b=>el.querySelectorAll('button').forEach(x=>x.disabled=b);
  const run=f=>{msg('');busy(true);f().catch(e=>{busy(false);msg(aerr(e))})};
  $('#ain').onclick=()=>run(()=>window.SFB.login(em(),pw()));
@@ -1376,7 +1378,9 @@ function authScreen(step){let el=$('#auth');if(!el){el=document.createElement('d
 }
 function onUser(u){
  if(unwatch){unwatch();unwatch=null}
- if(!u){CU=null;cloudOk=false;SYNCED={};S=null;$('#app').innerHTML='';$('#nav').innerHTML='';return authScreen()}
+ if(!u){CU=null;cloudOk=false;SYNCED={};S=null;$('#app').innerHTML='';$('#nav').innerHTML='';let sk=null;try{sk=localStorage.getItem('shelfie_skip')}catch(e){}return sk?startLocal():authScreen()}
+ let LOC=null;try{LOC=JSON.parse(localStorage.getItem('shelfie_local')||'null')}catch(e){}if(LOC&&(!LOC.profiles||!LOC.profiles.length||LOC.sample))LOC=null;
+ const dropLocal=()=>{try{localStorage.removeItem('shelfie_local');localStorage.removeItem('shelfie_skip')}catch(e){}LOC=null};
  CU=u;SYNCED={};cloudOk=false;let cached=null;try{cached=JSON.parse(localStorage.getItem(cacheK())||'null')}catch(e){}
  if(cached&&cached.profiles&&cached.profiles.length){start(withLocal(cached));$('#auth')&&($('#auth').hidden=true)}else authScreen('wait');
  let first=true;
@@ -1384,17 +1388,22 @@ function onUser(u){
   if(first){if(fromCache&&!size&&navigator.onLine)return;first=false;
    const P={};ch.forEach(c=>{if(typeof c.json==='string'){try{P[c.id]=JSON.parse(c.json);SYNCED[c.id]=c.json}catch(e){}}});
    cloudOk=true;
-   if(P.common&&(P.common.profiles||[]).length){const s=withLocal(mergeParts(P));if(cached&&S){const a=S.active;S=null;start(s);if(s.profiles.some(p=>p.id===a))S.active=a}else start(s);$('#auth')&&($('#auth').hidden=true);if(cached)cloudPush()}
+   if(P.common&&(P.common.profiles||[]).length){let s=withLocal(mergeParts(P));if(LOC&&confirm('На этом устройстве есть записи, сделанные без входа. Добавить их в аккаунт?')){s=mergeLocal(s,LOC);dropLocal();setTimeout(cloudPush,500)}else if(LOC)dropLocal();if(cached&&S){const a=S.active;S=null;start(s);if(s.profiles.some(p=>p.id===a))S.active=a}else start(s);$('#auth')&&($('#auth').hidden=true);if(cached)cloudPush()}
    else if(cached&&S){cloudPush()}
+   else if(LOC){start(withLocal(LOC));dropLocal();$('#auth')&&($('#auth').hidden=true);cloudPush()}
    else authScreen('name');
    return}
   onRemote(ch)},e=>{console.log('watch',e);if(!S)authScreen('name')});
 }
-const accountCard=()=>`<div class="card"><h3>Аккаунт</h3>${CU?`<p style="margin:6px 0">Вы вошли как <b>${esc(CU.email||'')}</b></p><p class="mut">Записи сохраняются в облаке. Войдите под этой же почтой на других устройствах (телефон ребёнка, планшет), и всё будет одинаково везде. Без интернета приложение тоже работает и отправит записи, когда связь появится.</p><button class="btn ghost full" data-logout>Выйти из аккаунта</button>`:'<p class="mut">Сейчас записи хранятся только на этом устройстве.</p>'}</div>`+installCard();
+function startLocal(){CU=null;cloudOk=false;let l=null;try{l=JSON.parse(localStorage.getItem('shelfie_local')||'null')}catch(e){}if(l&&l.profiles&&l.profiles.length){start(withLocal(l));$('#auth')&&($('#auth').hidden=true)}else authScreen('name')}
+function mergeLocal(s,l){const has=(A,x)=>A.some(y=>y.id===x.id);(l.profiles||[]).forEach(p=>{if(!has(s.profiles,p))s.profiles.push(p)});
+ ['books','logs'].forEach(k=>(l[k]||[]).forEach(x=>{s[k]=s[k]||[];if(k==='logs'||!has(s[k],x))s[k].push(x)}));
+ Object.keys(l).forEach(k=>{const v=l[k];if(v&&typeof v==='object'&&!Array.isArray(v)&&k!=='profiles'){s[k]=s[k]&&typeof s[k]==='object'?s[k]:{};Object.keys(v).forEach(id=>{if(!(id in s[k]))s[k][id]=v[id]})}});return s}
+const accountCard=()=>`<div class="card"><h3>Аккаунт</h3>${CU?`<p style="margin:6px 0">Вы вошли как <b>${esc(CU.email||'')}</b></p><p class="mut">Записи сохраняются в облаке. Войдите под этой же почтой на других устройствах (телефон ребёнка, планшет), и всё будет одинаково везде. Без интернета приложение тоже работает и отправит записи, когда связь появится.</p><button class="btn ghost full" data-logout>Выйти из аккаунта</button>`:'<p class="mut">Сейчас записи хранятся только на этом устройстве. Войдите, чтобы они сохранились в облаке и появились на других устройствах. Всё, что уже записано, перенесётся.</p><button class="btn full" data-login>Войти или создать аккаунт</button>'}</div>`+installCard();
 let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e});
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const installCard=()=>isStandalone()?'':`<div class="card"><h3>Значок на экране</h3>${bip?'<button class="btn full" data-install>Установить Shelfie</button>':/iPhone|iPad|Macintosh/.test(navigator.userAgent)?'<p class="mut">Откройте эту страницу в Safari, нажмите «Поделиться» (квадрат со стрелкой) → «На экран “Домой”» → «Добавить».</p>':'<p class="mut">В Chrome нажмите ⋮ (три точки) → «Установить приложение» или «Добавить на главный экран».</p>'}</div>`;
-document.addEventListener('click',e=>{const t=e.target.closest('[data-logout],[data-install]');if(!t)return;e.stopPropagation();
+document.addEventListener('click',e=>{const t=e.target.closest('[data-logout],[data-install],[data-login]');if(t&&'login' in t.dataset){e.stopPropagation();if(window.SFB&&window.FBCONF&&window.FBCONF.apiKey)authScreen();return}if(!t)return;e.stopPropagation();
  if('logout' in t.dataset){if(confirm('Выйти из аккаунта на этом устройстве?')){try{localStorage.removeItem(cacheK())}catch(x){}window.SFB.logout()}}
  if('install' in t.dataset&&bip){bip.prompt();bip=null}},true);
 // ---------- запуск ----------

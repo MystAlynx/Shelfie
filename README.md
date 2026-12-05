@@ -3,4 +3,4 @@
 Дневник чтения для семьи. Веб-приложение: https://mystalynx.github.io/Shelfie/
 
 
-Картинки эмодзи в папке emo/ — Noto Emoji (Google, Apache 2.0), используются только на устройствах, где системный шрифт их не показывает.
+Картинки эмодзи в папке emo/ — Microsoft Fluent Emoji 3D (MIT, github.com/microsoft/fluentui-emoji), уменьшены до 96 px.

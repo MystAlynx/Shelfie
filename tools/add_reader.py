@@ -76,7 +76,15 @@ rep("sp.done>=sp.n?'🏆':'☀️'", "sp.done>=sp.n?'🌳':PLANT[Math.min(3,Math
 # уровни вопросов: формат по уровню и возрасту, своё описание
 rep("else{quiz.mode=null;quiz.p=p}\n quizRender();\n}", "else{quiz.mode=null;quiz.p=p}\n quizTune();quizRender();\n}")
 rep("plan:true}];quizRender()}", "plan:true}];quizTune(true);quizRender()}")
-rep('<p class="mut">Малыш — 5–6 вопросов по 2 картинки. Средний — вопросы с 4 вариантами, правильный один, потом «собери историю по порядку». Старший — сложные вопросы или пересказ своими словами, текстом или голосом.</p><label>Возраст (для библиотеки)</label>', '${qlDescHTML(me())}<label>Возраст (для библиотеки и вопросов)</label>')
+rep('<p class="mut">Малыш — 5–6 вопросов по 2 картинки. Средний — вопросы с 4 вариантами, правильный один, потом «собери историю по порядку». Старший — сложные вопросы или пересказ своими словами, текстом или голосом.</p><label>Возраст (для библиотеки)</label>', '<label>Возраст (вопросы и библиотека)</label>')
+rep('data-setage="${a}">${a}</button>`).join(\'\')}</div></div>`', 'data-setage="${a}">${a}</button>`).join(\'\')}</div>${qlDescHTML(me())}</div>`')
+rep("lvl=me().level||'mid'", "lvl=qlFam(me())")
+rep("quiz={id,lvl,i:0,", "quiz={id,lvl,pk:p,i:0,")
+rep("{baby:'Малыш',mid:'Средний',big:'Старший'}[p.level]", "QL_NAME[p.level||'mid']")
+rep("[['baby','Малыш'],['mid','Средний'],['big','Старший']].map(([k,t],i)=>`<button class=\"${i===1?'on':''}\" data-kl", "[['baby','Лёгкий'],['mid','Средний'],['big','Сложный']].map(([k,t],i)=>`<button class=\"${i===1?'on':''}\" data-kl")
+rep("[['baby','Малыш'],['mid','Средний'],['big','Старший']].map(([k,t])=>`<button class=\"${me().level===k?'on':''}\" data-level", "[['baby','Лёгкий'],['mid','Средний'],['big','Сложный']].map(([k,t])=>`<button class=\"${(me().level||'mid')===k?'on':''}\" data-level")
+rep("<h3>Уровень вопросов после книги</h3>", "<h3>Вопросы после книги</h3>")
+rep("<label>Уровень вопросов</label><div class=\"seg\" id", "<label>Сложность вопросов</label><div class=\"seg\" id")
 rep('function hourCheck(){if(!S)return;', 'function hourCheck(){if(!S||window.__rdOpen)return;')
 rep("if($('#sheet')&&$('#sheet').classList.contains('open'))return;location.reload()", "if(($('#sheet')&&$('#sheet').classList.contains('open'))||window.__rdOpen)return;location.reload()")
 # удаление книги — удалить и файл

@@ -45,6 +45,7 @@ rep('<p>${esc(q.text)}</p><footer>', '<p>${esc(q.text)}</p>${q.note?`<p class="q
 rep('<textarea id="et" style="min-height:110px">${esc(x.text||\'\')}</textarea>', '<textarea id="et" style="min-height:110px">${esc(x.text||\'\')}</textarea>${tp===\'q\'?`<label for="enote">Заметка к цитате</label><textarea id="enote">${esc(x.note||\'\')}</textarea>`:\'\'}')
 rep("x.chapter=$('#ec').value;", "x.chapter=$('#ec').value;{const v=(($('#enote')||{}).value||'').trim();if(v)x.note=v;else delete x.note}")
 # пока открыта книга: не всплывать «Вы ещё читаете?» и не перезагружаться при обновлении
+rep("'auth/popup-closed-by-user':'Окно входа закрыто.'", "'auth/popup-closed-by-user':'Окно входа закрыто. Если вход через Google не получается, войдите по почте.','auth/cancelled-popup-request':'Окно входа закрыто.','auth/popup-blocked':'Телефон не открыл окно входа. Попробуйте ещё раз или войдите по почте.','auth/web-storage-unsupported':'Этот браузер не даёт войти через Google. Войдите по почте.'")
 rep('function hourCheck(){if(!S)return;', 'function hourCheck(){if(!S||window.__rdOpen)return;')
 rep("if($('#sheet')&&$('#sheet').classList.contains('open'))return;location.reload()", "if(($('#sheet')&&$('#sheet').classList.contains('open'))||window.__rdOpen)return;location.reload()")
 # удаление книги — удалить и файл

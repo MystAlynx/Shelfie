@@ -374,8 +374,8 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 <body>
 <div class="book" id="book"><main class="page" id="app"><p class="mut">Открываю дневник…</p></main><nav class="tabs" id="nav"></nav></div><button class="tglob" id="tglob" hidden></button>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
-<script src="fb.js?v=20261205074623"></script>
-<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.2 · 05.12 07:46";</script>
+<script src="fb.js?v=20261205165522"></script>
+<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.2 · 05.12 16:55";</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1981,7 +1981,7 @@ function onRemote(ch){if(!S)return;let changed=false;const cur=splitS(S);
 setInterval(()=>{if(needRender&&S&&!$('#sheet').classList.contains('open')){needRender=false;render()}},1500);
 function freshState(name){const id=uid();return {v:3,sample:false,welcomed:1,active:id,skin:'classic',mode:'auto',profiles:[{id,name,kind:'adult',ava:'🌿',skin:'classic',mode:'auto'}],books:[],logs:[],goals:{},ygoals:{},stickers:{},tech:{}}}
 // ---------- экран входа ----------
-const AERR={'auth/invalid-credential':'Неверная почта или пароль.','auth/wrong-password':'Неверная почта или пароль.','auth/user-not-found':'Такой почты нет. Нажмите «Создать аккаунт».','auth/email-already-in-use':'Эта почта уже зарегистрирована. Нажмите «Войти».','auth/weak-password':'Пароль слишком короткий: нужно хотя бы 6 знаков.','auth/invalid-email':'Проверьте почту: кажется, в ней опечатка.','auth/network-request-failed':'Нет связи с интернетом. Попробуйте ещё раз.','auth/too-many-requests':'Слишком много попыток. Подождите пару минут.','auth/popup-closed-by-user':'Окно входа закрыто.','auth/unauthorized-domain':'Вход через Google ещё не настроен для этого адреса.'};
+const AERR={'auth/invalid-credential':'Неверная почта или пароль.','auth/wrong-password':'Неверная почта или пароль.','auth/user-not-found':'Такой почты нет. Нажмите «Создать аккаунт».','auth/email-already-in-use':'Эта почта уже зарегистрирована. Нажмите «Войти».','auth/weak-password':'Пароль слишком короткий: нужно хотя бы 6 знаков.','auth/invalid-email':'Проверьте почту: кажется, в ней опечатка.','auth/network-request-failed':'Нет связи с интернетом. Попробуйте ещё раз.','auth/too-many-requests':'Слишком много попыток. Подождите пару минут.','auth/popup-closed-by-user':'Окно входа закрыто. Если вход через Google не получается, войдите по почте.','auth/cancelled-popup-request':'Окно входа закрыто.','auth/popup-blocked':'Телефон не открыл окно входа. Попробуйте ещё раз или войдите по почте.','auth/web-storage-unsupported':'Этот браузер не даёт войти через Google. Войдите по почте.','auth/unauthorized-domain':'Вход через Google ещё не настроен для этого адреса.'};
 const aerr=e=>AERR[e&&e.code]||('Не получилось: '+((e&&e.code)||e));
 function authScreen(step){let el=$('#auth');if(!el){el=document.createElement('div');el.id='auth';el.addEventListener('click',e=>e.stopPropagation());document.body.appendChild(el)}el.hidden=false;
  if(step==='wait'){el.innerHTML='<div class="abox"><img src="icon-180.png" alt=""><h1>shelfie</h1><p class="mut">Загружаю ваши записи…</p></div>';return}

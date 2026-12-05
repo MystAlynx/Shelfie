@@ -115,6 +115,12 @@ rep('</style>\n</head>', '.tabs{height:calc(100vh - env(safe-area-inset-top));he
 rep('${S.profiles.map(p=>`<div class="row" style="margin-top:10px">${avaHTML(p)}', '${S.profiles.map(p=>`<div class="row" style="margin-top:10px">${p.id===S.active?`<button class="avabtn" data-avaedit aria-label="Сменить картинку">${avaHTML(p)}</button>`:avaHTML(p)}')
 rep("if(d.rename){", "if('avaedit' in d){openSheet(avaCard().replace('<div class=\"card\">','<div class=\"avasheet\" style=\"margin-top:8px\">'));return}\n if(d.setava&&t.closest('#panel')){setTimeout(closeSheet,0)}\n if(d.rename){")
 rep("if(el.dataset.photo&&el.files&&el.files[0]){", "if(el.dataset.photo&&el.files&&el.files[0]){if(el.closest('#panel'))closeSheet();")
+
+# ---------- 06.12: «Стереть всё» с подтверждением ----------
+rep('<button class="btn ghost full" data-reset>Очистить примеры и начать с нуля</button>', '<button class="btn ghost full danger" data-reset>Стереть всё и начать с нуля</button>')
+rep("if('reset' in d){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Точно? Все записи удалятся. Нажмите ещё раз';return}", """if('reset' in d){const kids=S.profiles.filter(p=>p.kind==='child').length;return openSheet(`<div style="text-align:center;margin-top:8px"><div style="font-size:46px">⚠️</div><h2>Вы уверены?</h2></div><p>Весь ваш прогресс и все данные сотрутся: книги, записи чтения, цели, цитаты, заметки, наклейки${kids?' и детские профили':''}.</p><p>${frUser()?'Записи удалятся и из облака, то есть на всех телефонах и планшетах, где вы вошли в этот аккаунт.':'Записи удалятся с этого устройства.'} Вернуть их будет нельзя.</p><p class="mut">Читательские клубы и переписка в них останутся. Если сомневаетесь, сначала скачайте резервную копию ниже в «Профиле».</p><button class="btn full" data-close>Отмена</button><button class="btn ghost full danger" style="margin-top:10px" data-resetok>Да, стереть всё</button>`)}
+ if('resetok' in d){closeSheet();""")
+rep('</style>\n</head>', '.btn.danger{color:#c0392b;border-color:color-mix(in srgb,#c0392b 45%,transparent)}\n</style>\n</head>')
 # версия
 ver = time.strftime('%Y%m%d%H%M%S')
 h, n = re.subn(r'window\.SHELFIE_VER="[^"]*"', 'window.SHELFIE_VER="6.3 · ' + time.strftime('%d.%m %H:%M') + '"', h)

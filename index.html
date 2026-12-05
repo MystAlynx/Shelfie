@@ -286,8 +286,8 @@ details.card summary::after{content:' ▾';color:var(--mut)}
 <body>
 <div class="book" id="book"><main class="page" id="app"><p class="mut">Открываю дневник…</p></main><nav class="tabs" id="nav"></nav></div><button class="tglob" id="tglob" hidden></button>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
-<script src="fb.js"></script>
-<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};</script>
+<script src="fb.js?v=20261205031209"></script>
+<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.1 · 05.12 03:12";</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1399,17 +1399,19 @@ function startLocal(){CU=null;cloudOk=false;let l=null;try{l=JSON.parse(localSto
 function mergeLocal(s,l){const has=(A,x)=>A.some(y=>y.id===x.id);(l.profiles||[]).forEach(p=>{if(!has(s.profiles,p))s.profiles.push(p)});
  ['books','logs'].forEach(k=>(l[k]||[]).forEach(x=>{s[k]=s[k]||[];if(k==='logs'||!has(s[k],x))s[k].push(x)}));
  Object.keys(l).forEach(k=>{const v=l[k];if(v&&typeof v==='object'&&!Array.isArray(v)&&k!=='profiles'){s[k]=s[k]&&typeof s[k]==='object'?s[k]:{};Object.keys(v).forEach(id=>{if(!(id in s[k]))s[k][id]=v[id]})}});return s}
-const accountCard=()=>`<div class="card"><h3>Аккаунт</h3>${CU?`<p style="margin:6px 0">Вы вошли как <b>${esc(CU.email||'')}</b></p><p class="mut">Записи сохраняются в облаке. Войдите под этой же почтой на других устройствах (телефон ребёнка, планшет), и всё будет одинаково везде. Без интернета приложение тоже работает и отправит записи, когда связь появится.</p><button class="btn ghost full" data-logout>Выйти из аккаунта</button>`:'<p class="mut">Сейчас записи хранятся только на этом устройстве. Войдите, чтобы они сохранились в облаке и появились на других устройствах. Всё, что уже записано, перенесётся.</p><button class="btn full" data-login>Войти или создать аккаунт</button>'}</div>`+installCard();
+const accountCard=()=>`<div class="card"><h3>Аккаунт</h3><p class="mut" style="font-size:12px;margin:2px 0 6px">Версия ${window.SHELFIE_VER||''}</p>${CU?`<p style="margin:6px 0">Вы вошли как <b>${esc(CU.email||'')}</b></p><p class="mut">Записи сохраняются в облаке. Войдите под этой же почтой на других устройствах (телефон ребёнка, планшет), и всё будет одинаково везде. Без интернета приложение тоже работает и отправит записи, когда связь появится.</p><button class="btn ghost full" data-logout>Выйти из аккаунта</button>`:'<p class="mut">Сейчас записи хранятся только на этом устройстве. Войдите, чтобы они сохранились в облаке и появились на других устройствах. Всё, что уже записано, перенесётся.</p><button class="btn full" data-login>Войти или создать аккаунт</button>'}</div>`+installCard();
 let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e});
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const installCard=()=>isStandalone()?'':`<div class="card"><h3>Значок на экране</h3>${bip?'<button class="btn full" data-install>Установить Shelfie</button>':/iPhone|iPad|Macintosh/.test(navigator.userAgent)?'<p class="mut">Откройте эту страницу в Safari, нажмите «Поделиться» (квадрат со стрелкой) → «На экран “Домой”» → «Добавить».</p>':'<p class="mut">В Chrome нажмите ⋮ (три точки) → «Установить приложение» или «Добавить на главный экран».</p>'}</div>`;
 document.addEventListener('click',e=>{const cfg=window.SFB&&window.FBCONF&&window.FBCONF.apiKey;
- const ak=e.target.closest('[data-addkid]');if(ak&&!CU&&cfg){e.stopPropagation();openSheet('<div style="text-align:center;font-size:44px;margin-top:8px">🔒</div><h2 style="text-align:center">Нужен вход в аккаунт</h2><p class="mut" style="text-align:center">Чтобы создать детский профиль, пожалуйста, войдите в аккаунт. Так записи ребёнка сохранятся в облаке и будут видны вам на всех устройствах.</p><button class="btn full" data-login>Войти или создать аккаунт</button><button class="btn ghost full" style="margin-top:8px" data-close>Не сейчас</button>');return}
+ const ak=e.target.closest('[data-addkid],[data-createkid]');if(ak&&!CU&&cfg){e.stopPropagation();openSheet('<div style="text-align:center;font-size:44px;margin-top:8px">🔒</div><h2 style="text-align:center">Нужен вход в аккаунт</h2><p class="mut" style="text-align:center">Чтобы создать детский профиль, пожалуйста, войдите в аккаунт. Так записи ребёнка сохранятся в облаке и будут видны вам на всех устройствах.</p><button class="btn full" data-login>Войти или создать аккаунт</button><button class="btn ghost full" style="margin-top:8px" data-close>Не сейчас</button>');return}
  const t=e.target.closest('[data-logout],[data-install],[data-login]');if(t&&'login' in t.dataset){e.stopPropagation();if(cfg){closeSheet();authScreen()}return}if(!t)return;e.stopPropagation();
  if('logout' in t.dataset){if(confirm('Выйти из аккаунта на этом устройстве?')){try{localStorage.removeItem(cacheK())}catch(x){}window.SFB.logout()}}
  if('install' in t.dataset&&bip){bip.prompt();bip=null}},true);
 // ---------- запуск ----------
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator){let hadCtrl=!!navigator.serviceWorker.controller,reloaded=false;
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});up();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()});setInterval(up,30*60000)}).catch(()=>{});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtrl){hadCtrl=true;return}if(reloaded)return;reloaded=true;if($('#sheet')&&$('#sheet').classList.contains('open'))return;location.reload()})}
 if(window.SFB&&window.FBCONF&&window.FBCONF.apiKey){try{window.SFB.init(window.FBCONF);window.SFB.onUser(onUser)}catch(e){console.log(e);let l=null;try{l=JSON.parse(localStorage.getItem('shelfie_local')||'null')}catch(x){}start(l?withLocal(l):null)}}
 else{let l=null;try{l=JSON.parse(localStorage.getItem('shelfie_local')||'null')}catch(x){}start(l?withLocal(l):null)}
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>S&&render())}catch(e){}

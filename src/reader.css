@@ -95,3 +95,6 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 .kans summary::-webkit-details-marker{display:none}
 .kans summary::after{content:'›';float:right;color:var(--mut);transition:transform .2s}
 .kans[open] summary::after{transform:rotate(90deg)}
+
+#rtext b.ob{font-weight:800}
+#rtext.obon p{font-weight:400}

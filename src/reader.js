@@ -235,7 +235,7 @@ function rdShell(){let el=$('#reader');if(el)return el;el=document.createElement
  sc.addEventListener('click',e=>{if(e.target.closest('mark.hl,.rpin,.hlbox,button,a'))return;const s=getSelection();if(s&&!s.isCollapsed)return;if(!$('#rpop').hidden){rdPopClose();return}el.classList.toggle('clean')});
  return el}
 function rdApplySet(){const s=rdSet(),el=$('#reader'),t=$('#rtext');if(!el)return;el.classList.toggle('sepia',s.bg==='sepia');el.classList.toggle('night',s.bg==='night');
- if(t){t.style.setProperty('--rfs',s.fs+'px');t.classList.toggle('sans',s.font==='sans');t.classList.toggle('kids',kid())}}
+ if(t){t.style.setProperty('--rfs',s.fs+'px');t.classList.toggle('sans',s.font==='sans');t.classList.toggle('kids',kid());t.classList.toggle('obon',!!s.ob)}}
 async function rdOpen(id){const b=S.books.find(x=>x.id===id);if(!b)return;closeSheet();{const a=$('#apptoast');if(a)a.remove()}const el=rdShell();
  RD.id=id;RD.open=true;window.__rdOpen=true;RD.doc=null;RD.pages=null;RD.sel=null;rdPopClose();el.hidden=false;el.classList.remove('clean');document.body.style.overflow='hidden';
  $('#rtitle').textContent=b.title;$('#rtext').innerHTML=`<div class="rload"><div style="font-size:40px">📖</div>Открываю книгу…</div>`;$('#rtool').hidden=rdKid();rdApplySet();rdMarkBtn();
@@ -249,10 +249,13 @@ async function rdOpen(id){const b=S.books.find(x=>x.id===id);if(!b)return;closeS
 function rdMissing(b){$('#rtext').innerHTML=`<div class="rload"><div style="font-size:40px">📲</div><b>Файл этой книги на другом устройстве</b><span>Загрузите тот же файл здесь один раз. Страница, цитаты и заметки уже сохранены и подтянутся сами.</span>${rdFileBtn('📥 Загрузить файл книги',b.id)}</div>`}
 // текст
 function rdMarks(b,o,len){return (b.quotes||[]).filter(q=>q.loc&&q.loc.s!=null&&q.loc.e>o&&q.loc.s<o+len)}
+// «опорные буквы»: первая половина каждого слова жирная (выделение и позиция не меняются: меняется только оформление)
+function rdOBmask(x){const m=new Uint8Array(x.length),re=/[\p{L}\p{N}]+/gu;let w;while((w=re.exec(x))){const n=Math.ceil(w[0].length/2);for(let k=0;k<n;k++)m[w.index+k]=1}return m}
+function rdTx(x,a,c,m){if(!m)return esc(x.slice(a,c));let h='',k=a;while(k<c){const on=m[k];let j=k;while(j<c&&m[j]===on)j++;h+=on?'<b class="ob">'+esc(x.slice(k,j))+'</b>':esc(x.slice(k,j));k=j}return h}
 function rdBlockHTML(b,bl,i){if(bl.t==='img')return `<img src="${esc(bl.src)}" alt="" loading="lazy">`;if(bl.t==='br')return '';
- const tag=bl.t==='h'?'h3':'p',cls=bl.t==='h'?'rh':bl.c?'np':'',x=bl.x,o=bl.o,M=rdMarks(b,o,x.length);
- let h='';if(!M.length)h=esc(x);else{const pts=new Set([0,x.length]);M.forEach(q=>{pts.add(Math.max(0,q.loc.s-o));pts.add(Math.min(x.length,q.loc.e-o))});const P=[...pts].sort((a,c)=>a-c);
-  for(let k=0;k<P.length-1;k++){const a=P[k],c=P[k+1];if(c<=a)continue;const seg=esc(x.slice(a,c)),q=M.filter(q=>q.loc.s-o<=a&&q.loc.e-o>=c).pop();
+ const tag=bl.t==='h'?'h3':'p',cls=bl.t==='h'?'rh':bl.c?'np':'',x=bl.x,o=bl.o,M=rdMarks(b,o,x.length),om=rdSet().ob&&bl.t!=='h'?rdOBmask(x):null;
+ let h='';if(!M.length)h=rdTx(x,0,x.length,om);else{const pts=new Set([0,x.length]);M.forEach(q=>{pts.add(Math.max(0,q.loc.s-o));pts.add(Math.min(x.length,q.loc.e-o))});const P=[...pts].sort((a,c)=>a-c);
+  for(let k=0;k<P.length-1;k++){const a=P[k],c=P[k+1];if(c<=a)continue;const seg=rdTx(x,a,c,om),q=M.filter(q=>q.loc.s-o<=a&&q.loc.e-o>=c).pop();
    h+=q?`<mark class="hl${q.fav?' liked':''}" data-q="${esc(q.id)}" style="--hc:var(--t${q.color||1})">${seg}</mark>${q.note&&q.loc.e-o===c?'<i class="rpin" data-e="💬" data-q="'+esc(q.id)+'"></i>':''}`:seg}}
  const N=(b.notes||[]).filter(n=>n.loc&&n.loc.o===o);
  return `<${tag} class="${cls}" data-o="${o}">${h}${N.map(n=>`<i class="rpin" data-e="${n.cat?NCAT_E(n.cat):'📝'}" data-n="${esc(n.id||'')}"></i>`).join('')}</${tag}>`}
@@ -352,7 +355,7 @@ function rdQuotePop(id){const b=rdBook(),q=b&&b.quotes.find(x=>x.id===id);if(!q)
 function rdNoteView(id){const b=rdBook(),n=b&&b.notes.find(x=>x.id===id);if(!n)return;RD.nid=id;
  rdPop('nv',`<h3>${n.cat?NCAT_E(n.cat):'📝'} Заметка · стр. ${esc(n.page||'')}</h3><textarea id="rnv">${esc(n.text||'')}</textarea><div class="row" style="margin-top:8px"><button class="btn ghost small" data-rd="nvfav">${isFav(n)?'❤️':'♡'}</button><button class="btn ghost small" data-rd="nvdel">🗑</button><button class="btn grow" data-rd="nvsave">Сохранить</button></div>`)}
 function rdSetPop(){const s=rdSet(),pdf=RD.doc&&RD.doc.kind==='pdf';
- rdPop('set',`<h3>Вид</h3>${pdf?'':`<div class="row" style="margin:6px 0"><button class="btn ghost grow" data-rd="fs" data-c="-2" style="font-size:14px">A−</button><b style="min-width:44px;text-align:center">${s.fs}</b><button class="btn ghost grow" data-rd="fs" data-c="2" style="font-size:20px">A+</button></div><div class="seg"><button class="${s.font==='serif'?'on':''}" data-rd="font" data-c="serif" style="font-family:Lora,serif">С засечками</button><button class="${s.font==='sans'?'on':''}" data-rd="font" data-c="sans">Простой</button></div>`}
+ rdPop('set',`<h3>Вид</h3>${pdf?'':`<div class="row" style="margin:6px 0"><button class="btn ghost grow" data-rd="fs" data-c="-2" style="font-size:14px">A−</button><b style="min-width:44px;text-align:center">${s.fs}</b><button class="btn ghost grow" data-rd="fs" data-c="2" style="font-size:20px">A+</button></div><div class="seg"><button class="${s.font==='serif'?'on':''}" data-rd="font" data-c="serif" style="font-family:Lora,serif">С засечками</button><button class="${s.font==='sans'?'on':''}" data-rd="font" data-c="sans">Простой</button></div><div class="seg" style="margin-top:8px"><button class="${s.ob?'':'on'}" data-rd="ob" data-c="0">Обычный текст</button><button class="${s.ob?'on':''}" data-rd="ob" data-c="1"><b>Опо</b>рные <b>бук</b>вы</button></div><p class="mut" style="font-size:12px;margin:4px 0 0">Опорные буквы: начало каждого слова жирное, глаз быстрее скользит по строке.</p>`}
  <div class="seg" style="margin-top:8px"><button class="${s.bg==='theme'?'on':''}" data-rd="bg" data-c="theme">Как тема</button><button class="${s.bg==='sepia'?'on':''}" data-rd="bg" data-c="sepia">Бумага</button><button class="${s.bg==='night'?'on':''}" data-rd="bg" data-c="night">Ночь</button></div>`)}
 function rdTocPop(){const pdf=RD.doc.kind==='pdf',tot=pdf?RD.doc.n:RD.pages.length;let H=[];
  if(!pdf){RD.doc.blocks.forEach(bl=>{if(bl.t==='h'&&H.length<300)H.push([bl.x,rdPageOfOff(bl.o)])});H=H.filter((h,i)=>i===0||h[0]!==H[i-1][0])}
@@ -403,6 +406,7 @@ document.addEventListener('click',e=>{
  if(k==='nvdel'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Удалить?';return}b.notes=b.notes.filter(x=>x.id!==RD.nid);save();rdRefresh();rdPopClose();return}
  if(k==='set')return rdSetPop();
  if(k==='fs'){const s=rdSet(),p=RD.cur;s.fs=Math.max(14,Math.min(34,s.fs+ +c));rdSaveSet();rdApplySet();if(RD.doc&&RD.doc.kind!=='pdf'){rdRenderText(b);rdGoPage(p)}return rdSetPop()}
+ if(k==='ob'){const s=rdSet(),p=RD.cur;s.ob=c==='1';rdSaveSet();rdApplySet();if(RD.doc&&RD.doc.kind!=='pdf'){rdRenderText(b);rdGoPage(p)}return rdSetPop()}
  if(k==='font'||k==='bg'){const s=rdSet();s[k]=c;rdSaveSet();rdApplySet();return rdSetPop()}
  if(k==='toc')return rdTocPop();
  if(k==='finish')return rdFinishBook();

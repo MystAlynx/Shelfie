@@ -90,3 +90,8 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 .rend{margin:36px auto 90px;max-width:420px;text-align:center;padding:22px 18px;border:1px dashed color-mix(in srgb,var(--mut) 50%,transparent);border-radius:20px;font-family:Nunito,sans-serif}
 .rend b{display:block;font-size:20px;margin:6px 0}
 .rend p{margin:4px 0 14px;font-size:14px}
+.kans{border-top:1px solid var(--line);padding:10px 0}
+.kans summary{cursor:pointer;list-style:none}
+.kans summary::-webkit-details-marker{display:none}
+.kans summary::after{content:'›';float:right;color:var(--mut);transition:transform .2s}
+.kans[open] summary::after{transform:rotate(90deg)}

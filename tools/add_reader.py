@@ -85,6 +85,10 @@ rep("[['baby','Малыш'],['mid','Средний'],['big','Старший']].m
 rep("[['baby','Малыш'],['mid','Средний'],['big','Старший']].map(([k,t])=>`<button class=\"${me().level===k?'on':''}\" data-level", "[['baby','Лёгкий'],['mid','Средний'],['big','Сложный']].map(([k,t])=>`<button class=\"${(me().level||'mid')===k?'on':''}\" data-level")
 rep("<h3>Уровень вопросов после книги</h3>", "<h3>Вопросы после книги</h3>")
 rep("<label>Уровень вопросов</label><div class=\"seg\" id", "<label>Сложность вопросов</label><div class=\"seg\" id")
+
+# ответы ребёнка после книги видны родителю («Цели → Дети»)
+rep('${T.length?`<p style="margin-top:12px">Техника чтения', '${kidAnswersHTML(p)}${T.length?`<p style="margin-top:12px">Техника чтения')
+rep('if(!s.free){quiz.gated++;if(!quiz.miss)quiz.first++}', 'if(!s.free){quiz.gated++;if(!quiz.miss)quiz.first++;(quiz.a.gq=quiz.a.gq||[]).push([s.q,s.ok,quiz.miss?0:1])}')
 rep('function hourCheck(){if(!S)return;', 'function hourCheck(){if(!S||window.__rdOpen)return;')
 rep("if($('#sheet')&&$('#sheet').classList.contains('open'))return;location.reload()", "if(($('#sheet')&&$('#sheet').classList.contains('open'))||window.__rdOpen)return;location.reload()")
 # удаление книги — удалить и файл

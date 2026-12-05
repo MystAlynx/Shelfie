@@ -359,8 +359,8 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 <body>
 <div class="book" id="book"><main class="page" id="app"><p class="mut">Открываю дневник…</p></main><nav class="tabs" id="nav"></nav></div><button class="tglob" id="tglob" hidden></button>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
-<script src="fb.js?v=20261205053904"></script>
-<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.2 · 05.12 05:39";</script>
+<script src="fb.js?v=20261205055608"></script>
+<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.2 · 05.12 05:56";</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1811,45 +1811,48 @@ const snowCfg=()=>{let c={};try{c=JSON.parse(localStorage.getItem(SNOW.k)||'{}')
 const snowSave=c=>{try{localStorage.setItem(SNOW.k,JSON.stringify(c))}catch(e){}};
 const snowSeason=()=>{const m=new Date().getMonth();return m===11||m===0||m===1};
 function snowPlan(first){clearTimeout(SNOW.t);const c=snowCfg();if(!c.on||!snowSeason())return;SNOW.t=setTimeout(()=>{snowRun();snowPlan()},first?2500:c.min*60000)}
-function snowRun(force){const c=snowCfg();if(SNOW.busy||(!force&&(!c.on||!snowSeason()))||window.__rdOpen||document.hidden)return;SNOW.busy=true;
+const SNOW_SETS={classic:['drift1','snowman1','flake1'],space:['drift3','snowman2','flake3'],garden:['drift2','snowman3','flake2'],cafe:['drift1','snowman1','flake2'],mint:['drift3','snowman2','flake3'],lavender:['drift2','snowman3','flake1']};
+const snowImg={};const snowLoad=n=>snowImg[n]||(snowImg[n]=new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src='snow/'+n+'.webp'}));
+async function snowRun(force){const c=snowCfg();if(SNOW.busy||(!force&&(!c.on||!snowSeason()))||window.__rdOpen||document.hidden)return;SNOW.busy=true;
  const kind=c.n%3;c.n++;snowSave(c);
+ const skin=document.documentElement.dataset.skin||'classic',set=SNOW_SETS[skin]||SNOW_SETS.classic;
+ const img=await snowLoad(set[kind]);
  const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';document.body.appendChild(cv);
  const dpr=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);
- const R=(a,b)=>a+Math.random()*(b-a),FALL=7000,MELT=2200,N=Math.round(Math.min(70,W/9));
- const F=Array.from({length:N},()=>({x:R(0,W),y:R(-H*.15,-10),r:R(1.6,4.2),vy:R(28,62),a:R(8,26),w:R(.4,1.3),p:R(0,6.3),d:R(0,4200),land:false}));
- const BIN=24,bins=new Array(Math.ceil(W/BIN)+1).fill(0);
- const sm={x:R(W*.14,W*.3),s:Math.min(1.25,W/330)},gl={x:R(W*.25,W*.75),y:R(H*.25,H*.55),r:Math.min(W,H)*R(.11,.15),rot:R(0,1)};
+ const oc=document.createElement('canvas'),ox=oc.getContext('2d');
+ const R=(a,b)=>a+Math.random()*(b-a),FALL=7000,MELT=2200,N=Math.round(Math.min(160,W/3.2));
+ const F=Array.from({length:N},()=>({x:R(0,W),y:R(-H*.25,-6),r:R(1.6,4.6),vy:R(30,70),a:R(8,30),w:R(.4,1.4),p:R(0,6.3),d:R(0,3800),o:R(.75,1)}));
+ // размеры и место картинки
+ let iw=0,ih=0,ix=0,iy=0;
+ if(img){if(kind===0){iw=Math.min(W*.95,560);ih=iw*img.height/img.width;ix=R(-iw*.08,W-iw*.92);iy=H-ih+ih*.04}
+  else if(kind===1){ih=Math.min(H*.3,240);iw=ih*img.width/img.height;ix=R(W*.06,W*.94-iw);iy=H-ih-4}
+  else{iw=Math.min(W,H)*R(.32,.42);ih=iw*img.height/img.width}}
+ const fx0=R(.1,.9)*W,fy0=R(.1,.5)*H,fx1=R(.2,.8)*W,fy1=R(.25,.6)*H,cx1=R(0,W),cy1=R(0,H),rot0=R(-3,3),rot1=R(-.4,.4);
+ const ARR=FALL-2200,HOLD=1000; // снежинка: прилетает к ARR, держится секунду, потом тает
+ function grow(g){ // показать картинку снизу на долю g с мягким верхним краем
+  if(g<=0)return;const ww=Math.ceil(iw*dpr),hh=Math.ceil(ih*dpr);if(oc.width!==ww||oc.height!==hh){oc.width=ww;oc.height=hh}
+  ox.globalCompositeOperation='source-over';ox.clearRect(0,0,ww,hh);ox.drawImage(img,0,0,ww,hh);
+  const top=hh*(1-g),band=hh*.14,gr=ox.createLinearGradient(0,top-band,0,top+band);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,1)');
+  ox.globalCompositeOperation='destination-in';ox.fillStyle=gr;ox.fillRect(0,0,ww,hh);x.drawImage(oc,ix,iy,iw,ih)}
  const t0=performance.now();let last=t0;
- const snowColor='rgba(255,255,255,.95)',shade='rgba(90,120,160,.35)';
- function pile(alpha,k,base=0){x.save();x.globalAlpha=alpha;x.fillStyle='#fff';x.shadowColor=shade;x.shadowBlur=6;x.beginPath();x.moveTo(0,H);
-  for(let i=0;i<bins.length;i++){const l=bins[Math.max(0,i-1)],m=bins[i],r=bins[Math.min(bins.length-1,i+1)];const h=((l+2*m+r)/4+base*(1+.35*Math.sin(i*.9)))*k;x.lineTo(i*BIN,H-h)}x.lineTo(W,H);x.closePath();x.fill();x.restore()}
- function snowman(alpha,g){const s=sm.s*g,bx=sm.x,by=H-4;if(s<=0)return;x.save();x.globalAlpha=alpha;x.shadowColor=shade;x.shadowBlur=5;x.fillStyle='#fff';
-  [[0,26,26],[0,64,19],[0,94,13]].forEach(([dx,dy,r])=>{x.beginPath();x.arc(bx+dx*s,by-dy*s,r*s,0,7);x.fill()});x.shadowBlur=0;
-  x.fillStyle='#2b2b2b';[[-4,97],[4,97],[0,70],[0,60],[0,50]].forEach(([dx,dy],i)=>{x.beginPath();x.arc(bx+dx*s,by-dy*s,(i<2?1.7:1.9)*s,0,7);x.fill()});
-  x.fillStyle='#ee7b2a';x.beginPath();x.moveTo(bx,by-93*s);x.lineTo(bx+13*s,by-91*s);x.lineTo(bx,by-89*s);x.fill();
-  x.strokeStyle='#6b4a2b';x.lineWidth=2*s;x.lineCap='round';x.beginPath();x.moveTo(bx-17*s,by-68*s);x.lineTo(bx-34*s,by-80*s);x.moveTo(bx+17*s,by-68*s);x.lineTo(bx+34*s,by-82*s);x.moveTo(bx-29*s,by-77*s);x.lineTo(bx-33*s,by-86*s);x.stroke();
-  x.fillStyle='#c0392b';x.fillRect(bx-13*s,by-84*s,26*s,5*s);x.fillRect(bx+6*s,by-84*s,5*s,14*s);x.restore()}
- function glass(alpha,g){x.save();x.globalAlpha=alpha;x.translate(gl.x,gl.y);x.rotate(gl.rot);x.scale(g,g);x.strokeStyle='rgba(255,255,255,.95)';x.shadowColor='rgba(120,160,210,.8)';x.shadowBlur=8;x.lineCap='round';
-  const r=gl.r;for(let i=0;i<6;i++){x.rotate(Math.PI/3);x.lineWidth=3;x.beginPath();x.moveTo(0,0);x.lineTo(0,-r);x.stroke();x.lineWidth=2;
-   [.35,.6,.82].forEach((f,j)=>{const b=r*(.28-j*.06);x.beginPath();x.moveTo(0,-r*f);x.lineTo(-b,-r*f-b);x.moveTo(0,-r*f);x.lineTo(b,-r*f-b);x.stroke()})}
-  x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(0,0,r*.08,0,7);x.fill();x.restore()}
  function frame(now){const t=now-t0,dt=Math.min(50,now-last)/1000;last=now;x.clearRect(0,0,W,H);
   if(window.__rdOpen){cv.remove();SNOW.busy=false;return}
   const melt=t>FALL?Math.min(1,(t-FALL)/MELT):0,al=1-melt;
-  x.fillStyle=snowColor;x.shadowColor=shade;x.shadowBlur=3;
-  F.forEach(f=>{if(f.land||t<f.d)return;f.p+=dt*f.w;f.y+=f.vy*dt;const fx=f.x+Math.sin(f.p)*f.a;const bi=Math.max(0,Math.min(bins.length-1,Math.round(fx/BIN)));
-   const ground=H-(kind===0?bins[bi]:0);if(f.y>=ground-f.r){if(kind===0&&t<FALL){bins[bi]=Math.min(H*.06,bins[bi]+f.r*1.6);f.land=true}else if(t<FALL){f.y=R(-30,-10);f.d=0}else f.land=true;return}
-   x.globalAlpha=al;x.beginPath();x.arc(fx,f.y,f.r,0,7);x.fill()});
-  if(t>FALL*.35)F.forEach(f=>{if(f.land&&kind===0&&t<FALL&&Math.random()<.02){f.land=false;f.y=R(-30,-10);f.x=R(0,W)}});
-  x.shadowBlur=0;
-  if(kind===0)pile(al,1-melt*.6,30*Math.min(1,t/FALL));
-  if(kind===1){const g=Math.max(0,Math.min(1,(t-FALL*.4)/900));pile(al,1);snowman(al,(1-Math.pow(1-g,3))*(1-melt*.5))}
-  if(kind===2){const g=Math.max(0,Math.min(1,(t-FALL*.35)/1400));glass(al*g,.6+.4*g)}
+  x.save();x.fillStyle='#fff';x.shadowColor='rgba(80,110,160,.45)';x.shadowBlur=3;
+  F.forEach(f=>{if(t<f.d)return;f.p+=dt*f.w;f.y+=f.vy*dt;if(f.y>H+6){if(t<FALL-1500){f.y=R(-30,-6);f.x=R(0,W)}else return}
+   x.globalAlpha=al*f.o;x.beginPath();x.arc(f.x+Math.sin(f.p)*f.a,f.y,f.r,0,7);x.fill()});x.restore();
+  if(img&&kind<2){const g=t<FALL?.1+.9*Math.min(1,t/(FALL*.85)):1-melt;x.save();x.globalAlpha=t<FALL?1:Math.max(0,1-melt*.8);grow(g);x.restore()}
+  if(img&&kind===2&&t>2000){const s=Math.min(1,(t-2000)/(ARR-2000));if(t<ARR+HOLD+1600){
+   const e=1-Math.pow(1-s,3),u=e,px=(1-u)*(1-u)*fx0+2*(1-u)*u*cx1+u*u*fx1,py=(1-u)*(1-u)*fy0+2*(1-u)*u*cy1+u*u*fy1,sc=.06+.94*s*s,ro=rot0*(1-e)+rot1;
+   const m=t>ARR+HOLD?Math.min(1,(t-ARR-HOLD)/1600):0; // тает от краёв к центру
+   const ww=Math.ceil(iw*dpr),hh=Math.ceil(ih*dpr);if(oc.width!==ww||oc.height!==hh){oc.width=ww;oc.height=hh}
+   ox.globalCompositeOperation='source-over';ox.clearRect(0,0,ww,hh);ox.drawImage(img,0,0,ww,hh);
+   if(m>0){const r=Math.max(ww,hh)*.55*(1-m);const gr=ox.createRadialGradient(ww/2,hh/2,Math.max(0,r*.55),ww/2,hh/2,Math.max(1,r));gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');ox.globalCompositeOperation='destination-in';ox.fillStyle=gr;ox.fillRect(0,0,ww,hh)}
+   x.save();x.globalAlpha=Math.min(1,.25+e)*(m>0?1-m*.3:1);x.translate(px,py);x.rotate(ro);x.drawImage(oc,-iw*sc/2,-ih*sc/2,iw*sc,ih*sc);x.restore()}}
   if(t<FALL+MELT)requestAnimationFrame(frame);else{cv.remove();SNOW.busy=false}}
- if(kind===1){bins.forEach((_,i)=>{const d=Math.abs(i*BIN-sm.x);bins[i]=Math.max(6,22-d/12)})}
  requestAnimationFrame(frame)}
 function snowCard(){if(!snowSeason())return '';const c=snowCfg(),h=c.min>=60?Math.floor(c.min/60)+' ч'+(c.min%60?' '+c.min%60+' мин':''):c.min+' мин';
- return `<div class="card"><div class="row"><h3 class="grow">❄️ Зимний снежок</h3><button class="btn ${c.on?'':'ghost '}small" data-snow="tog">${c.on?'Включён':'Выключен'}</button></div><p class="mut" style="margin:6px 0">С 1 декабря до конца февраля иногда идёт снег: несколько секунд, потом сугроб, снеговик или снежинка на стекле.</p>${c.on?`<label for="snowiv">Как часто: <b id="snowv">раз в ${h}</b></label><input id="snowiv" type="range" min="1" max="120" step="1" value="${c.min}" style="width:100%;accent-color:var(--btn)"><div class="row mut" style="justify-content:space-between;font-size:12px"><span>1 мин</span><span>2 ч</span></div><button class="btn ghost small" style="margin-top:8px" data-snow="now">Показать сейчас</button>`:''}</div>`}
+ return `<div class="card"><div class="row"><h3 class="grow">❄️ Зимний снежок</h3><button class="btn ${c.on?'':'ghost '}small" data-snow="tog">${c.on?'Включён':'Выключен'}</button></div><p class="mut" style="margin:6px 0">С 1 декабря до конца февраля иногда идёт снег: несколько секунд, а сугроб, снеговик или снежинка на стекле появляются по очереди.</p>${c.on?`<label for="snowiv">Как часто: <b id="snowv">раз в ${h}</b></label><input id="snowiv" type="range" min="1" max="120" step="1" value="${c.min}" style="width:100%;accent-color:var(--btn)"><div class="row mut" style="justify-content:space-between;font-size:12px"><span>1 мин</span><span>2 ч</span></div><button class="btn ghost small" style="margin-top:8px" data-snow="now">Показать сейчас</button>`:''}</div>`}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-snow]');if(!t)return;e.stopPropagation();const c=snowCfg();
  if(t.dataset.snow==='tog'){c.on=!c.on;snowSave(c);snowPlan();render();return}
  if(t.dataset.snow==='now'){snowRun(true);return}},true);

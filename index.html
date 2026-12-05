@@ -526,13 +526,14 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 @media(max-width:430px){.frbar>button{width:40px;height:40px;font-size:18px}.frbar{gap:4px}.frmsgs{height:calc(100dvh - 360px)}}
 .tabs{height:calc(100vh - env(safe-area-inset-top));height:calc(100dvh - env(safe-area-inset-top));padding:58px 0 calc(env(safe-area-inset-bottom) + 10px);gap:4px}.tab{min-height:0;max-height:98px;overflow:hidden}@media(max-height:700px){.tabs{padding-top:48px;gap:3px}.tab{font-size:12px}}
 .avabtn{position:relative;border:0;background:none;padding:0;border-radius:50%;flex:none}.avabtn::after{content:"✎";position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--btn);color:var(--btnink);font-size:11px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--card)}
+.btn.danger{color:#c0392b;border-color:color-mix(in srgb,#c0392b 45%,transparent)}
 </style>
 </head>
 <body>
 <div class="book" id="book"><main class="page" id="app"><p class="mut">Открываю дневник…</p></main><nav class="tabs" id="nav"></nav></div><button class="tglob" id="tglob" hidden></button>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
-<script src="fb.js?v=20261205210946"></script>
-<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.3 · 05.12 21:09";</script>
+<script src="fb.js?v=20261205213128"></script>
+<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.3 · 05.12 21:31";</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -770,7 +771,7 @@ function vProfile(){
  ${kid()?`<div class="card"><h3>Вопросы после книги</h3><div class="seg" style="margin-top:10px">${[['baby','Лёгкий'],['mid','Средний'],['big','Сложный']].map(([k,t])=>`<button class="${(me().level||'mid')===k?'on':''}" data-level="${k}">${t}</button>`).join('')}</div><label>Возраст (вопросы и библиотека)</label><div class="seg">${AGES.map(a=>`<button class="${me().age===a?'on':''}" data-setage="${a}">${a}</button>`).join('')}</div>${qlDescHTML(me())}</div>`:''}
  <div class="card"><h3>Оформление</h3><div class="row wrap" style="margin-top:10px">${skins.map(([k,t,a,b])=>`<button class="swatch ${mySkin()===k?'on':''}" data-skin="${k}" style="background:linear-gradient(135deg,${b} 55%,${a} 55%)" aria-label="${t}"></button>`).join('')}</div><div class="mut" style="margin-top:6px">${skins.map(s=>s[1]).join(' · ')}</div>
  <label>День и ночь</label><div class="seg">${[['auto','Как в телефоне'],['light','День'],['dark','Ночь']].map(([k,t])=>`<button class="${myMode()===k?'on':''}" data-mode="${k}">${t}</button>`).join('')}</div><p class="mut" style="font-size:13px;margin:8px 0 0">Тема и режим сохраняются только для профиля «${esc(me().name)}». У каждого свои.</p></div>
- <div class="card"><h3>Данные</h3><p class="mut">${S.sample?'Сейчас здесь примеры книг, чтобы было видно, как всё работает.':'Ваши записи сохраняются.'} ${dbDoc?'Сохраняется в облаке Shelfie.':'Сохраняется в этом браузере.'}</p><button class="btn ghost full" data-reset>Очистить примеры и начать с нуля</button></div>
+ <div class="card"><h3>Данные</h3><p class="mut">${S.sample?'Сейчас здесь примеры книг, чтобы было видно, как всё работает.':'Ваши записи сохраняются.'} ${dbDoc?'Сохраняется в облаке Shelfie.':'Сохраняется в этом браузере.'}</p><button class="btn ghost full danger" data-reset>Стереть всё и начать с нуля</button></div>
  ${avaCard()}${notifCard()}${kid()?'':googleCard()+backupCard()}
  <p class="note">Shelfie · подарок для своих ❤️</p>`;
 }
@@ -1554,7 +1555,8 @@ document.addEventListener('click',e=>{
  if(d.mode){me().mode=d.mode;save();return render()}
  if('addkid' in d)return kidSheet();
  if('createkid' in d){const n=$('#kn').value.trim()||'Малыш',id=uid();S.profiles.push({id,name:n,kind:'child',level:pick('#kl','kl'),ava:pick('#ka','ka'),age:pick('#kg','kg')});S.active=id;tab='read';closeSheet();save();return render()}
- if('reset' in d){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Точно? Все записи удалятся. Нажмите ещё раз';return}
+ if('reset' in d){const kids=S.profiles.filter(p=>p.kind==='child').length;return openSheet(`<div style="text-align:center;margin-top:8px"><div style="font-size:46px">⚠️</div><h2>Вы уверены?</h2></div><p>Весь ваш прогресс и все данные сотрутся: книги, записи чтения, цели, цитаты, заметки, наклейки${kids?' и детские профили':''}.</p><p>${frUser()?'Записи удалятся и из облака, то есть на всех телефонах и планшетах, где вы вошли в этот аккаунт.':'Записи удалятся с этого устройства.'} Вернуть их будет нельзя.</p><p class="mut">Читательские клубы и переписка в них останутся. Если сомневаетесь, сначала скачайте резервную копию ниже в «Профиле».</p><button class="btn full" data-close>Отмена</button><button class="btn ghost full danger" style="margin-top:10px" data-resetok>Да, стереть всё</button>`)}
+ if('resetok' in d){closeSheet();
   const p=S.profiles[0];S={v:3,sample:false,active:p.id,skin:S.skin,mode:S.mode,profiles:[p],books:[],logs:[],goals:{},ygoals:{},stickers:{},tech:{}};save();return render()}
 });
 document.addEventListener('input',e=>{if(e.target.id==='at'){const r=$('#asug');if(r)r.innerHTML=sugHTML(dirSearch(e.target.value))}if(e.target.id==='catq'){catQ=e.target.value;const r=$('#catres');if(r)r.innerHTML=catResHTML(catSearch(catQ,kid()?['kid']:['adult','kid']))}});

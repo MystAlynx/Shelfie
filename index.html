@@ -378,8 +378,8 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 <body>
 <div class="book" id="book"><main class="page" id="app"><p class="mut">Открываю дневник…</p></main><nav class="tabs" id="nav"></nav></div><button class="tglob" id="tglob" hidden></button>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
-<script src="fb.js?v=20261205180513"></script>
-<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.2 · 05.12 18:05";</script>
+<script src="fb.js?v=20261205182055"></script>
+<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.2 · 05.12 18:20";</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -614,7 +614,7 @@ function vProfile(){
  const skins=[['classic','Ботаника','#3e5940','#ece6d8'],['space','Космос','#4a6fc0','#141d3f'],['garden','Сад','#a9496f','#f3e6ea'],['cafe','Кофейня','#8f5a3a','#eadfcf'],['mint','Море','#23808a','#e0f1f1'],['lavender','Лаванда','#7b6cc4','#ece8f6']];
  return head('профиль')+snowCard()+`<div class="card"><h3>Кто читает</h3>${S.profiles.map(p=>`<div class="row" style="margin-top:10px">${avaHTML(p)}<span class="grow"><b>${esc(p.name)}</b>${!kid()||p.id===S.active?` <button class="linkbtn" data-rename="${p.id}" aria-label="Переименовать">✎</button>`:''}<div class="mut">${p.kind==='child'?'Детский · вопросы «'+({baby:'Малыш',mid:'Средний',big:'Старший'}[p.level])+'»':'Взрослый'}</div></span>${!kid()&&p.kind==='child'?`<button class="btn ghost small" data-kgoal="${p.id}">Цели</button>`:''}${p.id===S.active?'<span class="mut">сейчас</span>':`<button class="btn small" data-switch="${p.id}">Выбрать</button>`}</div>`).join('')}<button class="btn ghost full" style="margin-top:14px" data-addkid>+ Детский профиль</button></div>
  ${kid()?`<p class="note">${S.pin?'🔒 Смена профиля и настройки защищены родительским ПИНом.':'ПИН не задан: его можно задать во взрослом профиле, тогда ребёнок не сможет сам переключать профиль.'}</p>`:pinCard()}
- ${kid()?`<div class="card"><h3>Уровень вопросов после книги</h3><div class="seg" style="margin-top:10px">${[['baby','Малыш'],['mid','Средний'],['big','Старший']].map(([k,t])=>`<button class="${me().level===k?'on':''}" data-level="${k}">${t}</button>`).join('')}</div><p class="mut">Малыш — 5–6 вопросов по 2 картинки. Средний — вопросы с 4 вариантами, правильный один, потом «собери историю по порядку». Старший — сложные вопросы или пересказ своими словами, текстом или голосом.</p><label>Возраст (для библиотеки)</label><div class="seg">${AGES.map(a=>`<button class="${me().age===a?'on':''}" data-setage="${a}">${a}</button>`).join('')}</div></div>`:''}
+ ${kid()?`<div class="card"><h3>Уровень вопросов после книги</h3><div class="seg" style="margin-top:10px">${[['baby','Малыш'],['mid','Средний'],['big','Старший']].map(([k,t])=>`<button class="${me().level===k?'on':''}" data-level="${k}">${t}</button>`).join('')}</div>${qlDescHTML(me())}<label>Возраст (для библиотеки и вопросов)</label><div class="seg">${AGES.map(a=>`<button class="${me().age===a?'on':''}" data-setage="${a}">${a}</button>`).join('')}</div></div>`:''}
  <div class="card"><h3>Оформление</h3><div class="row wrap" style="margin-top:10px">${skins.map(([k,t,a,b])=>`<button class="swatch ${mySkin()===k?'on':''}" data-skin="${k}" style="background:linear-gradient(135deg,${b} 55%,${a} 55%)" aria-label="${t}"></button>`).join('')}</div><div class="mut" style="margin-top:6px">${skins.map(s=>s[1]).join(' · ')}</div>
  <label>День и ночь</label><div class="seg">${[['auto','Как в телефоне'],['light','День'],['dark','Ночь']].map(([k,t])=>`<button class="${myMode()===k?'on':''}" data-mode="${k}">${t}</button>`).join('')}</div><p class="mut" style="font-size:13px;margin:8px 0 0">Тема и режим сохраняются только для профиля «${esc(me().name)}». У каждого свои.</p></div>
  <div class="card"><h3>Данные</h3><p class="mut">${S.sample?'Сейчас здесь примеры книг, чтобы было видно, как всё работает.':'Ваши записи сохраняются.'} ${dbDoc?'Сохраняется в облаке Shelfie.':'Сохраняется в этом браузере.'}</p><button class="btn ghost full" data-reset>Очистить примеры и начать с нуля</button></div>
@@ -1203,9 +1203,9 @@ function quizSheet(id){
   else PARTS.forEach(pt=>{quiz.steps.push({q:pt+': кто?',o:shuffle(WHO).slice(0,4),free:true,part:pt,role:'who'},{q:pt+': что делал?',o:shuffle(WHAT).slice(0,4),free:true,part:pt,role:'what'})});
   quiz.generic=!p}
  else{quiz.mode=null;quiz.p=p}
- quizRender();
+ quizTune();quizRender();
 }
-function bigChoose(mode){quiz.mode=mode==='qa'?'qa':'retell';quiz.steps=mode==='qa'?(quiz.p?quiz.p.big:GEN_BIG).map(s=>({...s,text:true})):[{q:'Перескажи своими словами',text:true,plan:true}];quizRender()}
+function bigChoose(mode){quiz.mode=mode==='qa'?'qa':'retell';quiz.steps=mode==='qa'?(quiz.p?quiz.p.big:GEN_BIG).map(s=>({...s,text:true})):[{q:'Перескажи своими словами',text:true,plan:true}];quizTune(true);quizRender()}
 function quizRender(){
  const b=S.books.find(x=>x.id===quiz.id);
  if(!quiz.mode)return openSheet(`<p class="q">${esc(b.title)}</p><p class="mut" style="text-align:center">Как будем рассказывать?</p><div class="opts"><button class="opt" data-big="qa"><em>❓</em>Ответить на вопросы<span class="mut" style="font-weight:600">сложные вопросы, отвечаешь сам</span></button><button class="opt" data-big="retell"><em>📝</em>Пересказать своими словами<span class="mut" style="font-weight:600">с планом-подсказкой</span></button></div><p class="note">Отвечать можно текстом или голосом.</p>`);
@@ -1883,6 +1883,35 @@ function rdFinishBook(){const b=rdBook();if(!b)return;RD.atEnd=true;
  const ak=$('#apptoast');if(ak)ak.remove();
  if(kid())return quizSheet(b.id);
  bookSheet(b.id);rdAppToast('Книга прочитана ✓ Можно поставить оценку и написать отзыв')}
+
+// --- уровни вопросов после книги: формат зависит от уровня и возраста ---
+const QL_REC={'1–3':'baby','4–5':'baby','6–7':'mid','8–10':'mid','11–12':'big','13–14':'big'};
+const QL_AGE=a=>['1–3','4–5','6–7','8–10','11–12','13–14'].indexOf(a);
+// какой «вариант» уровня включён для этого возраста
+function qlBand(lvl,age){const i=QL_AGE(age);if(lvl==='baby')return i>=1?'b2':'b1';if(lvl==='mid')return i>=0&&i<=2?'m1':'m2';return i>=5?'g2':'g1'}
+const QL_TXT={
+ b1:'<b>Малыш, вариант для 1–3 лет.</b> 4 вопроса-картинки, на каждый 2 большие картинки. Неправильных ответов нет: ребёнок просто показывает, а взрослый читает вопрос вслух (кнопка 🔊). Потом «Тебе понравилось?».',
+ b2:'<b>Малыш, вариант для 4 лет и старше.</b> 6 вопросов-картинок, по 3 картинки, верная одна. Если ошибся, можно попробовать ещё, а после второй ошибки верная картинка подсветится. Вопрос можно прослушать (🔊).',
+ m1:'<b>Средний, вариант до 7 лет.</b> 5 вопросов, по 3 варианта с картинкой и словом, верный один. Потом игра «разложи по порядку» из 4 картинок сказки.',
+ m2:'<b>Средний, вариант для 8 лет и старше.</b> 7 вопросов, по 4 варианта, верный один. Потом «разложи по порядку» все сцены книги.',
+ g1:'<b>Старший, вариант до 12 лет.</b> Ребёнок выбирает: ответить на 3–5 вопросов своими словами (к каждому есть подсказка) или пересказать книгу по плану из 6 пунктов. Можно печатать или говорить голосом.',
+ g2:'<b>Старший, вариант для 13–14 лет.</b> Вопросы глубже: кроме вопросов по книге ещё «Что бы ты сделал(а) на месте героя?» и «Согласен(на) ли ты с концовкой?». Пересказ по плану, пункты плана открываются по одному, только если нужна подсказка. Текстом или голосом.'};
+const QL_NAME={baby:'Малыш',mid:'Средний',big:'Старший'};
+function qlDescHTML(p){const lvl=p.level||'mid',age=p.age||'6–7',rec=QL_REC[age];
+ return `<p class="mut" style="margin:10px 0 4px">${QL_TXT[qlBand(lvl,age)]}</p>${rec&&rec!==lvl?`<p class="note" style="margin:6px 0 0">Для ${age} лет обычно подходит «${QL_NAME[rec]}». <button class="linkbtn" data-level="${rec}" style="border:0;background:none;color:var(--acc);font-weight:700;padding:0">Выбрать</button></p>`:''}`}
+function quizTune(big){const p=me()||{},band=qlBand(quiz.lvl,p.age),pickO=(s,n)=>{if(!s.o||s.o.length<=n)return s;const ok=s.free?null:s.o.find(o=>o[1]===s.ok);let rest=s.o.filter(o=>o!==ok);rest=shuffle(rest).slice(0,ok?n-1:n);return {...s,o:shuffle(ok?[ok,...rest]:rest)}};
+ if(big){if(band==='g2'&&quiz.mode==='qa'){quiz.steps.push({q:'Что бы ты сделал(а) на месте главного героя? Почему?',h:'Вспомни самый трудный момент для героя',text:true},{q:'Согласен(на) ли ты с концовкой? Как бы ты её изменил(а)?',h:'Что могло пойти иначе?',text:true})}
+  if(band==='g1'&&quiz.mode==='qa'&&quiz.steps.length>5)quiz.steps=quiz.steps.slice(0,5);return}
+ if(quiz.mode==='baby'){
+  if(band==='b1'){quiz.steps=quiz.steps.slice(0,4).map(s=>({...s,o:s.o.slice(0,2),free:true}))}
+  else{const pool=[];quiz.steps.forEach(s=>s.o.forEach(o=>{if(!pool.some(x=>x[1]===o[1]))pool.push(o)}));
+   quiz.steps=quiz.steps.slice(0,6).map(s=>{if(!s.okp)return s;const ex=shuffle(pool.filter(o=>!s.o.some(x=>x[1]===o[1]))).slice(0,1);return {...s,o:shuffle([...s.o,...ex]),free:false,ok:s.okp[1]}})}
+  return}
+ if(quiz.mode==='mid'){const ord=quiz.steps.filter(s=>s.order),qs=quiz.steps.filter(s=>!s.order);
+  if(band==='m1'){let q2=qs.filter(s=>!s.part).slice(0,5).map(s=>pickO(s,3));const parts=qs.filter(s=>s.part).map(s=>pickO(s,3));
+   if(ord.length&&quiz.sc&&quiz.sc.length>4){const n=quiz.sc.length,keep=[0,Math.round((n-1)/3),Math.round(2*(n-1)/3),n-1].filter((x,i,A)=>A.indexOf(x)===i);quiz.sc=keep.map(i=>quiz.sc[i]);ord[0].idx=shuffle(quiz.sc.map((_,i)=>i))}
+   quiz.steps=[...q2,...parts,...ord]}
+  return}}
 
 // ---------- зимний снежок (1 декабря — конец февраля) ----------
 const SNOW={k:'shelfie_snow',busy:false,t:0};

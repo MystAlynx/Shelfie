@@ -2,13 +2,14 @@
 // Файлы книг лежат только на устройстве (IndexedDB). В облако уходят название, страница, цитаты и заметки.
 const RD_PAGE=1800; // знаков на условную страницу (EPUB, FB2, TXT)
 const RD_LIB=[
- {id:'kolobok',t:'Колобок',a:'Русская народная сказка',age:'1-3'},
- {id:'repka',t:'Репка',a:'Русская народная сказка',age:'1-3'},
- {id:'kurochka-ryaba',t:'Курочка Ряба',a:'Русская народная сказка',age:'1-3'},
- {id:'teremok',t:'Теремок',a:'Русская народная сказка',age:'1-3'},
- {id:'zayushkina-izbushka',t:'Заюшкина избушка',a:'Русская народная сказка',age:'4-5'},
- {id:'gusi-lebedi',t:'Гуси-лебеди',a:'Русская народная сказка',age:'4-5'}
+ {id:'kolobok',t:'Колобок',a:'Русская народная сказка',g:'tale'},
+ {id:'repka',t:'Репка',a:'Русская народная сказка',g:'tale'},
+ {id:'kurochka-ryaba',t:'Курочка Ряба',a:'Русская народная сказка',g:'tale'},
+ {id:'teremok',t:'Теремок',a:'Русская народная сказка',g:'tale'},
+ {id:'zayushkina-izbushka',t:'Заюшкина избушка',a:'Русская народная сказка',g:'tale'},
+ {id:'gusi-lebedi',t:'Гуси-лебеди',a:'Русская народная сказка',g:'tale'}
 ];
+const RD_GROUPS=[['tale','Сказки',1],['kids','Детям',1],['ru','Русская классика',0],['world','Зарубежная классика',0]];
 const RD={open:false,id:null,doc:null,cur:0,col:+(localStorage.getItem('shelfie_rdcol')||1),sel:null,iv:0,saveT:0,io:null,set:null,lastLog:null};
 const rdSet=()=>RD.set||(RD.set=Object.assign({fs:19,font:'serif',bg:'theme'},(()=>{try{return JSON.parse(localStorage.getItem('shelfie_rd')||'{}')}catch(e){return{}}})()));
 const rdSaveSet=()=>{try{localStorage.setItem('shelfie_rd',JSON.stringify(RD.set))}catch(e){}};
@@ -184,13 +185,14 @@ async function rdAttach(b){const I=rdImp;try{await rdStoreFile(b,I)}catch(e){ope
 async function rdLibDoc(id){const r=await fetch('books/'+id+'.txt');if(!r.ok)throw new Error('Не удалось скачать книгу. Проверьте интернет.');return rdParseTxt(await r.text(),true)}
 async function rdLibOpen(id){const L=RD_LIB.find(x=>x.id===id);if(!L)return;let b=myBooks().find(x=>x.lib===id);
  if(!b){let d;try{d=await rdLibDoc(id)}catch(e){return rdAppToast(e.message)}
-  b=newBook({title:L.t,author:L.a,genre:'Сказки',pages:rdFinish(d.blocks).length,format:'ebook',status:'reading'});b.lib=id;b.cover='books/'+id+'.jpg';
+  b=newBook({title:L.t,author:L.a,genre:L.g==='tale'?'Сказки':L.g==='kids'?'Детская классика':L.g==='ru'?'Русская классика':'Зарубежная классика',pages:rdFinish(d.blocks).length,format:'ebook',status:'reading'});b.lib=id;b.cover='books/'+id+'.jpg';
   const ci=Object.values(ITEMS).find(c=>c&&norm(c.t)===norm(L.t)&&c.kind==='kid');if(ci)b.cat=ci.id;S.books.push(b);save();RD.cache={id:b.id,doc:d}}
  rdOpen(b.id)}
-function vFree(){const isKid=kid(),L=RD_LIB;
- return head(isKid?'читаем сразу':'читать в shelfie')+`<p class="mut" style="margin-top:0">${isKid?'Нажми на книжку, и она откроется. Время чтения запишется само.':'Эти книги можно читать прямо в приложении: они свободны от авторских прав. Таймер и страницы записываются сами.'}</p>
- <h3>Сказки</h3><div class="freeshelf">${L.map(x=>{const b=myBooks().find(y=>y.lib===x.id);return `<button data-rd="lib" data-id="${x.id}">${coverHTML({title:x.t,cover:'books/'+x.id+'.jpg',status:b&&b.status,page:b?b.page:0,pages:b?b.pages:1})}<span>${esc(x.t)}</span><span class="mut">${b?(b.status==='done'?'прочитано ✓':pct(b)+'%'):esc(x.a.startsWith('Русская')?'народная':x.a.split(' ').slice(-1)[0])}</span></button>`}).join('')}</div>
- ${isKid?'':`<div class="card"><h3>Своя книга из файла</h3><p class="mut" style="margin-top:4px">EPUB, FB2, PDF или TXT. Название, автор, обложка и число страниц определятся сами.</p>${rdFileBtn('📥 Загрузить книгу','','btn full')}<p class="note">Новинки встроить нельзя: они защищены авторским правом. Если у вас есть купленный файл книги, загрузите его сюда.</p></div>`}`}
+function vFree(){const isKid=kid();
+ const shelf=L=>`<div class="freeshelf">${L.map(x=>{const b=myBooks().find(y=>y.lib===x.id);return `<button data-rd="lib" data-id="${x.id}">${coverHTML({title:x.t,cover:'books/'+x.id+'.jpg',status:b&&b.status,page:b?b.page:0,pages:b?b.pages:1})}<span>${esc(x.t)}</span><span class="mut">${b?(b.status==='done'?'прочитано ✓':pct(b)+'%'):esc(x.g==='tale'?'народная':x.a.split(',')[0].split(' ').slice(-1)[0])}</span></button>`}).join('')}</div>`;
+ return head(isKid?'читаем сразу':'читать в shelfie')+`<p class="mut" style="margin-top:0">${isKid?'Нажми на книжку, и она откроется. Время чтения запишется само.':'Эти книги можно читать прямо в приложении: они свободны от авторских прав. Таймер и страницы записываются сами.'}</p>`
+ +RD_GROUPS.filter(g=>!isKid||g[2]).map(([g,t])=>{const L=RD_LIB.filter(x=>x.g===g);return L.length?`<h3>${t}</h3>${shelf(L)}`:''}).join('')
+ +(isKid?'':`<div class="card"><h3>Своя книга из файла</h3><p class="mut" style="margin-top:4px">EPUB, FB2, PDF или TXT. Название, автор, обложка и число страниц определятся сами.</p>${rdFileBtn('📥 Загрузить книгу','','btn full')}<p class="note">Новинки встроить нельзя: они защищены авторским правом. Если у вас есть купленный файл книги, загрузите его сюда.</p></div>`)}
 // --- окно читалки ---
 function rdShell(){let el=$('#reader');if(el)return el;el=document.createElement('div');el.id='reader';el.hidden=true;
  el.innerHTML=`<div class="rbar"><button data-rd="close" aria-label="Закрыть книгу">←</button><div class="rt" id="rtitle"></div><button data-rd="toc" aria-label="Оглавление">☰</button><button data-rd="set" aria-label="Шрифт и фон" style="font:800 17px Lora,serif">Aa</button></div>

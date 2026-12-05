@@ -12,7 +12,7 @@ root = os.path.dirname(os.path.abspath(__file__)) + '/..'
 h = open(base, encoding='utf-8').read()
 assert 'rdOpen' not in h, 'в base уже есть читалка — нужен index.html версии 6.1'
 css = open(root + '/src/reader.css', encoding='utf-8').read()
-js = open(root + '/src/reader.js', encoding='utf-8').read() + '\n' + open(root + '/src/snow.js', encoding='utf-8').read()
+js = open(root + '/src/reader.js', encoding='utf-8').read() + '\n' + open(root + '/src/snow.js', encoding='utf-8').read() + '\n' + open(root + '/src/emojifix.js', encoding='utf-8').read()
 
 def rep(a, b, count=1):
     global h

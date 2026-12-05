@@ -359,8 +359,8 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 <body>
 <div class="book" id="book"><main class="page" id="app"><p class="mut">Открываю дневник…</p></main><nav class="tabs" id="nav"></nav></div><button class="tglob" id="tglob" hidden></button>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
-<script src="fb.js?v=20261205051846"></script>
-<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.2 · 05.12 05:18";</script>
+<script src="fb.js?v=20261205052505"></script>
+<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.2 · 05.12 05:25";</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1810,7 +1810,7 @@ const SNOW={k:'shelfie_snow',busy:false,t:0};
 const snowCfg=()=>{let c={};try{c=JSON.parse(localStorage.getItem(SNOW.k)||'{}')}catch(e){}return {on:c.on!==false,min:Math.max(1,Math.min(120,+c.min||30)),n:+c.n||0}};
 const snowSave=c=>{try{localStorage.setItem(SNOW.k,JSON.stringify(c))}catch(e){}};
 const snowSeason=()=>{const m=new Date().getMonth();return m===11||m===0||m===1};
-function snowPlan(first){clearTimeout(SNOW.t);const c=snowCfg();if(!c.on||!snowSeason())return;SNOW.t=setTimeout(()=>{snowRun();snowPlan()},first?6000:c.min*60000)}
+function snowPlan(first){clearTimeout(SNOW.t);const c=snowCfg();if(!c.on||!snowSeason())return;SNOW.t=setTimeout(()=>{snowRun();snowPlan()},first?2500:c.min*60000)}
 function snowRun(force){const c=snowCfg();if(SNOW.busy||(!force&&(!c.on||!snowSeason()))||window.__rdOpen||document.hidden)return;SNOW.busy=true;
  const kind=c.n%3;c.n++;snowSave(c);
  const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';document.body.appendChild(cv);
@@ -1856,6 +1856,20 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-snow]');if
 document.addEventListener('input',e=>{if(e.target.id!=='snowiv')return;const c=snowCfg();c.min=+e.target.value;snowSave(c);const m=c.min,v=$('#snowv');if(v)v.textContent='раз в '+(m>=60?Math.floor(m/60)+' ч'+(m%60?' '+m%60+' мин':''):m+' мин')});
 document.addEventListener('change',e=>{if(e.target.id==='snowiv')snowPlan()});
 snowPlan(true);
+
+// ---------- подстраховка эмодзи: на старых телефонах новые эмодзи показываем картинками (Noto, Google) ----------
+const EMO_NEW={"🪽": "1fabd", "🪆": "1fa86", "🪶": "1fab6", "🧼": "1f9fc", "🪐": "1fa90", "🧊": "1f9ca", "🧽": "1f9fd", "🧹": "1f9f9", "🦶": "1f9b6", "🦢": "1f9a2", "🦜": "1f99c", "🦟": "1f99f", "🫙": "1fad9", "🫖": "1fad6", "🪣": "1faa3", "🧌": "1f9cc", "🧁": "1f9c1", "🧸": "1f9f8", "🏴‍☠️": "1f3f4-200d-2620-fe0f", "🦩": "1f9a9", "🟡": "1f7e1", "🪦": "1faa6", "🟢": "1f7e2", "🦭": "1f9ad", "🪵": "1fab5", "🥯": "1f96f", "🪑": "1fa91", "🪜": "1fa9c", "🥬": "1f96c", "🪁": "1fa81", "🪴": "1fab4", "🧅": "1f9c5", "🧺": "1f9fa", "🪟": "1fa9f", "🧍": "1f9cd", "🪙": "1fa99", "🛖": "1f6d6"};
+(function(){let bad=[];try{const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d',{willReadFrequently:true});x.textBaseline='top';x.font='20px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+ const ok=e=>{x.clearRect(0,0,24,24);x.fillStyle='#000';x.fillText(e,0,0);const d=x.getImageData(0,0,24,24).data;for(let i=0;i<d.length;i+=4){if(d[i+3]>0&&(Math.abs(d[i]-d[i+1])>20||Math.abs(d[i+1]-d[i+2])>20))return true}return false};
+ bad=Object.keys(EMO_NEW).filter(e=>!ok(e))}catch(e){return}
+ if(!bad.length)return;
+ const re=new RegExp('('+bad.sort((a,b)=>b.length-a.length).map(e=>e.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\uFE0F?').join('|')+')','g');
+ const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','OPTION','TITLE','CANVAS']);
+ const fix=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>!n.parentNode||SKIP.has(n.parentNode.nodeName)||n.parentNode.closest&&n.parentNode.closest('[contenteditable]')?NodeFilter.FILTER_REJECT:(re.lastIndex=0,re.test(n.data)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP)});const L=[];while(w.nextNode())L.push(w.currentNode);
+  L.forEach(n=>{const f=document.createDocumentFragment();let last=0;n.data.replace(re,(m,_,i)=>{if(i>last)f.appendChild(document.createTextNode(n.data.slice(last,i)));const e=m.replace(/\uFE0F$/,''),im=document.createElement('img');im.src='emo/'+(EMO_NEW[e]||EMO_NEW[m])+'.png';im.alt=m;im.className='emj';im.draggable=false;f.appendChild(im);last=i+m.length;return m});if(last<n.data.length)f.appendChild(document.createTextNode(n.data.slice(last)));n.parentNode.replaceChild(f,n)})};
+ const st=document.createElement('style');st.textContent='img.emj{height:1.15em;width:auto;vertical-align:-.2em;display:inline-block;pointer-events:none}';document.head.appendChild(st);
+ const go=()=>{fix(document.body);new MutationObserver(R=>{const S=new Set();R.forEach(r=>{if(r.type==='characterData')S.add(r.target.parentNode);else r.addedNodes.forEach(n=>S.add(n.nodeType===3?n.parentNode:n))});S.forEach(n=>{if(n&&n.isConnected)fix(n)})}).observe(document.body,{childList:true,subtree:true,characterData:true})};
+ if(document.body)go();else document.addEventListener('DOMContentLoaded',go)})();
 
 // ---------- PWA: вход, облако, офлайн ----------
 const PMAP=['goals','ygoals','stickers','stcyc','tech','techUsed','timers','mood','chal','summer','smark','kaward','kgoals','cgoals','qday','notif'];

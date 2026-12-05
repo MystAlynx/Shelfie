@@ -374,8 +374,8 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 <body>
 <div class="book" id="book"><main class="page" id="app"><p class="mut">Открываю дневник…</p></main><nav class="tabs" id="nav"></nav></div><button class="tglob" id="tglob" hidden></button>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
-<script src="fb.js?v=20261205165522"></script>
-<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.2 · 05.12 16:55";</script>
+<script src="fb.js?v=20261205172756"></script>
+<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.2 · 05.12 17:27";</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -621,7 +621,7 @@ function vKidRead(){
  const p=me(),L=myBooks().filter(b=>b.status==='reading');
  if(curSub()==='tech')return head('техника чтения')+techCard(p);
  if(curSub()==='cal'){const ms=monthSum();return head('мой календарь')+`<div class="card">${calHTML()}</div><div class="stats"><div class="stat"><b>${ms.minutes}</b>минут за месяц</div><div class="stat"><b>${ms.books}</b>книжек за месяц</div><div class="stat"><b>${streak()} 🔥</b>дней подряд</div></div>`}
- return head('привет, '+esc(p.name)+'! '+esc(p.ava))+`<p class="mut" style="margin:0 0 14px">Что читаешь сегодня?</p>`+dailyNudge()+moodCard()+kidQuest(p)+(L.map(b=>`<div class="card now">${coverHTML(b)}<div class="info"><div class="row" style="align-items:center"><h2 class="grow">${esc(b.title)}</h2>${pring(pct(b))}</div><div class="row wrap"><button class="btn" data-timer="${b.id}">${rdHas(b)?'📖 Читать':'▶ Читать'}</button><button class="btn ghost" data-quiz="${b.id}">Прочитано! 🎉</button></div><button class="btn ghost small" data-open="${b.id}">Открыть книжку</button></div></div>`).join('')||'<div class="card">Выбери книжку в «Моих книжках» или в «Библиотеке» и нажми «▶ Читать».<br><button class="btn small" style="margin-top:10px" data-gosub="cat:free">📖 Сказки</button></div>');
+ return head('<span style="text-transform:none">Привет, '+esc(p.name)+'!</span> '+esc(p.ava))+`<p class="mut" style="margin:0 0 14px">Что читаешь сегодня?</p>`+dailyNudge()+moodCard()+kidQuest(p)+(L.map(b=>`<div class="card now">${coverHTML(b)}<div class="info"><div class="row" style="align-items:center"><h2 class="grow">${esc(b.title)}</h2>${pring(pct(b))}</div><div class="row wrap"><button class="btn" data-timer="${b.id}">${rdHas(b)?'📖 Читать':'▶ Читать'}</button><button class="btn ghost" data-quiz="${b.id}">Прочитано! 🎉</button></div><button class="btn ghost small" data-open="${b.id}">Открыть книжку</button></div></div>`).join('')||'<div class="card">Выбери книжку в «Моих книжках» или в «Библиотеке» и нажми «▶ Читать».<br><button class="btn small" style="margin-top:10px" data-gosub="cat:free">📖 Сказки</button></div>');
 }
 function vKidBooks(){
  if(curSub()==='summer')return vKidSummer();

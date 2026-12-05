@@ -47,6 +47,31 @@ rep("x.chapter=$('#ec').value;", "x.chapter=$('#ec').value;{const v=(($('#enote'
 # пока открыта книга: не всплывать «Вы ещё читаете?» и не перезагружаться при обновлении
 rep("'auth/popup-closed-by-user':'Окно входа закрыто.'", "'auth/popup-closed-by-user':'Окно входа закрыто. Если вход через Google не получается, войдите по почте.','auth/cancelled-popup-request':'Окно входа закрыто.','auth/popup-blocked':'Телефон не открыл окно входа. Попробуйте ещё раз или войдите по почте.','auth/web-storage-unsupported':'Этот браузер не даёт войти через Google. Войдите по почте.'")
 rep("head('привет, '+esc(p.name)+'! '+esc(p.ava))", "head('<span style=\"text-transform:none\">Привет, '+esc(p.name)+'!</span> '+esc(p.ava))")
+
+# --- облако: исправления 05.12 вечер ---
+# 1) значения-массивы внутри профильных карт (наклейки) не путать с книгами/записями
+rep("for(const [k,v] of Object.entries(P[id]||{})){if(Array.isArray(v))", "for(const [k,v] of Object.entries(P[id]||{})){if(PARR.includes(k)&&Array.isArray(v))")
+# 2) починка уже испорченных данных + 3) склейка одинаковых взрослых профилей
+rep("fixStickers();rebuildStickers();", "pmRepair();dedupeProfiles();fixStickers();rebuildStickers();")
+rep("function mergeLocal(s,l){const has=(A,x)=>A.some(y=>y.id===x.id);(l.profiles||[]).forEach(p=>{if(!has(s.profiles,p))s.profiles.push(p)});",
+ "function mergeLocal(s,l){const has=(A,x)=>A.some(y=>y.id===x.id);l=JSON.parse(JSON.stringify(l));(l.profiles||[]).forEach(p=>{const tw=s.profiles.find(q=>q.id!==p.id&&q.kind===p.kind&&pnorm(q.name)===pnorm(p.name));if(tw)profRemap(l,p.id,tw.id)});l.profiles=(l.profiles||[]).filter((p,i,A)=>A.findIndex(q=>q.id===p.id)===i);(l.profiles||[]).forEach(p=>{if(!has(s.profiles,p))s.profiles.push(p)});")
+rep("function startLocal(){", r"""const pnorm=n=>String(n||'').trim().toLowerCase().replace(/ё/g,'е');
+function profRemap(st,from,to){if(from===to)return;(st.books||[]).forEach(b=>{if(b.profile===from)b.profile=to});(st.logs||[]).forEach(l=>{if(l.profile===from)l.profile=to});
+ PMAP.forEach(k=>{const m=st[k];if(!m||typeof m!=='object'||Array.isArray(m)||!(from in m))return;const a=m[from],b=m[to];
+  if(b===undefined)m[to]=a;else if(Array.isArray(a)&&Array.isArray(b))m[to]=b.concat(a.filter(x=>!b.some(y=>JSON.stringify(y)===JSON.stringify(x))));else if(a&&b&&typeof a==='object'&&typeof b==='object')m[to]={...a,...b};delete m[from]});
+ st.profiles=(st.profiles||[]).map(p=>p.id===from?{...p,id:to,_dup:1}:p);if(st.active===from)st.active=to}
+function dedupeProfiles(){if(!S||!S.profiles)return;const score=p=>S.books.filter(b=>b.profile===p.id).length+S.logs.filter(l=>l.profile===p.id).length+(String(p.ava||'').length>8?1:0);
+ let ch=false;S.profiles.filter(p=>p.kind!=='child').forEach(p=>{if(!S.profiles.includes(p))return;const tw=S.profiles.filter(q=>q!==p&&q.kind===p.kind&&pnorm(q.name)===pnorm(p.name));tw.forEach(q=>{if(!S.profiles.includes(q))return;const [keep,drop]=score(q)>score(p)?[q,p]:[p,q];
+  profRemap(S,drop.id,keep.id);S.profiles=S.profiles.filter(x=>!x._dup);ch=true;try{if(localStorage.getItem(actK())===drop.id)localStorage.setItem(actK(),keep.id)}catch(e){}})});
+ S.profiles=S.profiles.filter(x=>!x._dup);if(ch)setTimeout(()=>save(),300)}
+function pmRepair(){if(!S)return;const kids=S.profiles.filter(p=>p.kind==='child');let ch=false;
+ if(Array.isArray(S.stickers)){const m={};S.stickers.forEach(x=>{if(!x||typeof x!=='object')return;const b=x.book&&S.books.find(y=>y.id===x.book);const pid=b?b.profile:(kids[0]||S.profiles[0]||{}).id;if(!pid)return;(m[pid]=m[pid]||[]);if(!m[pid].some(y=>y.e===x.e&&y.d===x.d))m[pid].push(x)});S.stickers=m;ch=true}
+ PMAP.forEach(k=>{if(Array.isArray(S[k])){S[k]={};ch=true}});if(ch)setTimeout(()=>save(),300)}
+function startLocal(){""")
+# 4) семечко вырастает в дерево (вместо звёздочки и кубка)
+rep("pr.done>=pr.n?'🏆':PLANT[", "pr.done>=pr.n?'🌳':PLANT[")
+rep("<span class=\"pl\">${done?'🌟':PLANT[", "<span class=\"pl\">${done?'🌳':PLANT[")
+rep("sp.done>=sp.n?'🏆':'☀️'", "sp.done>=sp.n?'🌳':PLANT[Math.min(3,Math.floor((sp.n?sp.done/sp.n:0)*4))]")
 rep('function hourCheck(){if(!S)return;', 'function hourCheck(){if(!S||window.__rdOpen)return;')
 rep("if($('#sheet')&&$('#sheet').classList.contains('open'))return;location.reload()", "if(($('#sheet')&&$('#sheet').classList.contains('open'))||window.__rdOpen)return;location.reload()")
 # удаление книги — удалить и файл

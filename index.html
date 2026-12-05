@@ -369,13 +369,17 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 #rtips .rtbub{position:absolute;left:16px;right:16px;max-width:420px;margin:0 auto;background:var(--card);color:var(--ink);border-radius:18px;padding:14px 16px;box-shadow:0 8px 30px #0004;font:15px/1.45 Nunito,sans-serif}
 #rtips .rtbub p{margin:6px 0 10px}
 #rtips .rtbub .row{display:flex;gap:8px;align-items:center}
+
+.rend{margin:36px auto 90px;max-width:420px;text-align:center;padding:22px 18px;border:1px dashed color-mix(in srgb,var(--mut) 50%,transparent);border-radius:20px;font-family:Nunito,sans-serif}
+.rend b{display:block;font-size:20px;margin:6px 0}
+.rend p{margin:4px 0 14px;font-size:14px}
 </style>
 </head>
 <body>
 <div class="book" id="book"><main class="page" id="app"><p class="mut">Открываю дневник…</p></main><nav class="tabs" id="nav"></nav></div><button class="tglob" id="tglob" hidden></button>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
-<script src="fb.js?v=20261205172756"></script>
-<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.2 · 05.12 17:27";</script>
+<script src="fb.js?v=20261205180513"></script>
+<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.2 · 05.12 18:05";</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -838,8 +842,8 @@ function kidQuest(p){
  if(dA.length&&dA.every(([k])=>pr[k]>=g[k])&&!aw['day'+td]&&stCap(p.id)){aw['day'+td]=1;const e=giveSticker(p.id,'Задания на день: '+dA.map(([k,t])=>t+' — '+g[k]).join(', '));cheer=`Задания на день выполнены! Новая наклейка ${e}`;save()}
  act.filter(([k])=>k[0]!=='d').forEach(([k,t])=>{const key=k[0]==='w'?k+weekStart():k+td.slice(0,7);if(pr[k]>=g[k]&&!aw[key]&&stCap(p.id)){aw[key]=1;const e=giveSticker(p.id,'Задание: '+t+' — '+g[k]);cheer=`Задание выполнено! Новая наклейка ${e}`;save()}});
  const sp=summerProg(p.id);
- return `<div class="card quest"><h3>Мои задания</h3>${sp?`<div class="qrow"><span class="pl">${sp.done>=sp.n?'🏆':'☀️'}</span><div class="grow"><div class="row"><b class="grow">Летнее чтение</b><span class="mut">${sp.done} из ${sp.n}</span></div><div class="bar"><i style="width:${sp.n?Math.round(sp.done/sp.n*100):0}%"></i></div></div></div>`:''}${cheer?`<div class="cheer">${cheer}</div>`:''}${act.map(([k,t,e])=>{const v=Math.min(pr[k],g[k]),f=g[k]?v/g[k]:0,done=pr[k]>=g[k];
-  return `<div class="qrow"><span class="pl">${done?'🌟':PLANT[Math.min(3,Math.floor(f*4))]}</span><div class="grow"><div class="row"><b class="grow">${e} ${t[0].toUpperCase()+t.slice(1)}: ${g[k]}</b><span class="${done?'':'mut'}">${done?'готово!':pr[k]+' из '+g[k]}</span></div><div class="bar"><i style="width:${Math.round(f*100)}%"></i></div></div></div>`}).join('')}
+ return `<div class="card quest"><h3>Мои задания</h3>${sp?`<div class="qrow"><span class="pl">${sp.done>=sp.n?'🌳':PLANT[Math.min(3,Math.floor((sp.n?sp.done/sp.n:0)*4))]}</span><div class="grow"><div class="row"><b class="grow">Летнее чтение</b><span class="mut">${sp.done} из ${sp.n}</span></div><div class="bar"><i style="width:${sp.n?Math.round(sp.done/sp.n*100):0}%"></i></div></div></div>`:''}${cheer?`<div class="cheer">${cheer}</div>`:''}${act.map(([k,t,e])=>{const v=Math.min(pr[k],g[k]),f=g[k]?v/g[k]:0,done=pr[k]>=g[k];
+  return `<div class="qrow"><span class="pl">${done?'🌳':PLANT[Math.min(3,Math.floor(f*4))]}</span><div class="grow"><div class="row"><b class="grow">${e} ${t[0].toUpperCase()+t.slice(1)}: ${g[k]}</b><span class="${done?'':'mut'}">${done?'готово!':pr[k]+' из '+g[k]}</span></div><div class="bar"><i style="width:${Math.round(f*100)}%"></i></div></div></div>`}).join('')}
  <p class="mut" style="margin:8px 0 0;text-align:center">${act.length&&act.every(([k])=>pr[k]>=g[k])?'Все задания выполнены! Ты молодец! 🎉':pr.dmin||pr.wmin?PRAISE[new Date().getDate()%PRAISE.length]:'Нажми «▶ Читать», и цветок начнёт расти 🌱'}</p></div>`;
 }
 function kidGoalSheet(id){
@@ -934,7 +938,7 @@ function vKidSummer(){
  const pr=summerProg(S.active);
  if(!pr)return head('мои книжки')+'<div class="card mut">Летний список пока не выбран. Его поставит взрослый.</div>';
  const f=pr.n?pr.done/pr.n:0;
- return head('мои книжки')+`<div class="card quest"><h3>☀️ Летнее чтение</h3><div class="qrow"><span class="pl">${pr.done>=pr.n?'🏆':PLANT[Math.min(3,Math.floor(f*4))]}</span><div class="grow"><div class="row"><b class="grow">Прочитано ${pr.done} из ${pr.n}</b><span class="mut">до ${dm(pr.s.until)}</span></div><div class="bar"><i style="width:${Math.round(f*100)}%"></i></div></div></div>${pr.done>=pr.n?'<div class="cheer">Летний список прочитан! Ты супер! 🏆</div>':''}</div>`+
+ return head('мои книжки')+`<div class="card quest"><h3>☀️ Летнее чтение</h3><div class="qrow"><span class="pl">${pr.done>=pr.n?'🌳':PLANT[Math.min(3,Math.floor(f*4))]}</span><div class="grow"><div class="row"><b class="grow">Прочитано ${pr.done} из ${pr.n}</b><span class="mut">до ${dm(pr.s.until)}</span></div><div class="bar"><i style="width:${Math.round(f*100)}%"></i></div></div></div>${pr.done>=pr.n?'<div class="cheer">Летний список прочитан! Ты супер! 🏆</div>':''}</div>`+
  pr.B.map(b=>`<div class="res-item">${coverHTML(b)}<div class="grow"><b>${esc(b.title)}</b><span class="mut">${esc(b.author)}${b.status==='done'?' · прочитано ✓':''}</span></div>${b.status==='done'?'<span style="font-size:24px">⭐</span>':`<button class="btn small" data-timer="${b.id}">${rdHas(b)?'📖 Читать':'▶ Читать'}</button>`}</div>`).join('');
 }
 
@@ -1411,7 +1415,7 @@ document.addEventListener('change',e=>{
 function start(data){
  if(data&&data.sample&&data.v!==3)data={...sample(),skin:data.skin,mode:data.mode};
  if(data&&!data.sample&&data.v!==3){data.v=3;data.ygoals=data.ygoals||{};data.tech=data.tech||{}}
- S=data&&data.profiles?data:sample();(S.books||[]).forEach(b=>{const ld=S.logs.filter(l=>l.book===b.id).map(l=>l.date).sort().pop()||b.finished||b.started||today();[...(b.notes||[]),...(b.quotes||[])].forEach(x=>{if(!x.date)x.date=ld})});fixStickers();rebuildStickers();S.profiles.forEach(p=>{if(!p.skin)p.skin=S.skin||'classic';if(!p.mode)p.mode=S.mode||'auto'});render();if(!window.__sc){window.__sc=1;addEventListener('scroll',()=>document.documentElement.style.setProperty('--sc',Math.max(0,1-scrollY/500).toFixed(2)),{passive:true})}if(!window.__tg)window.__tg=setInterval(()=>{tglob();hourCheck()},1000);
+ S=data&&data.profiles?data:sample();(S.books||[]).forEach(b=>{const ld=S.logs.filter(l=>l.book===b.id).map(l=>l.date).sort().pop()||b.finished||b.started||today();[...(b.notes||[]),...(b.quotes||[])].forEach(x=>{if(!x.date)x.date=ld})});pmRepair();dedupeProfiles();fixStickers();rebuildStickers();S.profiles.forEach(p=>{if(!p.skin)p.skin=S.skin||'classic';if(!p.mode)p.mode=S.mode||'auto'});render();if(!window.__sc){window.__sc=1;addEventListener('scroll',()=>document.documentElement.style.setProperty('--sc',Math.max(0,1-scrollY/500).toFixed(2)),{passive:true})}if(!window.__tg)window.__tg=setInterval(()=>{tglob();hourCheck()},1000);
 }
 (async()=>{try{dict=await window.claude?.use?.('dictation');if(dict){if(dict.onPartial)dict.onPartial(({text})=>{if(tech&&tech.via==='claude')tech.partial=text||''});dict.onFinal(({text})=>{if(tech&&tech.via==='claude'){tech.heard.push(text);tech.partial='';return}const q=$('#qtext');if(q&&text)q.value+=(q.value?' ':'')+text})}}catch(e){dict=null}})();
 // ---------- ЧИТАЛКА: загрузка книг, чтение, маркер, заметки ----------
@@ -1675,7 +1679,7 @@ function rdBlockHTML(b,bl,i){if(bl.t==='img')return `<img src="${esc(bl.src)}" a
 function rdSecHTML(b,i){const [a,z]=RD.pages[i],B=RD.doc.blocks;let h='';for(let k=a;k<z;k++)h+=rdBlockHTML(b,B[k],k);return h}
 function rdRenderText(b){const t=$('#rtext'),w=Math.min(680,innerWidth)-40,cpl=Math.max(20,w/(rdSet().fs*.52)),lh=rdSet().fs*1.62;
  t.innerHTML=RD.pages.map(([a,z],i)=>{let ch=0,im=0;for(let k=a;k<z;k++){const bl=RD.doc.blocks[k];if(bl.t==='img')im++;else ch+=Math.ceil(((bl.x||'').length+8)/cpl)+.6}
-  return `<section data-i="${i}" data-n="${i+1}" style="contain-intrinsic-size:auto ${Math.round(ch*lh+im*320+40)}px">${rdSecHTML(b,i)}</section>`}).join('');
+  return `<section data-i="${i}" data-n="${i+1}" style="contain-intrinsic-size:auto ${Math.round(ch*lh+im*320+40)}px">${rdSecHTML(b,i)}</section>`}).join('')+rdEndHTML();
  $('#rscroll').classList.remove('ispdf')}
 function rdRefresh(pages){const b=rdBook();if(!b||!RD.doc)return;if(RD.doc.kind==='pdf'){document.querySelectorAll('#rtext .pp').forEach(pp=>rdPdfHl(b,pp));return}
  (pages||RD.pages.map((_,i)=>i)).forEach(i=>{const s=document.querySelector(`#rtext section[data-i="${i}"]`);if(s)s.innerHTML=rdSecHTML(b,i)})}
@@ -1693,7 +1697,7 @@ function rdRestore(b){const sc=$('#rscroll');let p=b.rpos?b.rpos.p:Math.max(0,(b
 function rdGoPage(i){const s=document.querySelector(`#rtext [data-i="${i}"]`),sc=$('#rscroll');if(s){sc.scrollTop=s.offsetTop-58;requestAnimationFrame(()=>{sc.scrollTop=s.offsetTop-58;rdTrack()})}}
 // PDF
 async function rdRenderPdf(b){const d=RD.doc,t=$('#rtext');const p1=await d.pdf.getPage(1),v=p1.getViewport({scale:1});d.ratio=v.width/v.height;
- t.innerHTML=`<div class="pdfwrap">${Array.from({length:d.n},(_,i)=>`<div class="pp" data-i="${i}" style="aspect-ratio:${d.ratio.toFixed(4)}"><span class="pn">${i+1}</span></div>`).join('')}</div>`;
+ t.innerHTML=`<div class="pdfwrap">${Array.from({length:d.n},(_,i)=>`<div class="pp" data-i="${i}" style="aspect-ratio:${d.ratio.toFixed(4)}"><span class="pn">${i+1}</span></div>`).join('')}</div>${rdEndHTML()}`;
  if(RD.io)RD.io.disconnect();RD.io=new IntersectionObserver(E=>E.forEach(e=>{const pp=e.target;if(e.isIntersecting)rdPdfPage(pp);else rdPdfDrop(pp)}),{root:$('#rscroll'),rootMargin:'120% 0px'});
  t.querySelectorAll('.pp').forEach(pp=>RD.io.observe(pp))}
 async function rdPdfPage(pp){if(pp.dataset.r)return;pp.dataset.r='1';const d=RD.doc,i=+pp.dataset.i;try{const pg=await d.pdf.getPage(i+1);if(!pp.dataset.r||RD.doc!==d)return;
@@ -1821,6 +1825,7 @@ document.addEventListener('click',e=>{
  if(k==='fs'){const s=rdSet(),p=RD.cur;s.fs=Math.max(14,Math.min(34,s.fs+ +c));rdSaveSet();rdApplySet();if(RD.doc&&RD.doc.kind!=='pdf'){rdRenderText(b);rdGoPage(p)}return rdSetPop()}
  if(k==='font'||k==='bg'){const s=rdSet();s[k]=c;rdSaveSet();rdApplySet();return rdSetPop()}
  if(k==='toc')return rdTocPop();
+ if(k==='finish')return rdFinishBook();
  if(k==='tips'){rdPopClose();return rdTips(0)}
  if(k==='tipn'){return rdTips(+t.dataset.i)}
  if(k==='tipx'){return rdTipsEnd()}
@@ -1869,6 +1874,15 @@ function rdTips(i){const L=rdTipList(),el=$('#reader');if(!el||i>=L.length)retur
  o.innerHTML=`<div class="rtring" style="left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px"></div>
  <div class="rtbub" style="${top?`bottom:${innerHeight-r.top+16}px`:`top:${r.bottom+16}px`}"><b>${h}</b><p>${txt}</p><div class="row"><span class="mut grow">${i+1} из ${L.length}</span>${last?'':'<button class="btn ghost small" data-rd="tipx">Пропустить</button>'}<button class="btn small" data-rd="${last?'tipx':'tipn'}" data-i="${i+1}">${last?'Понятно':'Дальше'}</button></div></div>`}
 function rdTipsEnd(){const o=$('#rtips');if(o)o.remove();try{localStorage.setItem('shelfie_rdtips','1')}catch(e){}}
+
+// --- конец книги ---
+function rdEndHTML(){const k=rdKid()||kid();return `<div class="rend"><div style="font-size:44px">🎉</div><b>${k?'Ура, книжка прочитана!':'Конец книги'}</b><p class="mut">${k?'Нажми кнопку, чтобы записать чтение и ответить на вопросы.':'Время и страницы запишутся, книга перейдёт в «Прочитано».'}</p><button class="btn full" data-rd="finish">${k?'Прочитано! 🎉':'✓ Закончить чтение'}</button></div>`}
+function rdFinishBook(){const b=rdBook();if(!b)return;RD.atEnd=true;
+ const tot=RD.doc&&RD.doc.kind==='pdf'?RD.doc.n:(RD.pages||[]).length;if(tot){RD.cur=tot-1}
+ rdClose();b.page=b.pages;if(b.status!=='done'){b.status='done';b.finished=today()}save();render();
+ const ak=$('#apptoast');if(ak)ak.remove();
+ if(kid())return quizSheet(b.id);
+ bookSheet(b.id);rdAppToast('Книга прочитана ✓ Можно поставить оценку и написать отзыв')}
 
 // ---------- зимний снежок (1 декабря — конец февраля) ----------
 const SNOW={k:'shelfie_snow',busy:false,t:0};
@@ -1965,7 +1979,7 @@ function splitS(st){const ids=new Set((st.profiles||[]).map(p=>p.id)),out={commo
  return out}
 function mergeParts(P){const s=JSON.parse(JSON.stringify(P.common||{}));s.profiles=s.profiles||[];PARR.forEach(k=>s[k]=Array.isArray(s[k])?s[k]:[]);PMAP.forEach(k=>s[k]=s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])?s[k]:{});
  Object.keys(P).filter(k=>k.startsWith('p_')).forEach(id=>{const pid=id.slice(2);if(!s.profiles.some(p=>p.id===pid))return;
-  for(const [k,v] of Object.entries(P[id]||{})){if(Array.isArray(v))s[k]=(Array.isArray(s[k])?s[k]:[]).filter(x=>x.profile!==pid).concat(v);else (s[k]=s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])?s[k]:{})[pid]=v}});
+  for(const [k,v] of Object.entries(P[id]||{})){if(PARR.includes(k)&&Array.isArray(v))s[k]=(Array.isArray(s[k])?s[k]:[]).filter(x=>x.profile!==pid).concat(v);else (s[k]=s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])?s[k]:{})[pid]=v}});
  return s}
 function withLocal(s){s.v=3;s.welcomed=1;let a=null;try{a=localStorage.getItem(actK())}catch(e){}s.active=s.profiles.some(p=>p.id===a)?a:(s.profiles[0]||{}).id;return s}
 function cloudPush(){if(!S)return;try{localStorage.setItem(actK(),S.active);localStorage.setItem(cacheK(),JSON.stringify(S))}catch(e){}
@@ -2021,8 +2035,20 @@ function onUser(u){
    return}
   onRemote(ch)},e=>{console.log('watch',e);if(!S)authScreen('name')});
 }
+const pnorm=n=>String(n||'').trim().toLowerCase().replace(/ё/g,'е');
+function profRemap(st,from,to){if(from===to)return;(st.books||[]).forEach(b=>{if(b.profile===from)b.profile=to});(st.logs||[]).forEach(l=>{if(l.profile===from)l.profile=to});
+ PMAP.forEach(k=>{const m=st[k];if(!m||typeof m!=='object'||Array.isArray(m)||!(from in m))return;const a=m[from],b=m[to];
+  if(b===undefined)m[to]=a;else if(Array.isArray(a)&&Array.isArray(b))m[to]=b.concat(a.filter(x=>!b.some(y=>JSON.stringify(y)===JSON.stringify(x))));else if(a&&b&&typeof a==='object'&&typeof b==='object')m[to]={...a,...b};delete m[from]});
+ st.profiles=(st.profiles||[]).map(p=>p.id===from?{...p,id:to,_dup:1}:p);if(st.active===from)st.active=to}
+function dedupeProfiles(){if(!S||!S.profiles)return;const score=p=>S.books.filter(b=>b.profile===p.id).length+S.logs.filter(l=>l.profile===p.id).length+(String(p.ava||'').length>8?1:0);
+ let ch=false;S.profiles.filter(p=>p.kind!=='child').forEach(p=>{if(!S.profiles.includes(p))return;const tw=S.profiles.filter(q=>q!==p&&q.kind===p.kind&&pnorm(q.name)===pnorm(p.name));tw.forEach(q=>{if(!S.profiles.includes(q))return;const [keep,drop]=score(q)>score(p)?[q,p]:[p,q];
+  profRemap(S,drop.id,keep.id);S.profiles=S.profiles.filter(x=>!x._dup);ch=true;try{if(localStorage.getItem(actK())===drop.id)localStorage.setItem(actK(),keep.id)}catch(e){}})});
+ S.profiles=S.profiles.filter(x=>!x._dup);if(ch)setTimeout(()=>save(),300)}
+function pmRepair(){if(!S)return;const kids=S.profiles.filter(p=>p.kind==='child');let ch=false;
+ if(Array.isArray(S.stickers)){const m={};S.stickers.forEach(x=>{if(!x||typeof x!=='object')return;const b=x.book&&S.books.find(y=>y.id===x.book);const pid=b?b.profile:(kids[0]||S.profiles[0]||{}).id;if(!pid)return;(m[pid]=m[pid]||[]);if(!m[pid].some(y=>y.e===x.e&&y.d===x.d))m[pid].push(x)});S.stickers=m;ch=true}
+ PMAP.forEach(k=>{if(Array.isArray(S[k])){S[k]={};ch=true}});if(ch)setTimeout(()=>save(),300)}
 function startLocal(){CU=null;cloudOk=false;let l=null;try{l=JSON.parse(localStorage.getItem('shelfie_local')||'null')}catch(e){}if(l&&l.profiles&&l.profiles.length){start(withLocal(l));$('#auth')&&($('#auth').hidden=true)}else authScreen('name')}
-function mergeLocal(s,l){const has=(A,x)=>A.some(y=>y.id===x.id);(l.profiles||[]).forEach(p=>{if(!has(s.profiles,p))s.profiles.push(p)});
+function mergeLocal(s,l){const has=(A,x)=>A.some(y=>y.id===x.id);l=JSON.parse(JSON.stringify(l));(l.profiles||[]).forEach(p=>{const tw=s.profiles.find(q=>q.id!==p.id&&q.kind===p.kind&&pnorm(q.name)===pnorm(p.name));if(tw)profRemap(l,p.id,tw.id)});l.profiles=(l.profiles||[]).filter((p,i,A)=>A.findIndex(q=>q.id===p.id)===i);(l.profiles||[]).forEach(p=>{if(!has(s.profiles,p))s.profiles.push(p)});
  ['books','logs'].forEach(k=>(l[k]||[]).forEach(x=>{s[k]=s[k]||[];if(k==='logs'||!has(s[k],x))s[k].push(x)}));
  Object.keys(l).forEach(k=>{const v=l[k];if(v&&typeof v==='object'&&!Array.isArray(v)&&k!=='profiles'){s[k]=s[k]&&typeof s[k]==='object'?s[k]:{};Object.keys(v).forEach(id=>{if(!(id in s[k]))s[k][id]=v[id]})}});return s}
 const accountCard=()=>`<div class="card"><h3>Аккаунт</h3><p class="mut" style="font-size:12px;margin:2px 0 6px">Версия ${window.SHELFIE_VER||''}</p>${CU?`<p style="margin:6px 0">Вы вошли как <b>${esc(CU.email||'')}</b></p><p class="mut">Записи сохраняются в облаке. Войдите под этой же почтой на других устройствах (телефон ребёнка, планшет), и всё будет одинаково везде. Без интернета приложение тоже работает и отправит записи, когда связь появится.</p><button class="btn ghost full" data-logout>Выйти из аккаунта</button>`:'<p class="mut">Сейчас записи хранятся только на этом устройстве. Войдите, чтобы они сохранились в облаке и появились на других устройствах. Всё, что уже записано, перенесётся.</p><button class="btn full" data-login>Войти или создать аккаунт</button>'}</div>`+installCard();

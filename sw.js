@@ -1,4 +1,4 @@
-const V='shelfie-20261206152639';
+const V='shelfie-20261206161358';
 const CORE=['./','./index.html','./fb.js','./manifest.webmanifest','./icon-32.png','./icon-64.png','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(K=>Promise.all(K.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

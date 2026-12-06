@@ -381,6 +381,13 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 
 #rtext b.ob{font-weight:800}
 #rtext.obon p{font-weight:400}
+/* картинки в детских вопросах */
+.opt em .qpic{mix-blend-mode:multiply;width:92px;height:92px;border-radius:18px;display:block;margin:0 auto 2px;object-fit:cover}
+.opts.big .opt em .qpic{width:132px;height:132px}
+.qpic.sm{width:40px;height:40px;border-radius:10px;display:inline-block;vertical-align:middle;object-fit:cover}
+.panelc .e .qpic{width:64px;height:64px;border-radius:12px;display:block;margin:0 auto}
+.qscene{width:100%;max-width:220px;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block;margin:0 auto}
+.opt .qscene{max-width:160px}
 
 /* ---------- Друзья: клубы ---------- */
 .frbadge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#e5484d;color:#fff;font:800 11px/1 Nunito,sans-serif;font-style:normal;writing-mode:horizontal-tb}
@@ -535,8 +542,8 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 <body>
 <div class="book" id="book"><main class="page" id="app"><p class="mut">Открываю дневник…</p></main><nav class="tabs" id="nav"></nav></div><button class="tglob" id="tglob" hidden></button>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
-<script src="fb.js?v=20261206070420"></script>
-<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.3 · 06.12 07:04";</script>
+<script src="fb.js?v=20261206145312"></script>
+<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.3 · 06.12 14:53";</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1337,13 +1344,13 @@ function hourCheck(){if(!S||window.__rdOpen)return;const run=runT();if(!run||run
 function resultHTML(b,r,compact){
  let h='';
  if(r.score)h+=`<p>✓ С первой попытки: <b>${r.score[0]} из ${r.score[1]}</b></p>`;
- if(r.mode==='baby'&&(r.items||[]).length)h+=`<h3>Вопросы и ответы</h3>${r.items.map(i=>`<div class="qa">${i[2]?`<div class="mut">${esc(i[2])}</div>`:''}<span style="font-size:26px">${esc(i[0])}</span> ${esc(i[1])}${i[3]?`<div class="mut small">в книжке: ${esc(i[3])}</div>`:(i[4]?' ✓':'')}</div>`).join('')}`;
+ if(r.mode==='baby'&&(r.items||[]).length)h+=`<h3>Вопросы и ответы</h3>${r.items.map(i=>`<div class="qa">${i[2]?`<div class="mut">${esc(i[2])}</div>`:''}<span style="font-size:26px">${qPicE(i[0],"qpic sm")}</span> ${esc(i[1])}${i[3]?`<div class="mut small">в книжке: ${esc(i[3])}</div>`:(i[4]?' ✓':'')}</div>`).join('')}`;
  if(r.panels&&r.panels.length){
   const words=r.mode==='baby';
-  h+=`<h3>${words?'Расскажите эту историю по картинкам':'Расскажи по картинкам: что было сначала, потом и в конце'}</h3><div class="strip">${r.panels.map((p,i)=>`<div class="panelc"><span class="n">${i+1}</span><div class="e">${esc(p.e)}</div>${words?`<div class="c">${esc(p.c)}</div>`:''}</div>`).join('')}</div>`;
+  h+=`<h3>${words?'Расскажите эту историю по картинкам':'Расскажи по картинкам: что было сначала, потом и в конце'}</h3><div class="strip">${r.panels.map((p,i)=>`<div class="panelc"><span class="n">${i+1}</span><div class="e">${panelE(p)}</div>${words?`<div class="c">${esc(p.c)}</div>`:''}</div>`).join('')}</div>`;
   if(!words)h+=`<details style="margin-top:8px"><summary>Подсказка для взрослого</summary><ol>${r.panels.map(p=>`<li>${esc(p.c)}</li>`).join('')}</ol></details>`;
  }
- if(r.mode==='mid'&&!r.panels&&(r.items||[]).length)h+=`<div class="strip">${r.items.map(i=>`<div class="panelc"><div class="e">${esc(i[0])}</div></div>`).join('')}</div>`;
+ if(r.mode==='mid'&&!r.panels&&(r.items||[]).length)h+=`<div class="strip">${r.items.map(i=>`<div class="panelc"><div class="e">${qPicE(i[0])}</div></div>`).join('')}</div>`;
  if((r.qa||[]).length)h+=`<h3>Ответы</h3>${r.qa.map(x=>`<div class="qa"><div class="mut">${esc(x.q)}</div>${esc(x.a||'—')}</div>`).join('')}`;
  if(r.text)h+=`<h3>Пересказ</h3><div class="qa" style="white-space:pre-wrap">${esc(r.text)}</div>`;
  if(r.hero)h+=`<p>${esc(r.hero)}${r.place?' · '+esc(r.placeE)+' '+esc(r.place):''}</p>`;
@@ -1351,9 +1358,9 @@ function resultHTML(b,r,compact){
  return `<div class="res">${h}</div>`;
 }
 function quizSheet(id){
- const b=S.books.find(x=>x.id===id),lvl=qlFam(me()),k=keyFor(b),kc=kidCat(b),p=(k?PACKS[k]:null)||catPack(kc),sc=(k?SCENES[k]:null)||catScenes(kc);
+ const b=S.books.find(x=>x.id===id),lvl=qlFam(me()),k=keyFor(b),kc=kidCat(b),p=(k?PACKS[k]:null)||catPack(kc),sc=scPics((k?SCENES[k]:null)||catScenes(kc),k||(kc&&kc.id));
  quiz={id,lvl,pk:p,i:0,a:{items:[],qa:[]},miss:0,hint:0,first:0,gated:0,sc};
- if(lvl==='baby'){quiz.mode='baby';quiz.steps=(p?p.baby:GEN_BABY).map(s=>({...s,okp:p?s.o[0]:null,o:shuffle(s.o),free:true}));if(sc)quiz.a.panels=sc.map(([e,c])=>({e,c}))}
+ if(lvl==='baby'){quiz.mode='baby';quiz.steps=(p?p.baby:GEN_BABY).map(s=>({...s,okp:p?s.o[0]:null,o:shuffle(s.o),free:true}));if(sc)quiz.a.panels=sc.map(([e,c,p])=>p?{e,c,p}:{e,c})}
  else if(lvl==='mid'){quiz.mode='mid';
   quiz.steps=p?p.mid.map(s=>({...s,ok:s.o[0][1],o:shuffle(s.o)})):GEN_MID.map(s=>({...s,free:true}));
   if(sc)quiz.steps.push({order:true,q:'Собери историю по порядку',idx:shuffle(sc.map((_,i)=>i))});
@@ -1372,8 +1379,8 @@ function quizRender(){
  const say=('speechSynthesis' in window)?`<button class="btn ghost small" data-say="${esc(s.q)}">🔊 Прочитать вопрос</button>`:'';
  let body='';
  if(s.order){const placed=quiz.ord||(quiz.ord=[]);
-  body=`<p class="mut" style="text-align:center">Нажимай на картинки по порядку: что было сначала, потом и в конце.</p><div class="opts">${s.idx.map(j=>{const n=placed.indexOf(j);return `<button class="opt ${n>-1?'yes':''}" data-ord="${j}" ${n>-1?'disabled':''}>${n>-1?`<span class="num">${n+1}</span>`:''}<em style="font-size:40px;letter-spacing:2px">${quiz.sc[j][0]}</em></button>`}).join('')}</div><p class="note" id="fb"> </p>`}
- else if(s.o)body=`${s.part?`<p class="mut" style="text-align:center">Собираем свою историю из трёх картинок</p>`:''}<div class="opts ${quiz.mode==='baby'?'big':''}">${s.o.map((o,i)=>`<button class="opt" data-ans="${i}"><em>${o[0]}</em>${esc(o[1])}</button>`).join('')}</div><p class="note" id="fb">${s.free?'Неправильных ответов нет.':'Выбери правильный ответ.'}</p>`;
+  body=`<p class="mut" style="text-align:center">Нажимай на картинки по порядку: что было сначала, потом и в конце.</p><div class="opts">${s.idx.map(j=>{const n=placed.indexOf(j);return `<button class="opt ${n>-1?'yes':''}" data-ord="${j}" ${n>-1?'disabled':''}>${n>-1?`<span class="num">${n+1}</span>`:''}${quiz.sc[j][2]?`<img class="qscene" src="${quiz.sc[j][2]}" alt="">`:`<em style="font-size:40px;letter-spacing:2px">${quiz.sc[j][0]}</em>`}</button>`}).join('')}</div><p class="note" id="fb"> </p>`}
+ else if(s.o)body=`${s.part?`<p class="mut" style="text-align:center">Собираем свою историю из трёх картинок</p>`:''}<div class="opts ${quiz.mode==='baby'?'big':''}">${s.o.map((o,i)=>`<button class="opt" data-ans="${i}"><em>${qPicE(o[0])}</em>${esc(o[1])}</button>`).join('')}</div><p class="note" id="fb">${s.free?'Неправильных ответов нет.':'Выбери правильный ответ.'}</p>`;
  else{const hints=s.plan?PLAN.slice(0,quiz.hint).map(h=>`<li>${esc(h)}</li>`).join(''):(quiz.hint&&s.h?`<li>${esc(s.h)}</li>`:''),more=s.plan?quiz.hint<PLAN.length:(!quiz.hint&&s.h);
   body=`${hints?`<ul class="hints">${hints}</ul>`:''}<textarea id="qtext" style="margin:14px 0 8px;min-height:${s.plan?200:120}px" placeholder="${s.plan?'Начни с главного героя…':'Твой ответ…'}"></textarea><div class="row wrap"><button class="btn ghost small" data-mic>🎤 Сказать голосом</button>${more?`<button class="btn ghost small" data-hint>💡 ${s.plan?'Следующий пункт плана':'Подсказка'}</button>`:''}</div><p class="mut" id="micnote" style="font-size:13px"></p><button class="btn full" style="margin-top:10px" data-anstext>${quiz.i===st.length-1?'Готово':'Дальше'}</button>`}
  openSheet(`${dots}<p class="q">${esc(s.q)}</p><div style="text-align:center;margin-top:8px">${say}</div>${body}${quiz.mode==='mid'&&quiz.generic&&quiz.i===0?'<p class="note">Для этой книжки ещё нет готовых вопросов с правильными ответами, поэтому вопросы общие.</p>':''}`);
@@ -1410,7 +1417,7 @@ function orderTap(j){
  if(j!==need){quiz.miss++;if(btn){btn.classList.remove('shake');void btn.offsetWidth;btn.classList.add('shake')}const fb=$('#fb');if(fb)fb.textContent=quiz.miss>1?'Подсказка: следующая картинка светится 👇':'Подумай, что было раньше?';
   if(quiz.miss>1){const g=document.querySelector(`[data-ord="${need}"]`);if(g)g.classList.add('on')}return}
  quiz.ord.push(j);quiz.miss=0;
- if(quiz.ord.length===quiz.sc.length){quiz.a.panels=quiz.sc.map(([e,c])=>({e,c}));quiz.ord=null;quizRender();const qq=quiz;setTimeout(()=>{if(quiz===qq)quizNext()},500);return}
+ if(quiz.ord.length===quiz.sc.length){quiz.a.panels=quiz.sc.map(([e,c,p])=>p?{e,c,p}:{e,c});quiz.ord=null;quizRender();const qq=quiz;setTimeout(()=>{if(quiz===qq)quizNext()},500);return}
  quizRender();
 }
 function quizText(){const s=quiz.steps[quiz.i],v=($('#qtext')||{}).value||'';if(s.plan)quiz.a.text=v.trim();else quiz.a.qa.push({q:s.q,a:v.trim()});quizNext()}
@@ -2110,6 +2117,14 @@ function kidAnswersHTML(p){const L=[];S.books.filter(b=>b.profile===p.id).forEac
  const sum=r=>{const t=[];if(r.score)t.push(`верно с первой попытки ${r.score[0]} из ${r.score[1]}`);const w=(r.qa||[]).filter(x=>x.a).length;if(w)t.push(`ответов своими словами: ${w}`);if(r.text)t.push('пересказ');if((r.items||[]).length&&r.mode==='baby')t.push(`вопросов-картинок: ${r.items.length}`);if(r.likeE)t.push('понравилось '+r.likeE);return t.join(' · ')};
  const gq=r=>(r.gq||[]).length?`<h3>Как отвечал(а)</h3>${r.gq.map(([q,ok,f])=>`<div class="qa"><div class="mut">${esc(q)}</div>${f?'✓ ':'↻ '}${esc(ok||'')}${f?'':' <span class="mut">(не с первой попытки)</span>'}</div>`).join('')}`:'';
  return `<h3 style="margin-top:14px">Ответы после книжек</h3>${L.slice(0,30).map(({b,r})=>`<details class="kans"><summary><b>${esc(b.title)}</b> <span class="mut">· ${dm(r.date)}</span><div class="mut" style="font-size:13px">${esc(sum(r))||'ответы'}</div></summary>${gq(r)}${resultHTML(b,r,true)}</details>`).join('')}`}
+
+// Картинки вместо смайликов в детских вопросах (листы ChatGPT, pics/q). Нет картинки — остаётся смайлик.
+const QPIC={"Л": "snote_1", "и": "snote_171", "с": "snote_102", "т": "snote_170", "ы": "snote_155", " ": "snote_166", "3": "snote_9", "x": "snote_8", "д": "snote_129", "л": "snote_88", "я": "snote_163", "C": "snote_70", "h": "snote_28", "a": "snote_76", "t": "snote_74", "G": "snote_19", "P": "snote_71", "T": "snote_21", "(": "snote_23", "о": "snote_153", "к": "snote_173", "p": "snote_66", "s": "snote_32", ":": "snote_33", "/": "snote_54", "c": "snote_52", "l": "snote_37", "u": "snote_39", "d": "snote_63", "e": "snote_41", ".": "snote_175", "i": "snote_59", "r": "snote_61", "f": "snote_56", "K": "snote_55", "7": "snote_57", "Z": "snote_58", "b": "snote_60", "o": "snote_62", "R": "snote_64", "8": "snote_65", "4": "snote_67", "w": "snote_68", "z": "snote_69", "9": "snote_72", "2": "snote_75", ")": "snote_77", "К": "snote_80", "е": "snote_164", "в": "snote_144", "а": "snote_174", "н": "snote_172", "п": "snote_95", "р": "snote_169", ",": "snote_148", "х": "snote_106", "у": "snote_107", "з": "snote_158", "З": "snote_115", "ч": "snote_118", "=": "snote_124", "э": "snote_126", "м": "snote_160", "й": "snote_156", "🟡": "s1_1", "🐻": "s1_2", "🐰": "s1_3", "🐔": "s1_4", "🐺": "s1_5", "🐱": "s1_6", "🐭": "s1_7", "🦊": "s1_8", "🐸": "s1_9", "👵": "s2_1", "👴": "s2_2", "🐶": "s2_3", "👧": "s2_4", "👦": "s2_5", "🧸": "s2_6", "🐼": "s2_7", "🦢": "s2_8", "🐓": "s2_9", "🐟": "s3_1", "🐘": "s3_2", "🐜": "s3_3", "🧙": "s3_4", "🐉": "s3_5", "🧙‍♀": "s3_6", "🐂": "s3_7", "🍎": "s3_8", "♨": "s3_9", "🪟": "s4_1", "🛏": "s4_2", "🌳": "s4_3", "🧺": "s4_4", "🍽": "s4_5", "🍓": "s4_6", "🍏": "s4_7", "🌵": "s4_8", "🥇": "s4_9", "🥚": "s5_1", "🔴": "s5_2", "🟢": "s5_3", "🍞": "s5_4", "🍯": "s5_5", "🪑": "s5_6", "🚪": "s5_7", "🛁": "s5_8", "📞": "s5_9", "🧹": "s6_1", "🏡": "s6_2", "🎵": "s6_3", "〰": "s6_4", "🐾": "s6_5", "👃": "s6_6", "🦶": "s6_7", "🌲": "s6_8", "🏠": "s6_9", "🌊": "s7_1", "🏰": "s7_2", "🌧": "s7_3", "😴": "s7_4", "😢": "s7_5", "🎉": "s7_6", "😂": "s7_7", "🤗": "s7_8", "🙅": "s7_9", "✅": "s8_1", "🤷": "s8_2", "💃": "s8_3", "🏃": "s8_4", "😄": "s8_5", "😨": "s8_6", "😊": "s8_7", "👍": "s8_8", "👋": "s8_9", "🤝": "s9_1", "🔎": "s9_2", "😱": "s9_3", "😠": "s9_4", "🤔": "s9_5", "⚔": "s9_6", "🐦‍🔥": "s9_7", "🐴": "s9_8", "☀": "s9_9", "10": "sscenes_1", "11": "sscenes_2", "12": "sscenes_3", "13": "sscenes_4", "14": "sscenes_5", "15": "sscenes_6", "16": "sscenes_7"};
+const QPIC_SC={'колобок':10,'репка':11,'теремок':12,'курочка ряба':13,'три медведя':14,'gusi-lebedi':15,'zayushkina-izbushka':16};
+function qPicSrc(e){const f=QPIC[String(e||'').replace(/\uFE0F/g,'')];return f?'pics/q/'+f+'.webp':''}
+function qPicE(e,cls){const s=qPicSrc(e);return s?`<img class="${cls||'qpic'}" src="${s}" alt="">`:esc(e||'')}
+function scPics(sc,key){if(!sc)return sc;const n=QPIC_SC[key];return sc.map((x,i)=>[x[0],x[1],x[2]||(n&&i<6?'pics/q/s'+n+'_'+(i+1)+'.webp':'')])}
+function panelE(p){return p&&p.p?`<img class="qscene" src="${p.p}" alt="">`:esc(p.e)}
 
 // ---------- зимний снежок (1 декабря — конец февраля) ----------
 const SNOW={k:'shelfie_snow',busy:false,t:0};

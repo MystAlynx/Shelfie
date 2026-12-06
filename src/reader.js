@@ -297,19 +297,19 @@ function rdPdfHl(b,pp){if(!b)return;pp.querySelectorAll('.hlbox').forEach(x=>x.r
 // --- таймер ---
 function rdTimerStart(b){let run=runT();
  if(run&&run.id!==b.id){const o=S.books.find(x=>x.id===run.id);if(o){const m=Math.round(elap(run)/60000);if(m>0){S.logs.push({profile:S.active,book:o.id,date:today(),minutes:m,pages:0});rdToast(`Таймер «${o.title}» остановлен: записано ${m} мин`)}}delete S.timers[S.active];run=null}
- if(!run){S.timers[S.active]={id:b.id,start:Date.now(),rd:1}}
+ if(!run){S.timers[S.active]={id:b.id,start:Date.now(),rd:1,dev:rdDev()}}
  else if(run.pausedAt){run.pausedMs=(run.pausedMs||0)+Date.now()-run.pausedAt;delete run.pausedAt;delete run.ap}
  if(b.status!=='reading'&&b.status!=='done'){b.status='reading';b.started=b.started||today();delete b.dropReason}
  save()}
 function rdClock(){const el=$('#rclock'),b=rdBook();if(!el||!b)return;const run=runT();
  if(!run||run.id!==b.id){el.innerHTML=`<span>таймер</span><span class="rci">${RD_IC.play}</span>`;el.classList.add('paused');return}
- el.classList.toggle('paused',!!run.pausedAt);const pz=!!run.pausedAt;el.innerHTML=`${pz?'<span class="rcl">пауза</span>':'<span class="rcd"></span>'}<span>${tfmt(elap(run))}</span><span class="rci">${pz?RD_IC.play:RD_IC.pause}</span>`;
- if($('#rpop').dataset.k==='clock'){const c=$('#rpclk');if(c)c.textContent=tfmt(elap(run))}}
+ el.classList.toggle('paused',!!run.pausedAt);const pz=!!run.pausedAt;el.innerHTML=`${pz?'<span class="rcl">пауза</span>':'<span class="rcd"></span>'}<span>${tfmt(elap(run)+(run.base||0))}</span><span class="rci">${pz?RD_IC.play:RD_IC.pause}</span>`;
+ if($('#rpop').dataset.k==='clock'){const c=$('#rpclk');if(c)c.textContent=tfmt(elap(run)+(run.base||0))}}
 const rdNowPage=()=>{const tot=RD.doc&&RD.doc.kind==='pdf'?RD.doc.n:(RD.pages||[]).length;if(RD.atEnd)return tot;return Math.min(tot,RD.cur+1)};
 function rdStop(silent){const b=rdBook(),run=runT();if(!b||!run||run.id!==b.id)return null;rdSavePos();
  const m=Math.round(elap(run)/60000),np=rdNowPage(),pg=Math.max(0,np-(b.page||0));delete S.timers[S.active];
  if(m<1&&pg<1){save();return {m:0,pg:0,np}}
- const rid=uid(),log={profile:S.active,book:b.id,date:today(),minutes:m,pages:pg,rid};S.logs.push(log);const was=b.page||0;b.page=Math.max(was,np);
+ let log=run.cont&&S.logs.find(l=>l.rid===run.cont&&l.date===today()&&l.book===b.id);if(log){log.minutes+=m;log.pages+=pg}else{log={profile:S.active,book:b.id,date:today(),minutes:m,pages:pg,rid:uid()};S.logs.push(log)}const rid=log.rid;const was=b.page||0;b.page=Math.max(was,np);
  if(np>=b.pages&&RD.atEnd&&b.status!=='done'){b.status='done';b.finished=today()}
  save();RD.lastLog={rid,bid:b.id,was,m,pg,np};return RD.lastLog}
 function rdFixHTML(L){return `<h3>Поправить запись</h3><label for="rfp">На какой странице остановились</label><input id="rfp" type="number" inputmode="numeric" value="${L.np}"><label for="rfm">Минут читали</label><input id="rfm" type="number" inputmode="numeric" value="${L.m}"><button class="btn full" style="margin-top:10px" data-rd="fixsave" data-rid="${L.rid||''}">Сохранить</button>`}
@@ -317,9 +317,21 @@ function rdFixSave(rid){const L=RD.lastLog;if(!L)return;const b=S.books.find(x=>
  let log=S.logs.find(l=>l.rid===L.rid);if(!log&&(m||np>L.was)){log={profile:S.active,book:b.id,date:today(),minutes:0,pages:0,rid:L.rid||uid()};S.logs.push(log);L.rid=log.rid}
  if(log){log.minutes=m;log.pages=Math.max(0,np-L.was)}b.page=np;if(np<b.pages&&b.status==='done'){b.status='reading';delete b.finished}else if(np>=b.pages&&b.status!=='done'){b.status='done';b.finished=today()}
  Object.assign(L,{m,np});save();return L}
-document.addEventListener('visibilitychange',()=>{if(!RD.open||!S)return;const run=runT(),b=rdBook();if(!run||!b||run.id!==b.id)return;
- if(document.hidden){rdSavePos();if(!run.pausedAt){run.pausedAt=Date.now();run.ap=1;save()}}
- else if(run.ap&&run.pausedAt){run.pausedMs=(run.pausedMs||0)+Date.now()-run.pausedAt;delete run.pausedAt;delete run.ap;save();rdClock()}});
+// уход из приложения: сессия чтения сразу записывается; при возврате таймер начинается заново и продолжает ту же запись
+function rdAway(){if(!RD.open||!S)return;const run=runT(),b=rdBook();if(!run||!b||run.id!==b.id){rdSavePos();return}
+ const manual=!!(run.pausedAt&&!run.ap),ms=elap(run)+(run.base||0);const L=rdStop(true);RD.away={bid:b.id,manual,ms};if(L)RD.cont=L.rid?{rid:L.rid,date:today()}:RD.cont}
+function rdBack(){if(!RD.open||!S||!RD.away)return;const b=rdBook(),A=RD.away;RD.away=null;if(!b||b.id!==A.bid)return;
+ const now=Date.now();S.timers[S.active]={id:b.id,start:now,rd:1,dev:rdDev(),cont:RD.cont&&RD.cont.date===today()?RD.cont.rid:null,base:RD.cont&&RD.cont.date===today()?A.ms:0};if(A.manual)S.timers[S.active].pausedAt=now;save();rdClock()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return rdAway();rdBack();if(!RD.open&&S&&!document.querySelector('#sheet.open'))try{render()}catch(e){}});
+addEventListener('pagehide',rdAway);addEventListener('pageshow',e=>{if(e.persisted)rdBack()});
+const rdDev=()=>{let d=null;try{d=localStorage.getItem('shelfie_dev');if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem('shelfie_dev',d)}}catch(e){}return d||'x'};
+// после перезапуска: незакрытая сессия читалки с этого устройства (или старая, поставленная на паузу при сворачивании) записывается
+function rdRecover(){if(!S||!S.timers||RD.open)return;let n=0,tot=0;
+ Object.entries(S.timers).forEach(([pid,run])=>{if(!run||!run.rd)return;if(!((run.dev&&run.dev===rdDev())||(run.ap&&run.pausedAt)))return;const b=S.books.find(x=>x.id===run.id);delete S.timers[pid];if(!b)return;
+  const m=Math.round(elap(run)/60000);if(m<1)return;const pg=b.rpos&&b.rpos.p!=null?Math.min(b.pages||1e9,b.rpos.p+1):b.page||0,was=b.page||0;
+  const ex=run.cont&&S.logs.find(l=>l.rid===run.cont&&l.date===today());if(ex){ex.minutes+=m;ex.pages+=Math.max(0,pg-was)}else S.logs.push({profile:pid,book:b.id,date:today(),minutes:m,pages:Math.max(0,pg-was),rid:uid()});
+  b.page=Math.max(was,pg);n++;tot+=m});
+ if(n){save();setTimeout(()=>{try{render();rdAppToast(`✓ Записано чтение: ${tot} мин`)}catch(e){}},400)}}
 function rdClose(){const b=rdBook();rdSavePos();clearInterval(RD.iv);if(RD.io){RD.io.disconnect();RD.io=null}
  let L=null;if(b){const run=runT();if(run&&run.id===b.id)L=rdStop(true)}
  RD.open=false;window.__rdOpen=false;$('#reader').hidden=true;$('#rtext').innerHTML='';document.body.style.overflow='';RD.doc=null;render();
@@ -333,7 +345,7 @@ const rdCols=(sel,k)=>`<div class="rcols">${[1,2,3,4,5,6].map(c=>`<button class=
 function rdMarkBtn(){const m=$('#rmark');if(m)m.style.setProperty('--hc',`var(--t${RD.col})`)}
 function rdClockPop(){const b=rdBook(),run=runT();const mine=run&&run.id===b.id;
  if(!mine){rdPop('clock',`<h3>Таймер</h3><p class="mut">Сейчас время не идёт.</p><button class="btn full" data-rd="tstart">▶ Засечь время</button>`);return}
- rdPop('clock',`<h3>Таймер чтения</h3><div class="clock" id="rpclk" style="margin:4px 0 8px">${tfmt(elap(run))}</div><div class="row"><button class="btn ghost grow" data-rd="tpause">${run.pausedAt?'▶ Продолжить':'⏸ Пауза'}</button><button class="btn grow" data-rd="tstop">■ Закончить</button></div><p class="mut" style="margin:8px 0 0;font-size:13px">Страница определится сама (сейчас стр. ${rdNowPage()}). Если закрыть книгу, время тоже запишется. Когда телефон заблокирован, таймер на паузе.</p>`)}
+ rdPop('clock',`<h3>Таймер чтения</h3><div class="clock" id="rpclk" style="margin:4px 0 8px">${tfmt(elap(run)+(run.base||0))}</div><div class="row"><button class="btn ghost grow" data-rd="tpause">${run.pausedAt?'▶ Продолжить':'⏸ Пауза'}</button><button class="btn grow" data-rd="tstop">■ Закончить</button></div><p class="mut" style="margin:8px 0 0;font-size:13px">Страница определится сама (сейчас стр. ${rdNowPage()}). Если закрыть книгу, время тоже запишется. Когда телефон заблокирован, таймер на паузе.</p>`)}
 function rdNotePop(){const b=rdBook();RD.ncat='';RD.nfav=false;
  rdPop('note',`<h3>Заметка · стр. ${rdNowPage()}</h3><textarea id="rnt" placeholder="Мысль, вопрос, впечатление…"></textarea><div class="rnc">${myNC().map(([k,e,l])=>`<button data-rd="ncat" data-c="${k}" title="${l}">${e}</button>`).join('')}</div><div class="row"><button class="btn ghost small" data-rd="nfav">♡</button><button class="btn grow" data-rd="nsave">Сохранить заметку</button></div>`);setTimeout(()=>{const t=$('#rnt');if(t)t.focus()},60)}
 function rdSelInfo(){const s=getSelection();if(!s||s.isCollapsed||!s.rangeCount)return null;const r=s.getRangeAt(0),t=$('#rtext');if(!t||!t.contains(r.commonAncestorContainer))return null;

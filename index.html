@@ -293,6 +293,9 @@ details.card summary::after{content:' ▾';color:var(--mut)}
 .rscroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:calc(58px + env(safe-area-inset-top)) 0 calc(90px + env(safe-area-inset-bottom))}
 .rtext{max-width:680px;margin:0 auto;padding:0 20px;font:var(--rfs,19px)/1.62 Lora,Georgia,serif;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 .rtext.sans{font-family:Nunito,system-ui,sans-serif}
+@font-face{font-family:FastSans;src:url(fonts/fast-sans.woff2) format('woff2');font-display:swap}
+.rtext.fast{font-family:FastSans,Nunito,system-ui,sans-serif}
+#rtext.fast b.ob{font-weight:inherit}
 .rtext section{content-visibility:auto;contain-intrinsic-size:auto 900px;padding:6px 0 14px;border-bottom:1px dashed color-mix(in srgb,var(--mut) 35%,transparent);position:relative}
 .rtext section:last-child{border:0}
 .rtext section::after{content:attr(data-n);display:block;text-align:center;font:600 12px Nunito,sans-serif;color:var(--mut);margin-top:8px;opacity:.7}
@@ -542,8 +545,8 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 <body>
 <div class="book" id="book"><main class="page" id="app"><p class="mut">Открываю дневник…</p></main><nav class="tabs" id="nav"></nav></div><button class="tglob" id="tglob" hidden></button>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
-<script src="fb.js?v=20261206172238"></script>
-<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.3 · 06.12 17:22";</script>
+<script src="fb.js?v=20261206213317"></script>
+<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.3 · 06.12 21:33";</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1822,7 +1825,7 @@ function rdShell(){let el=$('#reader');if(el)return el;el=document.createElement
  sc.addEventListener('click',e=>{if(e.target.closest('mark.hl,.rpin,.hlbox,button,a'))return;const s=getSelection();if(s&&!s.isCollapsed)return;if(!$('#rpop').hidden){rdPopClose();return}el.classList.toggle('clean')});
  return el}
 function rdApplySet(){const s=rdSet(),el=$('#reader'),t=$('#rtext');if(!el)return;el.classList.toggle('sepia',s.bg==='sepia');el.classList.toggle('night',s.bg==='night');
- if(t){t.style.setProperty('--rfs',s.fs+'px');t.classList.toggle('sans',s.font==='sans');t.classList.toggle('kids',kid());t.classList.toggle('obon',!!s.ob)}}
+ if(t){t.style.setProperty('--rfs',s.fs+'px');t.classList.toggle('sans',s.font==='sans');t.classList.toggle('fast',s.font==='fast');t.classList.toggle('kids',kid());t.classList.toggle('obon',!!s.ob)}}
 async function rdOpen(id){const b=S.books.find(x=>x.id===id);if(!b)return;closeSheet();{const a=$('#apptoast');if(a)a.remove()}const el=rdShell();
  RD.id=id;RD.open=true;window.__rdOpen=true;RD.doc=null;RD.pages=null;RD.sel=null;rdPopClose();el.hidden=false;el.classList.remove('clean');document.body.style.overflow='hidden';
  $('#rtitle').textContent=b.title;$('#rtext').innerHTML=`<div class="rload"><div style="font-size:40px">📖</div>Открываю книгу…</div>`;$('#rtool').hidden=rdKid();rdApplySet();rdMarkBtn();
@@ -1954,7 +1957,7 @@ function rdQuotePop(id){const b=rdBook(),q=b&&b.quotes.find(x=>x.id===id);if(!q)
 function rdNoteView(id){const b=rdBook(),n=b&&b.notes.find(x=>x.id===id);if(!n)return;RD.nid=id;
  rdPop('nv',`<h3>${n.cat?NCAT_E(n.cat):'📝'} Заметка · стр. ${esc(n.page||'')}</h3><textarea id="rnv">${esc(n.text||'')}</textarea><div class="row" style="margin-top:8px"><button class="btn ghost small" data-rd="nvfav">${isFav(n)?'❤️':'♡'}</button><button class="btn ghost small" data-rd="nvdel">🗑</button><button class="btn grow" data-rd="nvsave">Сохранить</button></div>`)}
 function rdSetPop(){const s=rdSet(),pdf=RD.doc&&RD.doc.kind==='pdf';
- rdPop('set',`<h3>Вид</h3>${pdf?'':`<div class="row" style="margin:6px 0"><button class="btn ghost grow" data-rd="fs" data-c="-2" style="font-size:14px">A−</button><b style="min-width:44px;text-align:center">${s.fs}</b><button class="btn ghost grow" data-rd="fs" data-c="2" style="font-size:20px">A+</button></div><div class="seg"><button class="${s.font==='serif'?'on':''}" data-rd="font" data-c="serif" style="font-family:Lora,serif">С засечками</button><button class="${s.font==='sans'?'on':''}" data-rd="font" data-c="sans">Простой</button></div><div class="seg" style="margin-top:8px"><button class="${s.ob?'':'on'}" data-rd="ob" data-c="0">Обычный текст</button><button class="${s.ob?'on':''}" data-rd="ob" data-c="1"><b>Опо</b>рные <b>бук</b>вы</button></div><p class="mut" style="font-size:12px;margin:4px 0 0">Опорные буквы: начало каждого слова жирное, глаз быстрее скользит по строке.</p>`}
+ rdPop('set',`<h3>Вид</h3>${pdf?'':`<div class="row" style="margin:6px 0"><button class="btn ghost grow" data-rd="fs" data-c="-2" style="font-size:14px">A−</button><b style="min-width:44px;text-align:center">${s.fs}</b><button class="btn ghost grow" data-rd="fs" data-c="2" style="font-size:20px">A+</button></div><div class="seg"><button class="${s.font==='serif'?'on':''}" data-rd="font" data-c="serif" style="font-family:Lora,serif">С засечками</button><button class="${s.font==='sans'?'on':''}" data-rd="font" data-c="sans">Простой</button><button class="${s.font==='fast'?'on':''}" data-rd="font" data-c="fast" style="font-family:FastSans,sans-serif">Быстрый</button></div><div class="seg" style="margin-top:8px"><button class="${s.ob?'':'on'}" data-rd="ob" data-c="0">Обычный текст</button><button class="${s.ob?'on':''}" data-rd="ob" data-c="1"><b>Опо</b>рные <b>бук</b>вы</button></div><p class="mut" style="font-size:12px;margin:4px 0 0">Опорные буквы: начало каждого слова жирное, глаз быстрее скользит по строке. В шрифте «Быстрый» это встроено в сам шрифт.</p>`}
  <div class="seg" style="margin-top:8px"><button class="${s.bg==='theme'?'on':''}" data-rd="bg" data-c="theme">Как тема</button><button class="${s.bg==='sepia'?'on':''}" data-rd="bg" data-c="sepia">Бумага</button><button class="${s.bg==='night'?'on':''}" data-rd="bg" data-c="night">Ночь</button></div>`)}
 function rdTocPop(){const pdf=RD.doc.kind==='pdf',tot=pdf?RD.doc.n:RD.pages.length;let H=[];
  if(!pdf){RD.doc.blocks.forEach(bl=>{if(bl.t==='h'&&H.length<300)H.push([bl.x,rdPageOfOff(bl.o)])});H=H.filter((h,i)=>i===0||h[0]!==H[i-1][0])}

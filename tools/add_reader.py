@@ -52,7 +52,7 @@ rep("head('привет, '+esc(p.name)+'! '+esc(p.ava))", "head('<span style=\"t
 # 1) значения-массивы внутри профильных карт (наклейки) не путать с книгами/записями
 rep("for(const [k,v] of Object.entries(P[id]||{})){if(Array.isArray(v))", "for(const [k,v] of Object.entries(P[id]||{})){if(PARR.includes(k)&&Array.isArray(v))")
 # 2) починка уже испорченных данных + 3) склейка одинаковых взрослых профилей
-rep("fixStickers();rebuildStickers();", "pmRepair();dedupeProfiles();fixStickers();rebuildStickers();")
+rep("fixStickers();rebuildStickers();", "pmRepair();dedupeProfiles();fixStickers();rebuildStickers();rdRecover();")
 rep("function mergeLocal(s,l){const has=(A,x)=>A.some(y=>y.id===x.id);(l.profiles||[]).forEach(p=>{if(!has(s.profiles,p))s.profiles.push(p)});",
  "function mergeLocal(s,l){const has=(A,x)=>A.some(y=>y.id===x.id);l=JSON.parse(JSON.stringify(l));(l.profiles||[]).forEach(p=>{const tw=s.profiles.find(q=>q.id!==p.id&&q.kind===p.kind&&pnorm(q.name)===pnorm(p.name));if(tw)profRemap(l,p.id,tw.id)});l.profiles=(l.profiles||[]).filter((p,i,A)=>A.findIndex(q=>q.id===p.id)===i);(l.profiles||[]).forEach(p=>{if(!has(s.profiles,p))s.profiles.push(p)});")
 rep("function startLocal(){", r"""const pnorm=n=>String(n||'').trim().toLowerCase().replace(/ё/g,'е');

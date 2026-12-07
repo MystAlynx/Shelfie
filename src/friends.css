@@ -26,7 +26,7 @@
 .frmem span{display:flex;flex-direction:column;line-height:1.15}
 .frmem small{color:var(--mut);font-size:12px}
 .frchat{display:flex;flex-direction:column;gap:6px}
-.frmsgs{height:calc(100dvh - 330px);min-height:280px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--line);border-radius:18px;padding:10px 10px 14px;overscroll-behavior:contain}
+.frmsgs{height:calc(100dvh - 420px);min-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--line);border-radius:18px;padding:10px 10px 14px;overscroll-behavior:contain}
 .frempty{text-align:center;color:var(--mut);margin:40px 16px}
 .frsys{text-align:center;color:var(--mut);font-size:12.5px;margin:10px 0}
 .frmh{display:flex;gap:6px;align-items:center;margin:12px 0 3px;font-size:13px;flex-wrap:wrap}
@@ -143,4 +143,9 @@
 .frchart{max-height:210px}
 .frhead h1{font-size:clamp(24px,6vw,40px)}
 .frm .btn{white-space:nowrap}
-@media(max-width:430px){.frbar>button{width:40px;height:40px;font-size:18px}.frbar{gap:4px}.frmsgs{height:calc(100dvh - 360px)}}
+@media(max-width:430px){.frbar>button{width:40px;height:40px;font-size:18px}.frbar{gap:4px}}
+.frcomp{padding-bottom:env(safe-area-inset-bottom)}
+.frm{position:relative;touch-action:pan-y}
+.frm::after{content:'↩︎';position:absolute;right:-34px;top:50%;transform:translateY(-50%) scale(.6);opacity:0;width:28px;height:28px;border-radius:50%;background:var(--btn);color:var(--btnink);display:flex;align-items:center;justify-content:center;font-size:14px;transition:opacity .15s,transform .15s}
+.frm.frswipe::after{opacity:1;transform:translateY(-50%) scale(1)}
+#frmsgs{overflow-x:hidden}

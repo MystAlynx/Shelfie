@@ -582,6 +582,10 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 .frkb .frchat #frmsgs{flex:1 1 auto;min-height:0;height:auto!important;overscroll-behavior:contain}
 .frkb .frcomp{padding-bottom:0}
 .frkb #nav{visibility:hidden}
+.frimg{position:relative}
+.frimg.ld::after,.frimg.err::after{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:13px;color:var(--mut);border-radius:12px}
+.frimg.ld::after{content:'⏳ Загружается…'}
+.frimg.err::after{content:'Фото не загрузилось. Нажми, чтобы повторить';background:var(--line);color:var(--ink,#333)}
 .tabs{height:calc(100vh - env(safe-area-inset-top));height:calc(100dvh - env(safe-area-inset-top));padding:58px 0 calc(env(safe-area-inset-bottom) + 10px);gap:4px}.tab{min-height:0;max-height:98px;overflow:hidden}@media(max-height:700px){.tabs{padding-top:48px;gap:3px}.tab{font-size:12px}}
 .avabtn{position:relative;border:0;background:none;padding:0;border-radius:50%;flex:none}.avabtn::after{content:"✎";position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--btn);color:var(--btnink);font-size:11px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--card)}
 .btn.danger{color:#c0392b;border-color:color-mix(in srgb,#c0392b 45%,transparent)}
@@ -590,8 +594,8 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 <body>
 <div class="book" id="book"><main class="page" id="app"><p class="mut">Открываю дневник…</p></main><nav class="tabs" id="nav"></nav></div><button class="tglob" id="tglob" hidden></button>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
-<script src="fb.js?v=20261207193406"></script>
-<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.3 · 07.12 19:34";</script>
+<script src="fb.js?v=20261207194309"></script>
+<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.3 · 07.12 19:43";</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -2423,7 +2427,7 @@ document.addEventListener('focusin',e=>{if(e.target&&e.target.id==='frtx'){const
 document.addEventListener('focusout',e=>{if(e.target&&e.target.id==='frtx')setTimeout(()=>{if(frKbOn())return;const el=$('#frmsgs');const near=el&&el.scrollHeight-el.scrollTop-el.clientHeight<160;document.body.classList.remove('frkb');frFit();if(near&&el)el.scrollTop=el.scrollHeight},150)});
 if(window.visualViewport)visualViewport.addEventListener('scroll',()=>{if(document.body.classList.contains('frkb'))frFit()});
 // смахнуть клавиатуру: протянуть ленту сообщений вниз
-{let y0=null;document.addEventListener('touchstart',e=>{y0=document.body.classList.contains('frkb')&&e.target.closest&&e.target.closest('#frmsgs')?e.touches[0].clientY:null},{passive:true});
+{let y0=null;document.addEventListener('touchstart',e=>{y0=document.body.classList.contains('frkb')&&e.target.closest&&e.target.closest('.frchat')&&!e.target.closest('textarea')?e.touches[0].clientY:null},{passive:true});
  document.addEventListener('touchmove',e=>{if(y0===null)return;if(e.touches[0].clientY-y0>40){y0=null;const x=$('#frtx');if(x)x.blur()}},{passive:true})}
 addEventListener('resize',()=>{const el=$('#frmsgs');const near=el&&el.scrollHeight-el.scrollTop-el.clientHeight<120;frFit();if(near&&el)el.scrollTop=el.scrollHeight});
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if($('#frmsgs'))frKbFit()});
@@ -2480,7 +2484,9 @@ async function frUpload(c,blob,meta){const F=frFS(),id=frCode(14),u8=new Uint8Ar
 async function frBlob(c,bl){if(FR.blob[bl.id])return FR.blob[bl.id];if(FR.loading[bl.id])return FR.loading[bl.id];
  return FR.loading[bl.id]=(async()=>{const F=frFS(),parts=[];for(let i=0;i<bl.n;i++){const s=await F.getDoc(frRef('clubs',c,'blobs',bl.id+'_'+i));if(!s.exists())throw new Error('файл не найден');parts.push(s.data().d.toUint8Array())}
   const url=URL.createObjectURL(new Blob(parts,{type:bl.mime||''}));FR.blob[bl.id]=url;FR.bb[bl.id]=new Blob(parts,{type:bl.mime||''});return url})().finally(()=>{delete FR.loading[bl.id]})}
-function frLoadInto(c,x){const bl={id:x.dataset.frauto,n:+x.dataset.n||1,mime:x.dataset.mime};frBlob(c,bl).then(u=>{if(x.tagName==='IMG')x.src=u;else x.classList.add('ok')}).catch(()=>{if(x.tagName==='IMG')x.alt='не загрузилось'})}
+function frLoadInto(c,x,k=0){const bl={id:x.dataset.frauto,n:+x.dataset.n||1,mime:x.dataset.mime},w=x.tagName==='IMG'&&x.closest('.frimg');if(w){w.classList.add('ld');w.classList.remove('err')}
+ frBlob(c,bl).then(u=>{if(x.tagName==='IMG'){x.onload=()=>{if(w)w.classList.remove('ld')};x.onerror=()=>{delete FR.blob[bl.id];if(w){w.classList.remove('ld');w.classList.add('err')}};x.src=u}else x.classList.add('ok')})
+ .catch(()=>{if(k<3&&x.isConnected)return setTimeout(()=>frLoadInto(c,x,k+1),1500*(k+1));if(w){w.classList.remove('ld');w.classList.add('err')}})}
 const frMsg=id=>(FR.msgs[FR.cur]||[]).find(m=>m.id===id);
 
 // голосовые: запись (iPhone — AAC/mp4, Android — mp4 или webm/opus), до 2 минут
@@ -2740,7 +2746,7 @@ window.addEventListener('click',e=>{const t=e.target.closest('[data-fr]');if(!t)
 document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='frtx'&&e.key==='Enter'&&!e.shiftKey&&!/iPhone|iPad|Android/.test(navigator.userAgent)){e.preventDefault();const b=$('[data-fr="send"]');if(b)b.click()}});
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='frtx'){const x=e.target;x.style.height='';x.style.height=Math.min(140,x.scrollHeight)+'px'}});
 const frKeyOf=(c,b)=>((frClub(c).books||[]).find(x=>frMatch(x,b))||{}).k||'';
-function frViewImg(m){frBlob(FR.cur,m.bl).then(u=>openSheet(`<img src="${u}" alt="фото" style="width:100%;border-radius:12px;margin-top:30px">${m.tx?`<p>${frLink(m.tx)}</p>`:''}`)).catch(()=>{})}
+function frViewImg(m){const w=$('#m_'+m.id+' .frimg');if(w&&w.classList.contains('err')){const x=w.querySelector('img');if(x)frLoadInto(FR.cur,x);return}frBlob(FR.cur,m.bl).then(u=>openSheet(`<img src="${u}" alt="фото" style="width:100%;border-radius:12px;margin-top:30px">${m.tx?`<p>${frLink(m.tx)}</p>`:''}`)).catch(()=>{})}
 function frQuoteSheet(c,keep){const pid=frPid(c),B=S.books.filter(b=>b.profile===pid&&(b.status==='reading'||(b.quotes||[]).length));if(!keep)FR.qb=(B.find(b=>frKeyOf(c,b)===FR.tag[c])||B[0]||{}).id;const b=B.find(x=>x.id===FR.qb);
  const cols=['#f4e7c9','#dbe8d4','#d6e4f0','#ecd9ec','#f6d5cf','#fdf3b5'];FR.qcol=FR.qcol||cols[0];
  openSheet(`<h2 style="margin-top:8px">💬 Цитата</h2><label>Из какой книги</label><div class="chips">${B.slice(0,12).map(x=>`<button class="chip ${x.id===FR.qb?'on':''}" data-fr="qb" data-id="${x.id}">${esc(x.title.slice(0,26))}</button>`).join('')}</div>

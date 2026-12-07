@@ -189,3 +189,7 @@
 .frkb .frchat #frmsgs{flex:1 1 auto;min-height:0;height:auto!important;overscroll-behavior:contain}
 .frkb .frcomp{padding-bottom:0}
 .frkb #nav{visibility:hidden}
+.frimg{position:relative}
+.frimg.ld::after,.frimg.err::after{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:13px;color:var(--mut);border-radius:12px}
+.frimg.ld::after{content:'⏳ Загружается…'}
+.frimg.err::after{content:'Фото не загрузилось. Нажми, чтобы повторить';background:var(--line);color:var(--ink,#333)}

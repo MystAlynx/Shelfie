@@ -419,7 +419,7 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 .frmem span{display:flex;flex-direction:column;line-height:1.15}
 .frmem small{color:var(--mut);font-size:12px}
 .frchat{display:flex;flex-direction:column;gap:6px}
-.frmsgs{height:calc(100dvh - 330px);min-height:280px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--line);border-radius:18px;padding:10px 10px 14px;overscroll-behavior:contain}
+.frmsgs{height:calc(100dvh - 420px);min-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--line);border-radius:18px;padding:10px 10px 14px;overscroll-behavior:contain}
 .frempty{text-align:center;color:var(--mut);margin:40px 16px}
 .frsys{text-align:center;color:var(--mut);font-size:12.5px;margin:10px 0}
 .frmh{display:flex;gap:6px;align-items:center;margin:12px 0 3px;font-size:13px;flex-wrap:wrap}
@@ -536,7 +536,12 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 .frchart{max-height:210px}
 .frhead h1{font-size:clamp(24px,6vw,40px)}
 .frm .btn{white-space:nowrap}
-@media(max-width:430px){.frbar>button{width:40px;height:40px;font-size:18px}.frbar{gap:4px}.frmsgs{height:calc(100dvh - 360px)}}
+@media(max-width:430px){.frbar>button{width:40px;height:40px;font-size:18px}.frbar{gap:4px}}
+.frcomp{padding-bottom:env(safe-area-inset-bottom)}
+.frm{position:relative;touch-action:pan-y}
+.frm::after{content:'↩︎';position:absolute;right:-34px;top:50%;transform:translateY(-50%) scale(.6);opacity:0;width:28px;height:28px;border-radius:50%;background:var(--btn);color:var(--btnink);display:flex;align-items:center;justify-content:center;font-size:14px;transition:opacity .15s,transform .15s}
+.frm.frswipe::after{opacity:1;transform:translateY(-50%) scale(1)}
+#frmsgs{overflow-x:hidden}
 .tabs{height:calc(100vh - env(safe-area-inset-top));height:calc(100dvh - env(safe-area-inset-top));padding:58px 0 calc(env(safe-area-inset-bottom) + 10px);gap:4px}.tab{min-height:0;max-height:98px;overflow:hidden}@media(max-height:700px){.tabs{padding-top:48px;gap:3px}.tab{font-size:12px}}
 .avabtn{position:relative;border:0;background:none;padding:0;border-radius:50%;flex:none}.avabtn::after{content:"✎";position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--btn);color:var(--btnink);font-size:11px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--card)}
 .btn.danger{color:#c0392b;border-color:color-mix(in srgb,#c0392b 45%,transparent)}
@@ -545,8 +550,8 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 <body>
 <div class="book" id="book"><main class="page" id="app"><p class="mut">Открываю дневник…</p></main><nav class="tabs" id="nav"></nav></div><button class="tglob" id="tglob" hidden></button>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
-<script src="fb.js?v=20261206213317"></script>
-<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.3 · 06.12 21:33";</script>
+<script src="fb.js?v=20261207095650"></script>
+<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.3 · 07.12 09:56";</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -2365,7 +2370,22 @@ function frDrawMsgs(force){const el=$('#frmsgs'),c=FR.cur;if(!el||!c)return;cons
  if(!L.length)h=`<div class="frempty">Здесь пока тихо. Напишите первое сообщение, отправьте стикер или голосовое 🎤</div>`;
  L.forEach(m=>{h+=frMsgHTML(c,m,prev);prev=m});el.innerHTML=h;
  el.querySelectorAll('[data-frauto]').forEach(x=>frLoadInto(c,x));
- if(near)el.scrollTop=el.scrollHeight}
+ frFit();if(near)el.scrollTop=el.scrollHeight}
+// высота чата: ровно до низа экрана, поле ввода целиком видно (с учётом полоски iPhone)
+function frFit(){const el=$('#frmsgs'),cp=$('.frcomp');if(!el||!cp)return;const vh=window.visualViewport?visualViewport.height:innerHeight;
+ const top=el.getBoundingClientRect().top+scrollY;el.style.height=Math.max(220,Math.round(vh-top-cp.offsetHeight-14))+'px'}
+addEventListener('resize',()=>{const el=$('#frmsgs');const near=el&&el.scrollHeight-el.scrollTop-el.clientHeight<120;frFit();if(near&&el)el.scrollTop=el.scrollHeight});
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if($('#frmsgs'))frFit()});
+// свайп влево по сообщению = ответить
+(()=>{let S0=null;
+ document.addEventListener('touchstart',e=>{const b=e.target.closest&&e.target.closest('#frmsgs .frbub');if(!b||e.touches.length>1){S0=null;return}S0={b,m:b.closest('.frm'),x:e.touches[0].clientX,y:e.touches[0].clientY,dx:0,on:false}},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!S0)return;const t=e.touches[0],dx=t.clientX-S0.x,dy=t.clientY-S0.y;
+  if(!S0.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){S0=null;return}if(dx<-10&&Math.abs(dx)>Math.abs(dy)*1.3)S0.on=true;else return}
+  S0.dx=Math.max(-90,Math.min(0,dx));S0.m.style.transform=`translateX(${S0.dx}px)`;S0.m.classList.toggle('frswipe',S0.dx<-55)},{passive:true});
+ document.addEventListener('touchend',()=>{if(!S0)return;const s=S0;S0=null;if(!s.on)return;s.m.style.transition='transform .2s';s.m.style.transform='';setTimeout(()=>{s.m.style.transition='';s.m.classList.remove('frswipe')},220);
+  if(s.dx<-55){FR.noClick=Date.now();const id=s.b.dataset.id,m=frMsg(id);if(!m||!FR.cur)return;FR.reply={c:FR.cur,id:m.id,n:frName(FR.cur,m.u),tx:frShort(FR.cur,m)};frReplyUI();try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}}},{passive:true});
+ document.addEventListener('touchcancel',()=>{if(S0&&S0.m)S0.m.style.transform='';S0=null},{passive:true})})();
+function frReplyUI(){const cp=$('.frcomp');if(!cp)return;let r=cp.querySelector('.frreply');if(r)r.remove();if(FR.reply&&FR.reply.c===FR.cur)cp.insertAdjacentHTML('afterbegin',`<div class="frreply">↩︎ ${esc(FR.reply.n)}: ${esc(FR.reply.tx)}<button data-fr="noreply" aria-label="Не отвечать">×</button></div>`);frFit();const x=$('#frtx');if(x)x.focus()}
 function frMsgHTML(c,m,prev){
  if(m.ty==='sys')return `<div class="frsys">${esc(m.tx)}</div>`;
  const mine=m.u===FR.uid,P=(FR.prog[c]||{})[m.u]||{},grp=!prev||prev.u!==m.u||prev.ty==='sys'||m.t-prev.t>6e5;
@@ -2555,7 +2575,7 @@ function frBookCard(b){if(!FR.uid||kid())return '';const out=[];Object.values(FR
 
 // ---------- нажатия ----------
 window.addEventListener('click',e=>{const t=e.target.closest('[data-fr]');if(!t)return;
- if(e.target.closest('a'))return;e.stopPropagation();e.preventDefault();const d=t.dataset,c=d.c||FR.cur,a=d.fr,F=frFS();
+ if(e.target.closest('a'))return;e.stopPropagation();e.preventDefault();if(FR.noClick&&Date.now()-FR.noClick<450&&t.dataset.fr==='msg')return;const d=t.dataset,c=d.c||FR.cur,a=d.fr,F=frFS();
  const C=c&&frClub(c);
  if(a==='login')return authScreen();
  if(a==='openclub'){FR.cur=d.c;FR.view=d.v||'chat';tab='friends';closeSheet();const x=$('#frtoast');if(x&&x.contains(t))x.remove();render();scrollTo(0,0);return}
@@ -2576,14 +2596,14 @@ window.addEventListener('click',e=>{const t=e.target.closest('[data-fr]');if(!t)
  // чат
  if(a==='send'){const tx=($('#frtx').value||'').trim();if(!tx)return;$('#frtx').value='';$('#frtx').style.height='';frSend(c,{tx});return}
  if(a==='tag'){FR.tag[c]=d.k;return render()}
- if(a==='panel'){FR.panel=FR.panel===d.p&&t.closest('.frbar')?'':d.p;const p=$('#frpanel');if(p){p.hidden=!FR.panel;p.innerHTML=FR.panel?frPanelHTML(c):''}return}
+ if(a==='panel'){FR.panel=FR.panel===d.p&&t.closest('.frbar')?'':d.p;const p=$('#frpanel');if(p){p.hidden=!FR.panel;p.innerHTML=FR.panel?frPanelHTML(c):''}frFit();return}
  if(a==='emoji'){const x=$('#frtx');if(x){const s=x.selectionStart??x.value.length;x.value=x.value.slice(0,s)+d.e+x.value.slice(x.selectionEnd??s)}return}
  if(a==='stk'){frSend(c,{ty:'stk',s:d.s,k:''});return}
  if(a==='mic')return frRecStart();
  if(a==='recx')return frRecStop(false);
  if(a==='recok')return frRecStop(true);
  if(a==='play')return frPlay(d.id);
- if(a==='noreply'){FR.reply=null;const r=$('.frreply');if(r)r.remove();return}
+ if(a==='noreply'){FR.reply=null;const r=$('.frreply');if(r)r.remove();frFit();return}
  if(a==='attach')return openSheet(`<h2 style="margin-top:8px">Отправить</h2><div class="frattach">
   <label>📷<span>Фото</span><input type="file" accept="image/*" data-frfile="img" hidden></label>
   <label>📎<span>Файл или книга</span><input type="file" data-frfile="file" hidden></label>
@@ -2596,7 +2616,7 @@ window.addEventListener('click',e=>{const t=e.target.closest('[data-fr]');if(!t)
   return openSheet(`<div class="frreact">${FR_REACT.map(x=>`<button data-fr="react" data-id="${m.id}" data-e="${x}" class="${(m.r||{})[FR.uid]===x?'on':''}">${x}</button>`).join('')}</div>
   <div class="fracts"><button data-fr="reply" data-id="${m.id}">↩︎ Ответить</button>${txt?`<button data-fr="copytx" data-id="${m.id}">📋 Скопировать</button>`:''}${m.ty==='quote'?`<button data-fr="qimg" data-id="${m.id}">🖼 Картинкой</button>`:''}${m.ty==='stk'&&String(m.s).startsWith('c:')&&((FR.stk[c]||{})[String(m.s).slice(2)]||{}).by===FR.uid?`<button data-fr="delstk" data-s="${esc(m.s)}">🗑 Удалить мой стикер из набора</button>`:''}${mine?`<button data-fr="delmsg" data-id="${m.id}">🗑 Удалить</button>`:''}</div>`)}
  if(a==='react'){const m=frMsg(d.id);if(!m)return;const cur=(m.r||{})[FR.uid];F.updateDoc(frRef('clubs',c,'msgs',m.id),{['r.'+FR.uid]:cur===d.e?F.deleteField():d.e}).catch(er=>frBusy('Не получилось: '+er.code));if($('#sheet').classList.contains('open'))closeSheet();return}
- if(a==='reply'){const m=frMsg(d.id);if(!m)return;FR.reply={c,id:m.id,n:frName(c,m.u),tx:frShort(c,m)};closeSheet();FR.view='chat';render();setTimeout(()=>{const x=$('#frtx');if(x)x.focus()},50);return}
+ if(a==='reply'){const m=frMsg(d.id);if(!m)return;FR.reply={c,id:m.id,n:frName(c,m.u),tx:frShort(c,m)};closeSheet();if(FR.view==='chat'&&$('.frcomp'))return frReplyUI();FR.view='chat';render();setTimeout(()=>{const x=$('#frtx');if(x)x.focus()},50);return}
  if(a==='copytx'){const m=frMsg(d.id);closeSheet();return frCopy(m.tx||(m.q&&m.q.x)||'')}
  if(a==='delmsg'){const m=frMsg(d.id);if(!m)return;if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Точно удалить? Нажмите ещё раз';return}closeSheet();F.deleteDoc(frRef('clubs',c,'msgs',m.id)).catch(()=>{});if(m.bl)for(let i=0;i<m.bl.n;i++)F.deleteDoc(frRef('clubs',c,'blobs',m.bl.id+'_'+i)).catch(()=>{});return}
  if(a==='delstk'){closeSheet();F.deleteDoc(frRef('clubs',c,'stk',String(d.s).slice(2))).catch(()=>{});return}

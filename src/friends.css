@@ -185,3 +185,7 @@
 @keyframes frfl{0%,60%{box-shadow:0 0 0 3px var(--acc)}}
 
 .frkb .frhint{display:none}
+.frkb .frchat{position:fixed;left:0;right:0;top:0;z-index:80;background:var(--bg);padding:8px 10px 6px;box-sizing:border-box;margin:0}
+.frkb .frchat #frmsgs{flex:1 1 auto;min-height:0;height:auto!important;overscroll-behavior:contain}
+.frkb .frcomp{padding-bottom:0}
+.frkb #nav{visibility:hidden}

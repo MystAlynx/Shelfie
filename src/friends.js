@@ -154,13 +154,19 @@ function frDrawMsgs(force){const el=$('#frmsgs'),c=FR.cur;if(!el||!c)return;cons
  el.querySelectorAll('[data-frauto]').forEach(x=>frLoadInto(c,x));
  {const pb=$('#frpinbox');if(pb){const h=frPinHTML(frClub(c));if(pb.innerHTML!==h)pb.innerHTML=h}}frFit();if(near)el.scrollTop=el.scrollHeight}
 // высота чата: ровно до низа экрана, поле ввода целиком видно (с учётом полоски iPhone)
-function frFit(){const el=$('#frmsgs'),cp=$('.frcomp');if(!el||!cp)return;const V=window.visualViewport,vh=V?V.height:innerHeight;
- const kb=!!V&&innerHeight-vh>120&&document.activeElement&&document.activeElement.id==='frtx';document.body.classList.toggle('frkb',kb);
- if(kb){el.style.height=Math.max(120,Math.round(vh-cp.offsetHeight-12))+'px';const top=el.getBoundingClientRect().top+scrollY;const want=Math.max(0,Math.round(top-6));if(Math.abs((V.pageTop||scrollY)-want)>2)scrollTo(0,want);return}
+function frKbOn(){const a=document.activeElement;return !!a&&a.id==='frtx'&&!!$('#frmsgs')&&(matchMedia('(pointer:coarse)').matches||(window.visualViewport&&visualViewport.height<innerHeight-120))}
+function frFit(){const el=$('#frmsgs'),cp=$('.frcomp'),ch=$('.frchat');if(!el||!cp||!ch)return;const V=window.visualViewport,vh=V?V.height:innerHeight;
+ const kb=frKbOn();document.body.classList.toggle('frkb',kb);
+ if(kb){ch.style.top=Math.round(V?V.offsetTop:0)+'px';ch.style.height=Math.round(vh)+'px';el.style.height='';return}
+ ch.style.top='';ch.style.height='';
  const top=el.getBoundingClientRect().top+scrollY;el.style.height=Math.max(220,Math.round(vh-top-cp.offsetHeight-14))+'px'}
 function frKbFit(){const el=$('#frmsgs');if(!el)return;const near=el.scrollHeight-el.scrollTop-el.clientHeight<160;frFit();if(near)el.scrollTop=el.scrollHeight}
-document.addEventListener('focusin',e=>{if(e.target&&e.target.id==='frtx'){setTimeout(frKbFit,80);setTimeout(frKbFit,350);setTimeout(frKbFit,700)}});
-document.addEventListener('focusout',e=>{if(e.target&&e.target.id==='frtx')setTimeout(()=>{if(document.activeElement&&document.activeElement.id==='frtx')return;document.body.classList.remove('frkb');frKbFit()},120)});
+document.addEventListener('focusin',e=>{if(e.target&&e.target.id==='frtx'){const el=$('#frmsgs');const near=el&&el.scrollHeight-el.scrollTop-el.clientHeight<160;frFit();if(near)el.scrollTop=el.scrollHeight;[60,250,500,800].forEach(t=>setTimeout(frKbFit,t))}});
+document.addEventListener('focusout',e=>{if(e.target&&e.target.id==='frtx')setTimeout(()=>{if(frKbOn())return;const el=$('#frmsgs');const near=el&&el.scrollHeight-el.scrollTop-el.clientHeight<160;document.body.classList.remove('frkb');frFit();if(near&&el)el.scrollTop=el.scrollHeight},150)});
+if(window.visualViewport)visualViewport.addEventListener('scroll',()=>{if(document.body.classList.contains('frkb'))frFit()});
+// смахнуть клавиатуру: протянуть ленту сообщений вниз
+{let y0=null;document.addEventListener('touchstart',e=>{y0=document.body.classList.contains('frkb')&&e.target.closest&&e.target.closest('#frmsgs')?e.touches[0].clientY:null},{passive:true});
+ document.addEventListener('touchmove',e=>{if(y0===null)return;if(e.touches[0].clientY-y0>40){y0=null;const x=$('#frtx');if(x)x.blur()}},{passive:true})}
 addEventListener('resize',()=>{const el=$('#frmsgs');const near=el&&el.scrollHeight-el.scrollTop-el.clientHeight<120;frFit();if(near&&el)el.scrollTop=el.scrollHeight});
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if($('#frmsgs'))frKbFit()});
 // свайп влево по сообщению = ответить

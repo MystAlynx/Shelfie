@@ -154,10 +154,15 @@ function frDrawMsgs(force){const el=$('#frmsgs'),c=FR.cur;if(!el||!c)return;cons
  el.querySelectorAll('[data-frauto]').forEach(x=>frLoadInto(c,x));
  {const pb=$('#frpinbox');if(pb){const h=frPinHTML(frClub(c));if(pb.innerHTML!==h)pb.innerHTML=h}}frFit();if(near)el.scrollTop=el.scrollHeight}
 // высота чата: ровно до низа экрана, поле ввода целиком видно (с учётом полоски iPhone)
-function frFit(){const el=$('#frmsgs'),cp=$('.frcomp');if(!el||!cp)return;const vh=window.visualViewport?visualViewport.height:innerHeight;
+function frFit(){const el=$('#frmsgs'),cp=$('.frcomp');if(!el||!cp)return;const V=window.visualViewport,vh=V?V.height:innerHeight;
+ const kb=!!V&&innerHeight-vh>120&&document.activeElement&&document.activeElement.id==='frtx';document.body.classList.toggle('frkb',kb);
+ if(kb){el.style.height=Math.max(120,Math.round(vh-cp.offsetHeight-12))+'px';const top=el.getBoundingClientRect().top+scrollY;const want=Math.max(0,Math.round(top-6));if(Math.abs((V.pageTop||scrollY)-want)>2)scrollTo(0,want);return}
  const top=el.getBoundingClientRect().top+scrollY;el.style.height=Math.max(220,Math.round(vh-top-cp.offsetHeight-14))+'px'}
+function frKbFit(){const el=$('#frmsgs');if(!el)return;const near=el.scrollHeight-el.scrollTop-el.clientHeight<160;frFit();if(near)el.scrollTop=el.scrollHeight}
+document.addEventListener('focusin',e=>{if(e.target&&e.target.id==='frtx'){setTimeout(frKbFit,80);setTimeout(frKbFit,350);setTimeout(frKbFit,700)}});
+document.addEventListener('focusout',e=>{if(e.target&&e.target.id==='frtx')setTimeout(()=>{if(document.activeElement&&document.activeElement.id==='frtx')return;document.body.classList.remove('frkb');frKbFit()},120)});
 addEventListener('resize',()=>{const el=$('#frmsgs');const near=el&&el.scrollHeight-el.scrollTop-el.clientHeight<120;frFit();if(near&&el)el.scrollTop=el.scrollHeight});
-if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if($('#frmsgs'))frFit()});
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if($('#frmsgs'))frKbFit()});
 // свайп влево по сообщению = ответить
 (()=>{let S0=null;
  document.addEventListener('touchstart',e=>{const b=e.target.closest&&e.target.closest('#frmsgs .frbub');if(!b||e.touches.length>1){S0=null;return}S0={b,m:b.closest('.frm'),x:e.touches[0].clientX,y:e.touches[0].clientY,dx:0,on:false}},{passive:true});

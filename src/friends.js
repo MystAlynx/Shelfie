@@ -82,7 +82,8 @@ function frPublish(){const F=frFS();if(!F)return;Object.keys(FR.clubs).forEach(c
  const set=new Set(L.map(l=>l.date));let st=0,d=new Date();if(!set.has(ymd(d)))d.setDate(d.getDate()-1);while(set.has(ymd(d))){st++;d.setDate(d.getDate()-1)}
  const g={},keep=S.active;try{S.active=pid;(S.cgoals&&S.cgoals[pid]||[]).filter(x=>x.club===c).forEach(x=>{const r=goalProg(x);g[x.cg]=[Math.round(r.v*10)/10,x.n]})}finally{S.active=keep}
  const yr=new Date().getFullYear()+'',done=B.filter(b=>b.status==='done'&&String(b.finished||'').startsWith(yr)).length;
- const obj={n:p.name,a:p.photo?'':(p.ava||'🙂'),ph:p.photo&&p.photo.length<60000?p.photo:'',days,books,cur,st,g,yd:done};
+ const lr=L.reduce((m,l)=>l.date>m?l.date:m,'');
+ const obj={n:p.name,a:p.photo?'':(p.ava||'🙂'),ph:p.photo&&p.photo.length<60000?p.photo:'',days,books,cur,st,g,yd:done,lr,seen:FRSEEN[c]||0};
  const j=JSON.stringify(obj);if(FR.lastPub[c]===j)return;FR.lastPub[c]=j;obj.upd=Date.now();
  // события в чат: начал(а), половина, дочитал(а)
  const prev=((FR.prog[c]||{})[FR.uid]||{}).books||{};if(FR.prog[c]&&(FR.prog[c][FR.uid]||Object.keys(FR.prog[c]).length))Object.entries(books).forEach(([k,v])=>{const o=prev[k],cb=frCB(c,k);if(!cb)return;
@@ -131,7 +132,7 @@ function frNotifCard(){const N=window.Notification,st=N?N.permission:'none',sa=m
 function vClub(c){const C=frClub(c),v=FR.view,own=C.owner===FR.uid;
  const tabs=[['chat','💬 Чат'],['books','📚 Книги'],['goals','🎯 Цели'],['stats','📈 Прогресс'],['club','⚙️ Клуб']];
  return `<div class="head frhead"><button class="frback" data-fr="back" aria-label="Все клубы">‹ клубы</button><h1>${esc(C.emo||'📚')} ${esc(C.name||'клуб')}</h1></div>
- <div class="frwho">${(C.members||[]).map(u=>{const P=(FR.prog[c]||{})[u]||{},cu=P.cur;return `<button class="frmem" data-fr="member" data-u="${u}">${frAva(c,u)}<span><b>${esc(frName(c,u))}</b><small>${cu?(cu.au?'🎧 ':'')+'стр. '+cu.pg+(cu.tot?' из '+cu.tot:''):'—'}${P.st?' · '+P.st+'🔥':''}</small></span></button>`}).join('')}</div>
+ <div class="frwho">${(C.members||[]).map(u=>{const P=(FR.prog[c]||{})[u]||{},cu=P.cur;return `<button class="frmem" data-fr="member" data-u="${u}">${frAva(c,u)}<span><b>${esc(frName(c,u))}</b><small>${cu?(cu.au?'🎧 ':'')+'стр. '+cu.pg+(cu.tot?' из '+cu.tot:''):'—'}${P.st?' · '+P.st+'🔥':''}${u!==FR.uid&&frNagInfo(c,u).dd>=3?' · 💤':''}</small></span></button>`}).join('')}</div>
  <div class="sub">${tabs.map(([k,t])=>`<button class="${v===k?'on':''}" data-fr="view" data-v="${k}">${t}${k==='chat'&&frUnread(c)&&v!=='chat'?` <i class="frbadge">${frUnread(c)}</i>`:''}</button>`).join('')}</div>`
  +(v==='books'?frBooksV(c):v==='goals'?frGoalsV(c):v==='stats'?frStatsV(c):v==='club'?frClubV(c,own):frChatV(c));
 }
@@ -140,7 +141,7 @@ function vClub(c){const C=frClub(c),v=FR.view,own=C.owner===FR.uid;
 function frChatV(c){const C=frClub(c);if(FR.tag[c]===undefined){const cb=C.cur&&frCB(c,C.cur);FR.tag[c]=cb&&frMyBook(c,cb)?cb.k:''}
  const B=(C.books||[]).filter(cb=>frMyBook(c,cb));
  setTimeout(()=>{frDrawMsgs(true);frSeen(c)},0);
- return `<div class="frchat"><div id="frpinbox">${frPinHTML(C)}</div><div id="selbar"></div><div id="frmsgs" class="frmsgs"></div>
+ return `<div class="frchat"><div class="frpush"><span>📣 Позвать друзей в чат:</span>${frMsgrBtns('push')}</div><div id="frpinbox">${frPinHTML(C)}</div><div id="selbar"></div><div id="frmsgs" class="frmsgs"></div>
  <div class="frcomp">${FR.reply&&FR.reply.c===c?`<div class="frreply">↩︎ ${esc(FR.reply.n)}: ${esc(FR.reply.tx)}<button data-fr="noreply" aria-label="Не отвечать">×</button></div>`:''}
  ${B.length?`<div class="frtags"><span class="mut">Про книгу:</span><button class="chip ${!FR.tag[c]?'on':''}" data-fr="tag" data-k="">без книги</button>${B.map(cb=>{const b=frMyBook(c,cb);return `<button class="chip ${FR.tag[c]===cb.k?'on':''}" data-fr="tag" data-k="${cb.k}">📖 ${esc(cb.t.slice(0,22))}${b?' · стр. '+b.page:''}</button>`}).join('')}</div>`:''}
  <div id="frrec" class="frrec" hidden></div>
@@ -349,8 +350,8 @@ async function frCreate(){const n=($('#frnn').value||'').trim();if(!n)return $('
  try{const r=await F.addDoc(frCol('clubs'),{name:n,emo:FR.ne||'📚',owner:FR.uid,members:[FR.uid],mi:{[FR.uid]:frMi()},books:[],goals:[],cur:'',t:Date.now()});FR.cur=r.id;FR.view='club';frSys(r.id,`✨ ${me().name} создал(а) клуб`);await frInviteSheet(r.id)}catch(e){frBusy(e.code==='permission-denied'?'Облако не пускает: нужно обновить правила базы в Firebase.':'Не получилось: '+(e.code||e.message))}}
 async function frInviteSheet(c){const C=frClub(c)||{name:($('#frnn')||{}).value||'',emo:FR.ne};const code=frCode(8);
  try{await frFS().setDoc(frRef('invites',code),{club:c,name:C.name||'',emo:C.emo||'📚',by:me().name,t:Date.now()})}catch(e){return frBusy('Не получилось создать приглашение: '+(e.code||e.message))}
- const url=location.origin+location.pathname+'#join='+code;FR.inv={code,url,text:`Привет! Приглашаю в мой читательский клуб ${C.emo||'📚'} «${C.name}» в Shelfie. Будем читать вместе 📖\n\nОткрой ссылку: ${url}\n\nЕсли Shelfie уже на главном экране: «Друзья» → «Вступить по коду» → ${code}`};
- openSheet(`<h2 style="margin-top:8px">Пригласить в «${esc(C.name)}»</h2><p>Отправьте приглашение в WhatsApp, Telegram или СМС.</p><button class="btn full" data-fr="share">📤 Поделиться приглашением</button><button class="btn ghost full" style="margin-top:8px" data-fr="copy">Скопировать текст</button>
+ const url=location.origin+location.pathname+'#join='+code;FR.inv={c,name:C.name||'',code,url,text:`Привет! Приглашаю в мой читательский клуб ${C.emo||'📚'} «${C.name}» в Shelfie. Будем читать вместе 📖\n\nОткрой ссылку: ${url}\n\nЕсли Shelfie уже на главном экране: «Друзья» → «Вступить по коду» → ${code}`};
+ openSheet(`<h2 style="margin-top:8px">Пригласить в «${esc(C.name)}»</h2><p>Отправьте приглашение в WhatsApp, Telegram или СМС.</p><div class="frmsgrrow">${frMsgrBtns('invm')}<button class="btn ghost small" data-fr="share">📤 Другое</button></div><button class="btn ghost full" style="margin-top:8px" data-fr="copy">Скопировать текст</button>
  <div class="frcode">${code}</div><p class="mut" style="font-size:13px">Код для входа в клуб: друг вводит его в «Друзья» → «Вступить по коду». Нужен вход в Shelfie (почта или Google).</p>`);render()}
 function frCodeSheet(){openSheet(`<h2 style="margin-top:8px">Вступить по коду</h2><p class="mut">Код из приглашения друга, 8 букв и цифр.</p><input id="frjc" maxlength="12" autocapitalize="characters" autocomplete="off" placeholder="Например: K7M2QXPA" style="text-transform:uppercase;letter-spacing:2px;font-weight:800"><button class="btn full" style="margin-top:12px" data-fr="joincode">Вступить</button>`)}
 async function frJoinAsk(code){code=code||FR.pendingJoin;if(!code||!FR.uid||!S)return;if(kid()){return}FR.pendingJoin=null;
@@ -360,7 +361,22 @@ async function frJoinAsk(code){code=code||FR.pendingJoin;if(!code||!FR.uid||!S)r
 async function frJoinOk(){const J=FR.ji;if(!J)return;const F=frFS();
  try{await F.updateDoc(frRef('clubs',J.club),{members:F.arrayUnion(FR.uid),['mi.'+FR.uid]:frMi(),inv:J.code});FR.cur=J.club;FR.view='chat';tab='friends';closeSheet();frSys(J.club,`👋 ${me().name} в клубе!`);render()}
  catch(e){openSheet(`<h2 style="margin-top:8px">Не получилось вступить</h2><p class="mut">${esc(e.code||e.message)}</p>`)}}
-function frShareSheet(title,text){FR.sh={text,url:location.origin+location.pathname};openSheet(`<h2 style="margin-top:8px">${esc(title)}</h2><p>Отправить напоминание в WhatsApp или Telegram? Так друг точно увидит, даже если Shelfie закрыт.</p><div class="card" style="white-space:pre-wrap">${esc(text)}</div><button class="btn full" data-fr="share2">📤 Отправить в мессенджер</button><button class="btn ghost full" style="margin-top:8px" data-close>Не нужно</button>`);render()}
+const FR_TG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2AABEE"/><path fill="#fff" d="M5.4 11.8l11.6-4.5c.54-.2 1 .13.83.94l-1.98 9.32c-.15.66-.54.82-1.1.51l-3.03-2.23-1.46 1.4c-.16.16-.3.3-.6.3l.21-3.07 5.6-5.06c.24-.21-.05-.33-.38-.12l-6.92 4.36-2.98-.93c-.65-.2-.66-.65.14-.96z"/></svg>';
+const FR_WA='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25D366"/><path fill="#fff" d="M12 5.2a6.7 6.7 0 00-5.8 10.1l-.9 3.4 3.5-.9A6.7 6.7 0 1012 5.2zm0 12.2c-1 0-2-.3-2.9-.8l-.2-.1-2 .5.5-2-.1-.2A5.5 5.5 0 1112 17.4zm3-4.1c-.2-.1-1-.5-1.1-.5-.2-.1-.3-.1-.4.1l-.5.6c-.1.1-.2.1-.4 0a4.5 4.5 0 01-2.2-1.9c-.2-.3.2-.3.5-1 .1-.1 0-.2 0-.3l-.5-1.2c-.1-.3-.3-.3-.4-.3h-.3a.7.7 0 00-.5.2 2 2 0 00-.6 1.5c0 .9.6 1.7.7 1.8.1.1 1.3 2 3.1 2.7 1.2.5 1.6.5 2.2.4.4-.1 1-.4 1.2-.8.1-.4.1-.7.1-.8l-.4-.3z"/></svg>';
+function frMsgr(w,text,url){url=url||location.origin+location.pathname;const has=text.includes(url);const h=w==='tg'?'https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(has?text.replace(url,'').replace(/\s+$/,''):text):'https://wa.me/?text='+encodeURIComponent(has?text:text+'\n'+url);const o=window.open(h,'_blank','noopener');if(!o)location.href=h}
+const frMsgrBtns=(a,x='')=>`<button class="frmsgr" data-fr="${a}" data-w="tg" ${x} aria-label="Отправить в Telegram">${FR_TG}</button><button class="frmsgr" data-fr="${a}" data-w="wa" ${x} aria-label="Отправить в WhatsApp">${FR_WA}</button>`;
+function frMeName(c){return frMember(c,FR.uid).n||'Я'}
+function frPushText(c){const C=frClub(c)||{};return `👀 В клубе «${C.name||''}» кипит обсуждение, а тебя всё нет! Без тебя тут скучно, даже печеньки 🍪 не радуют. Загляни в чат 💬`}
+function frMsgPushText(c,m){const C=frClub(c)||{},who=m.u===FR.uid?frMeName(c):frMember(c,m.u).n||'Друг';
+ const body=m.at&&m.k?`🙈 (тут спойлер со стр. ${m.at.pg}, так что только в приложении!)`:(m.ty==='text'||!m.ty)?'«'+String(m.tx||'').slice(0,200)+'»':frShort(c,m);
+ return `📨 ${who} из клуба «${C.name||''}» передаёт: ${body} Остальное — в чате, без спойлеров 🤫 Залетай 👉`}
+function frNagInfo(c,u){const P=(FR.prog[c]||{})[u]||{};const dd=P.lr?Math.round((new Date(today())-new Date(P.lr))/864e5):null;
+ const un=P.seen!==undefined?(FR.msgs[c]||[]).filter(m=>m.u!==u&&m.ty!=='sys'&&m.t>(P.seen||0)).length:0;return {P,dd,un}}
+function frNagText(c,u){const C=frClub(c)||{},{P,dd,un}=frNagInfo(c,u),n=frMember(c,u).n||'Друг',cu=P.cur||null;
+ if(dd!==null&&dd>=3)return cu&&cu.t?`🐢 Эй, ${n}! Твоя закладка в «${cu.t}» уже покрылась пылью и пишет мне жалобы 😅 Книга скучает, страница ${cu.pg||1} ждёт. Вернёшься? 📖✨`:`🐢 Эй, ${n}! Твоя закладка уже покрылась пылью и пишет мне жалобы 😅 Книги скучают. Вернёшься? 📖✨`;
+ if(un>0)return `👀 ${n}, в клубе «${C.name||''}» тебе написали, а ты молчишь как партизан 🫡 Загляни в чат, там без тебя скучно! 💬`;
+ return cu&&cu.t?`⏰ ${n}, минутка чтения! Книга сама себя не прочитает, а «${cu.t}» уже машет тебе страницей ${cu.pg||1} 👋📖`:`⏰ ${n}, минутка чтения! Книга сама себя не прочитает 😉 Открывай Shelfie 👋📖`}
+function frShareSheet(title,text){FR.sh={text,url:location.origin+location.pathname};openSheet(`<h2 style="margin-top:8px">${esc(title)}</h2><p>Отправить напоминание в WhatsApp или Telegram? Так друг точно увидит, даже если Shelfie закрыт.</p><div class="card" style="white-space:pre-wrap">${esc(text)}</div><div class="frmsgrrow">${frMsgrBtns('share3')}<button class="btn ghost small" data-fr="share2">📤 Другое</button></div><button class="btn ghost full" style="margin-top:8px" data-close>Не нужно</button>`);render()}
 function frDoShare(o){if(navigator.share){navigator.share(o).catch(()=>{})}else frCopy(o.text+(o.url&&!o.text.includes(o.url)?'\n'+o.url:''))}
 function frCopy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>frBusy('Скопировано ✓')).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');frBusy('Скопировано ✓')}catch(e){}a.remove()})}
 
@@ -386,6 +402,11 @@ window.addEventListener('click',e=>{const t=e.target.closest('[data-fr]');if(!t)
  if(a==='invite')return frInviteSheet(c);
  if(a==='share'&&FR.inv)return frDoShare({title:'Shelfie',text:FR.inv.text});
  if(a==='copy'&&FR.inv)return frCopy(FR.inv.text);
+ if(a==='share3'&&FR.sh){frMsgr(d.w,FR.sh.text);return}
+ if(a==='invm'&&FR.inv){const C=frClub(FR.inv.c)||{};const mine=!C.owner||C.owner===FR.uid;frMsgr(d.w,`📚 Привет! ${mine?'Я тут завела читательский клуб':'Мы тут читаем в читательском клубе'} «${C.name||FR.inv.name||''}» в Shelfie. Печеньки 🍪 виртуальные, зато книги настоящие. Залетай 👉 ${FR.inv.url}\nКод клуба: ${FR.inv.code}`,FR.inv.url);return}
+ if(a==='nag'){frMsgr(d.w,frNagText(c,d.u));return}
+ if(a==='push'){frMsgr(d.w,frPushText(c));return}
+ if(a==='pushm'){const m=frMsg(d.id);if(!m)return;frMenuClose();frMsgr(d.w,frMsgPushText(c,m));return}
  if(a==='share2'&&FR.sh){frDoShare({title:'Shelfie',text:FR.sh.text+'\n'+FR.sh.url});return}
  if(a==='notif'){if(window.Notification)Notification.requestPermission().then(()=>render());return}
  if(!C)return;
@@ -473,7 +494,7 @@ window.addEventListener('click',e=>{const t=e.target.closest('[data-fr]');if(!t)
  if(a==='chm'){FR.chM=d.v;return render()}
  if(a==='member'){const P=(FR.prog[c]||{})[d.u]||{},cu=P.cur;const wk=Object.entries(P.days||{}).filter(([k])=>k>=addDays(today(),-6)).reduce((s,[,v])=>[s[0]+v[0],s[1]+v[1]],[0,0]);
   return openSheet(`<div style="text-align:center;margin-top:8px">${frAva(c,d.u,'lg')}<h2>${esc(frName(c,d.u))}</h2></div><div class="stats"><div class="stat"><b>${P.st||0} 🔥</b>дней подряд</div><div class="stat"><b>${fmtMin(wk[0])}</b>за 7 дней</div><div class="stat"><b>${P.yd||0}</b>книг в этом году</div></div>
-  ${cu?`<div class="card">📖 Сейчас: <b>«${esc(cu.t)}»</b> — ${cu.au?'':'стр. '+cu.pg+(cu.tot?' из '+cu.tot:'')+' · '}${Math.round(cu.p)}%</div>`:''}${d.u!==FR.uid?`<div class="row" style="gap:8px"><button class="btn grow" data-fr="nudge" data-to="${d.u}">👋 Позвать почитать</button><button class="btn ghost grow" data-fr="addgoal">🎯 Цель</button></div>`:''}${P.upd?`<p class="mut" style="font-size:13px;text-align:center">обновлено ${frTime(P.upd)}</p>`:''}`)}
+  ${cu?`<div class="card">📖 Сейчас: <b>«${esc(cu.t)}»</b> — ${cu.au?'':'стр. '+cu.pg+(cu.tot?' из '+cu.tot:'')+' · '}${Math.round(cu.p)}%</div>`:''}${d.u!==FR.uid?(()=>{const I=frNagInfo(c,d.u);return `<div class="card frnag">${I.dd!==null?`<div>📖 Последний раз читал(а): <b>${I.dd<=0?'сегодня':I.dd===1?'вчера':I.dd+' дн. назад'}</b>${I.dd>=3?' 💤':''}</div>`:''}${P.seen!==undefined?`<div>💬 Не прочитано в чате: <b>${I.un}</b></div>`:''}<div class="frmsgrrow"><span>Пнуть в мессенджере:</span>${frMsgrBtns('nag','data-u="'+d.u+'"')}</div></div>`})():''}${d.u!==FR.uid?`<div class="row" style="gap:8px"><button class="btn grow" data-fr="nudge" data-to="${d.u}">👋 Позвать почитать</button><button class="btn ghost grow" data-fr="addgoal">🎯 Цель</button></div>`:''}${P.upd?`<p class="mut" style="font-size:13px;text-align:center">обновлено ${frTime(P.upd)}</p>`:''}`)}
  // клуб
  if(a==='cemo'){F.updateDoc(frRef('clubs',c),{emo:d.e}).catch(()=>{});return}
  if(a==='cname'){const v=($('#frcn').value||'').trim();if(v)F.updateDoc(frRef('clubs',c),{name:v}).then(()=>frBusy('Сохранено ✓')).catch(()=>{});return}
@@ -511,7 +532,7 @@ function frMenu(m){const c=FR.cur;frMenuClose();const mine=m.u===FR.uid,txt=m.tx
  <div class="frmlist"><div class="frmdate"><i>🕓</i><span>${when}${m.ed?' · изменено':''}</span></div>
  ${it('reply','↩︎','Ответить')}${txt?it('copytx','📋','Скопировать'):''}${m.bl?it('save','💾',m.ty==='img'?'Сохранить фото':m.ty==='voice'?'Сохранить голосовое':'Сохранить файл'):''}${mine&&(m.ty==='text'||!m.ty)?it('edit','✏️','Изменить'):''}${it('pin','📌',C&&C.pin&&C.pin.id===m.id?'Открепить':'Закрепить')}
  ${m.ty==='quote'?it('qimg','🖼','Цитата картинкой'):''}${m.ty==='stk'&&String(m.s).startsWith('c:')&&((FR.stk[c]||{})[String(m.s).slice(2)]||{}).by===FR.uid?`<button data-fr="delstk" data-s="${esc(m.s)}"><i>🗑</i><span>Убрать мой стикер из набора</span></button>`:''}
- ${mine?it('delmsg','🗑','Удалить','class="red"'):''}<div class="frmsep"></div>${it('select','☑️','Выбрать')}</div></div>`;
+ <div class="frmsgrline"><i>📣</i><span>Отправить в</span>${frMsgrBtns('pushm','data-id="'+m.id+'"')}</div>${mine?it('delmsg','🗑','Удалить','class="red"'):''}<div class="frmsep"></div>${it('select','☑️','Выбрать')}</div></div>`;
  document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('open'));try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}}
 function frMenuClose(){const el=$('#frmenu');if(el)el.remove()}
 function frSelUI(){const b=$('#selbar');if(!b)return;if(!FR.sel){b.innerHTML='';b.className='';frFit();return}const n=FR.sel.size;

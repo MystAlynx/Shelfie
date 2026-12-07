@@ -430,7 +430,7 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 .frm{display:flex;flex-direction:column;align-items:flex-start;margin:2px 0}
 .frm.me{align-items:flex-end}
 .frbub{max-width:84%;background:var(--bg);border:1px solid var(--line);border-radius:6px 18px 18px 18px;padding:8px 12px;cursor:pointer;-webkit-user-select:none;user-select:none;overflow-wrap:anywhere}
-.frm.me .frbub{background:color-mix(in srgb,var(--btn) 16%,var(--card));border-color:color-mix(in srgb,var(--btn) 30%,var(--line));border-radius:18px 6px 18px 18px}
+.frm.me .frbub{background:color-mix(in srgb,var(--btn) 34%,var(--card));border-color:color-mix(in srgb,var(--btn) 50%,var(--line));border-radius:18px 6px 18px 18px}
 .frm.plain .frbub{background:none;border:0;padding:0}
 .frtx{white-space:normal;line-height:1.4}
 .frtx.big{font-size:44px;line-height:1.1}
@@ -576,6 +576,8 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 .frchk.on{background:var(--btn);border-color:var(--btn)}
 .frflash .frbub{animation:frfl 1.6s}
 @keyframes frfl{0%,60%{box-shadow:0 0 0 3px var(--acc)}}
+
+.frkb .frhint{display:none}
 .tabs{height:calc(100vh - env(safe-area-inset-top));height:calc(100dvh - env(safe-area-inset-top));padding:58px 0 calc(env(safe-area-inset-bottom) + 10px);gap:4px}.tab{min-height:0;max-height:98px;overflow:hidden}@media(max-height:700px){.tabs{padding-top:48px;gap:3px}.tab{font-size:12px}}
 .avabtn{position:relative;border:0;background:none;padding:0;border-radius:50%;flex:none}.avabtn::after{content:"✎";position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--btn);color:var(--btnink);font-size:11px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--card)}
 .btn.danger{color:#c0392b;border-color:color-mix(in srgb,#c0392b 45%,transparent)}
@@ -584,8 +586,8 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 <body>
 <div class="book" id="book"><main class="page" id="app"><p class="mut">Открываю дневник…</p></main><nav class="tabs" id="nav"></nav></div><button class="tglob" id="tglob" hidden></button>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
-<script src="fb.js?v=20261207102044"></script>
-<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.3 · 07.12 10:20";</script>
+<script src="fb.js?v=20261207103427"></script>
+<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.3 · 07.12 10:34";</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -2406,10 +2408,15 @@ function frDrawMsgs(force){const el=$('#frmsgs'),c=FR.cur;if(!el||!c)return;cons
  el.querySelectorAll('[data-frauto]').forEach(x=>frLoadInto(c,x));
  {const pb=$('#frpinbox');if(pb){const h=frPinHTML(frClub(c));if(pb.innerHTML!==h)pb.innerHTML=h}}frFit();if(near)el.scrollTop=el.scrollHeight}
 // высота чата: ровно до низа экрана, поле ввода целиком видно (с учётом полоски iPhone)
-function frFit(){const el=$('#frmsgs'),cp=$('.frcomp');if(!el||!cp)return;const vh=window.visualViewport?visualViewport.height:innerHeight;
+function frFit(){const el=$('#frmsgs'),cp=$('.frcomp');if(!el||!cp)return;const V=window.visualViewport,vh=V?V.height:innerHeight;
+ const kb=!!V&&innerHeight-vh>120&&document.activeElement&&document.activeElement.id==='frtx';document.body.classList.toggle('frkb',kb);
+ if(kb){el.style.height=Math.max(120,Math.round(vh-cp.offsetHeight-12))+'px';const top=el.getBoundingClientRect().top+scrollY;const want=Math.max(0,Math.round(top-6));if(Math.abs((V.pageTop||scrollY)-want)>2)scrollTo(0,want);return}
  const top=el.getBoundingClientRect().top+scrollY;el.style.height=Math.max(220,Math.round(vh-top-cp.offsetHeight-14))+'px'}
+function frKbFit(){const el=$('#frmsgs');if(!el)return;const near=el.scrollHeight-el.scrollTop-el.clientHeight<160;frFit();if(near)el.scrollTop=el.scrollHeight}
+document.addEventListener('focusin',e=>{if(e.target&&e.target.id==='frtx'){setTimeout(frKbFit,80);setTimeout(frKbFit,350);setTimeout(frKbFit,700)}});
+document.addEventListener('focusout',e=>{if(e.target&&e.target.id==='frtx')setTimeout(()=>{if(document.activeElement&&document.activeElement.id==='frtx')return;document.body.classList.remove('frkb');frKbFit()},120)});
 addEventListener('resize',()=>{const el=$('#frmsgs');const near=el&&el.scrollHeight-el.scrollTop-el.clientHeight<120;frFit();if(near&&el)el.scrollTop=el.scrollHeight});
-if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if($('#frmsgs'))frFit()});
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if($('#frmsgs'))frKbFit()});
 // свайп влево по сообщению = ответить
 (()=>{let S0=null;
  document.addEventListener('touchstart',e=>{const b=e.target.closest&&e.target.closest('#frmsgs .frbub');if(!b||e.touches.length>1){S0=null;return}S0={b,m:b.closest('.frm'),x:e.touches[0].clientX,y:e.touches[0].clientY,dx:0,on:false}},{passive:true});

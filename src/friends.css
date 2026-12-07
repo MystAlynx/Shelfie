@@ -37,7 +37,7 @@
 .frm{display:flex;flex-direction:column;align-items:flex-start;margin:2px 0}
 .frm.me{align-items:flex-end}
 .frbub{max-width:84%;background:var(--bg);border:1px solid var(--line);border-radius:6px 18px 18px 18px;padding:8px 12px;cursor:pointer;-webkit-user-select:none;user-select:none;overflow-wrap:anywhere}
-.frm.me .frbub{background:color-mix(in srgb,var(--btn) 16%,var(--card));border-color:color-mix(in srgb,var(--btn) 30%,var(--line));border-radius:18px 6px 18px 18px}
+.frm.me .frbub{background:color-mix(in srgb,var(--btn) 34%,var(--card));border-color:color-mix(in srgb,var(--btn) 50%,var(--line));border-radius:18px 6px 18px 18px}
 .frm.plain .frbub{background:none;border:0;padding:0}
 .frtx{white-space:normal;line-height:1.4}
 .frtx.big{font-size:44px;line-height:1.1}
@@ -183,3 +183,5 @@
 .frchk.on{background:var(--btn);border-color:var(--btn)}
 .frflash .frbub{animation:frfl 1.6s}
 @keyframes frfl{0%,60%{box-shadow:0 0 0 3px var(--acc)}}
+
+.frkb .frhint{display:none}

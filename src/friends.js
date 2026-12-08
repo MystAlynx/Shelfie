@@ -531,6 +531,9 @@ window.__shelfie=()=>({S,save,render,today,ymd,myGoals,goalProg,FR}); // для 
 const FR_QUICK=['❤️','😂','🔥','👍','😮','😢','🙈'];
 const FR_RALL=(()=>{const rank=e=>{const c=e.codePointAt(0);if(c>=0x1F600&&c<=0x1F64F)return 0;if((c>=0x1F910&&c<=0x1F92F)||(c>=0x1F970&&c<=0x1F97F)||(c>=0x1F9D0&&c<=0x1F9DF))return 1;if(c===0x2764||(c>=0x1F493&&c<=0x1F49F)||c===0x1F525||c===0x2728||c===0x1F389)return 2;if((c>=0x1F440&&c<=0x1F450)||c===0x1F64C||c===0x1F64F||c===0x270C||c===0x1F91D)return 3;if(c>=0x1F300&&c<=0x1F5FF)return 4;if(c>=0x1F680)return 5;return 9};
  return FR_EMOJI.filter(e=>{const c=e.codePointAt(0);return !(c>=0x1F1E6&&c<=0x1F1FF)&&![0x23F8,0x23F9,0x2B1C,0x26AA,0x3030,0x2754].includes(c)}).map((e,i)=>[rank(e),i,e]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(x=>x[2])})();
+document.addEventListener('click',e=>{const mn=document.getElementById('frmenu');if(!mn||!mn.contains(e.target))return;if(FR.menuT&&Date.now()-FR.menuT<550)return;
+ if(e.target.closest('button,a,input,textarea,.frmreact,.frmall,.frmlist,.frmprev'))return;frMenuClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('frmenu'))frMenuClose()});
 function frMenu(m){const c=FR.cur;frMenuClose();const mine=m.u===FR.uid,txt=m.tx||(m.q&&m.q.x)||'',C=frClub(c),my=(m.r||{})[FR.uid],d=new Date(m.t);
  const when=pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+String(d.getFullYear()).slice(2)+' в '+pad(d.getHours())+':'+pad(d.getMinutes());
  const it=(a,ic,t,x='')=>`<button data-fr="${a}" data-id="${m.id}" ${x}><i>${ic}</i><span>${t}</span></button>`;

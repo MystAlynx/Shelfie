@@ -216,3 +216,8 @@
 .frmini .frwho{max-height:0;opacity:0;padding:0;margin:0;overflow:hidden;pointer-events:none}
 .frmini .frhead h1{font-size:22px!important}
 .frmini .frhead .frback{padding:2px 10px}
+.frmlist .frmsgrline{padding:8px 18px;gap:12px}
+.frmlist .frmsgrline>span{flex:1;white-space:nowrap;font-size:16px;font-weight:600;color:var(--ink)}
+.frmlist .frmsgrline i{font-style:normal;width:22px;text-align:center;font-size:17px}
+.frmlist .frmsgrline .frmsgr{width:auto;flex:none;padding:2px;gap:0}
+.frmlist .frmsgrline .frmsgr svg{width:32px;height:32px}

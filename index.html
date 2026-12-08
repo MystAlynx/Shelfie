@@ -609,6 +609,11 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 .frmini .frwho{max-height:0;opacity:0;padding:0;margin:0;overflow:hidden;pointer-events:none}
 .frmini .frhead h1{font-size:22px!important}
 .frmini .frhead .frback{padding:2px 10px}
+.frmlist .frmsgrline{padding:8px 18px;gap:12px}
+.frmlist .frmsgrline>span{flex:1;white-space:nowrap;font-size:16px;font-weight:600;color:var(--ink)}
+.frmlist .frmsgrline i{font-style:normal;width:22px;text-align:center;font-size:17px}
+.frmlist .frmsgrline .frmsgr{width:auto;flex:none;padding:2px;gap:0}
+.frmlist .frmsgrline .frmsgr svg{width:32px;height:32px}
 .tabs{height:calc(100vh - env(safe-area-inset-top));height:calc(100dvh - env(safe-area-inset-top));padding:58px 0 calc(env(safe-area-inset-bottom) + 10px);gap:4px}.tab{min-height:0;max-height:98px;overflow:hidden}@media(max-height:700px){.tabs{padding-top:48px;gap:3px}.tab{font-size:12px}}
 .avabtn{position:relative;border:0;background:none;padding:0;border-radius:50%;flex:none}.avabtn::after{content:"✎";position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--btn);color:var(--btnink);font-size:11px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--card)}
 .btn.danger{color:#c0392b;border-color:color-mix(in srgb,#c0392b 45%,transparent)}
@@ -617,8 +622,8 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 <body>
 <div class="book" id="book"><main class="page" id="app"><p class="mut">Открываю дневник…</p></main><nav class="tabs" id="nav"></nav></div><button class="tglob" id="tglob" hidden></button>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
-<script src="fb.js?v=20261208003649"></script>
-<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.3 · 08.12 00:36";</script>
+<script src="fb.js?v=20261208214631"></script>
+<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.3 · 08.12 21:46";</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -2816,6 +2821,9 @@ window.__shelfie=()=>({S,save,render,today,ymd,myGoals,goalProg,FR}); // для 
 const FR_QUICK=['❤️','😂','🔥','👍','😮','😢','🙈'];
 const FR_RALL=(()=>{const rank=e=>{const c=e.codePointAt(0);if(c>=0x1F600&&c<=0x1F64F)return 0;if((c>=0x1F910&&c<=0x1F92F)||(c>=0x1F970&&c<=0x1F97F)||(c>=0x1F9D0&&c<=0x1F9DF))return 1;if(c===0x2764||(c>=0x1F493&&c<=0x1F49F)||c===0x1F525||c===0x2728||c===0x1F389)return 2;if((c>=0x1F440&&c<=0x1F450)||c===0x1F64C||c===0x1F64F||c===0x270C||c===0x1F91D)return 3;if(c>=0x1F300&&c<=0x1F5FF)return 4;if(c>=0x1F680)return 5;return 9};
  return FR_EMOJI.filter(e=>{const c=e.codePointAt(0);return !(c>=0x1F1E6&&c<=0x1F1FF)&&![0x23F8,0x23F9,0x2B1C,0x26AA,0x3030,0x2754].includes(c)}).map((e,i)=>[rank(e),i,e]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(x=>x[2])})();
+document.addEventListener('click',e=>{const mn=document.getElementById('frmenu');if(!mn||!mn.contains(e.target))return;if(FR.menuT&&Date.now()-FR.menuT<550)return;
+ if(e.target.closest('button,a,input,textarea,.frmreact,.frmall,.frmlist,.frmprev'))return;frMenuClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('frmenu'))frMenuClose()});
 function frMenu(m){const c=FR.cur;frMenuClose();const mine=m.u===FR.uid,txt=m.tx||(m.q&&m.q.x)||'',C=frClub(c),my=(m.r||{})[FR.uid],d=new Date(m.t);
  const when=pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+String(d.getFullYear()).slice(2)+' в '+pad(d.getHours())+':'+pad(d.getMinutes());
  const it=(a,ic,t,x='')=>`<button data-fr="${a}" data-id="${m.id}" ${x}><i>${ic}</i><span>${t}</span></button>`;

@@ -129,25 +129,26 @@ function frNotifCard(){const N=window.Notification,st=N?N.permission:'none',sa=m
  ${st==='granted'?'<p>✓ Уведомления телефона включены: придут, пока Shelfie открыт или недавно свёрнут.</p>':st==='denied'?'<p class="mut">Уведомления запрещены в настройках телефона.</p>':N?`<button class="btn ghost small" data-fr="notif">Включить уведомления телефона</button>`:`<p class="mut">${sa?'Этот телефон не даёт уведомления приложению.':'На iPhone уведомления работают, только если Shelfie добавлен на главный экран.'}</p>`}
  <p class="mut" style="font-size:13px">Когда приложение полностью закрыто, оно само не разбудит телефон: для этого нужен платный сервер. Поэтому после цели или «позвать почитать» можно одним нажатием отправить напоминание в WhatsApp или Telegram.</p></details>`}
 
-function vClub(c){const C=frClub(c),v=FR.view,own=C.owner===FR.uid;
+function vClub(c){const C=frClub(c),v=FR.view,own=C.owner===FR.uid;if(v!=='chat')document.body.classList.remove('frmini');
  const tabs=[['chat','💬 Чат'],['books','📚 Книги'],['goals','🎯 Цели'],['stats','📈 Прогресс'],['club','⚙️ Клуб']];
  return `<div class="head frhead"><button class="frback" data-fr="back" aria-label="Все клубы">‹ клубы</button><h1>${esc(C.emo||'📚')} ${esc(C.name||'клуб')}</h1></div>
- <div class="frwho">${(C.members||[]).map(u=>{const P=(FR.prog[c]||{})[u]||{},cu=P.cur;return `<button class="frmem" data-fr="member" data-u="${u}">${frAva(c,u)}<span><b>${esc(frName(c,u))}</b><small>${cu?(cu.au?'🎧 ':'')+'стр. '+cu.pg+(cu.tot?' из '+cu.tot:''):'—'}${P.st?' · '+P.st+'🔥':''}${u!==FR.uid&&frNagInfo(c,u).dd>=3?' · 💤':''}</small></span></button>`}).join('')}</div>
- <div class="sub">${tabs.map(([k,t])=>`<button class="${v===k?'on':''}" data-fr="view" data-v="${k}">${t}${k==='chat'&&frUnread(c)&&v!=='chat'?` <i class="frbadge">${frUnread(c)}</i>`:''}</button>`).join('')}</div>`
+ <div class="frwho" id="frwho">${(C.members||[]).map(u=>{const P=(FR.prog[c]||{})[u]||{},cu=P.cur,zz=u!==FR.uid&&frNagInfo(c,u).dd>=3;return `<button class="frmem" data-fr="member" data-u="${u}" title="${esc(frName(c,u))}">${frAva(c,u)}${zz?'<i class="frzz">💤</i>':P.st?`<i class="frst">${P.st}🔥</i>`:''}<b>${esc(frName(c,u))}</b><small>${cu?(cu.au?'🎧 ':'')+(cu.au?Math.round(cu.p)+'%':'стр. '+cu.pg):'—'}</small></button>`}).join('')}</div>
+ <div class="sub frsub">${tabs.map(([k,t])=>`<button class="${v===k?'on':''}" data-fr="view" data-v="${k}">${t}${k==='chat'&&frUnread(c)&&v!=='chat'?` <i class="frbadge">${frUnread(c)}</i>`:''}</button>`).join('')}</div>`
  +(v==='books'?frBooksV(c):v==='goals'?frGoalsV(c):v==='stats'?frStatsV(c):v==='club'?frClubV(c,own):frChatV(c));
 }
 
 // ---------- чат ----------
+function frHintOnce(){if(FR.hintOk)return true;try{if(localStorage.getItem('fr_hint1'))return false;localStorage.setItem('fr_hint1','1')}catch(e){}FR.hintOk=true;return true}
 function frChatV(c){const C=frClub(c);if(FR.tag[c]===undefined){const cb=C.cur&&frCB(c,C.cur);FR.tag[c]=cb&&frMyBook(c,cb)?cb.k:''}
  const B=(C.books||[]).filter(cb=>frMyBook(c,cb));
  setTimeout(()=>{frDrawMsgs(true);frSeen(c)},0);
- return `<div class="frchat"><div class="frpush"><span>📣 Позвать друзей в чат:</span>${frMsgrBtns('push')}</div><div id="frpinbox">${frPinHTML(C)}</div><div id="selbar"></div><div id="frmsgs" class="frmsgs"></div>
+ return `<div class="frchat"><div id="frpinbox">${frPinHTML(C)}</div><div id="selbar"></div><div id="frmsgs" class="frmsgs"></div>
  <div class="frcomp">${FR.reply&&FR.reply.c===c?`<div class="frreply">↩︎ ${esc(FR.reply.n)}: ${esc(FR.reply.tx)}<button data-fr="noreply" aria-label="Не отвечать">×</button></div>`:''}
  ${B.length?`<div class="frtags"><span class="mut">Про книгу:</span><button class="chip ${!FR.tag[c]?'on':''}" data-fr="tag" data-k="">без книги</button>${B.map(cb=>{const b=frMyBook(c,cb);return `<button class="chip ${FR.tag[c]===cb.k?'on':''}" data-fr="tag" data-k="${cb.k}">📖 ${esc(cb.t.slice(0,22))}${b?' · стр. '+b.page:''}</button>`}).join('')}</div>`:''}
  <div id="frrec" class="frrec" hidden></div>
  <div class="frbar" id="frbar"><button data-fr="attach" aria-label="Прикрепить">＋</button><button data-fr="panel" data-p="emo" aria-label="Смайлики">😊</button><textarea id="frtx" rows="1" placeholder="Сообщение" maxlength="4000"></textarea><button data-fr="mic" id="frmic" aria-label="Голосовое">🎤</button><button data-fr="send" class="frsend" aria-label="Отправить">➤</button></div>
  <div id="frpanel" class="frpanel" ${FR.panel?'':'hidden'}>${FR.panel?frPanelHTML(c):''}</div>
- ${FR.tag[c]?`<p class="frhint">🙈 Сообщения про книгу помечаются твоей страницей. Кто ещё не дошёл — увидит их размытыми.</p>`:''}</div></div>`}
+ ${FR.tag[c]&&frHintOnce()?`<p class="frhint">🙈 Сообщения про книгу помечаются твоей страницей. Кто ещё не дошёл — увидит их размытыми.</p>`:''}</div></div>`}
 function frDrawMsgs(force){const el=$('#frmsgs'),c=FR.cur;if(!el||!c)return;const near=force||el.scrollHeight-el.scrollTop-el.clientHeight<120;
  const L=FR.msgs[c]||[];let h='',prev=null;
  if(!L.length)h=`<div class="frempty">Здесь пока тихо. Напишите первое сообщение, отправьте стикер или голосовое 🎤</div>`;
@@ -164,6 +165,10 @@ function frFit(){const el=$('#frmsgs'),cp=$('.frcomp'),ch=$('.frchat');if(!el||!
 function frKbFit(){const el=$('#frmsgs');if(!el)return;const near=el.scrollHeight-el.scrollTop-el.clientHeight<160;frFit();if(near)el.scrollTop=el.scrollHeight}
 document.addEventListener('focusin',e=>{if(e.target&&e.target.id==='frtx'){const el=$('#frmsgs');const near=el&&el.scrollHeight-el.scrollTop-el.clientHeight<160;frFit();if(near)el.scrollTop=el.scrollHeight;[60,250,500,800].forEach(t=>setTimeout(frKbFit,t))}});
 document.addEventListener('focusout',e=>{if(e.target&&e.target.id==='frtx')setTimeout(()=>{if(frKbOn())return;const el=$('#frmsgs');const near=el&&el.scrollHeight-el.scrollTop-el.clientHeight<160;document.body.classList.remove('frkb');frFit();if(near&&el)el.scrollTop=el.scrollHeight},150)});
+document.addEventListener('scroll',e=>{const el=e.target;if(!el||el.id!=='frmsgs')return;const st=el.scrollTop,last=FR.lastST||0;FR.lastST=st;const app=document.body;
+ const bottom=el.scrollHeight-st-el.clientHeight<40;let col=app.classList.contains('frmini');
+ if(st<last-6&&!bottom)col=true;else if(bottom)col=false;
+ if(col!==app.classList.contains('frmini')){app.classList.toggle('frmini',col);const keep=el.scrollHeight-el.scrollTop;frFit();el.scrollTop=el.scrollHeight-keep;setTimeout(()=>{const k=el.scrollHeight-el.scrollTop;frFit();el.scrollTop=el.scrollHeight-k},260)}},true);
 if(window.visualViewport)visualViewport.addEventListener('scroll',()=>{if(document.body.classList.contains('frkb'))frFit()});
 // смахнуть клавиатуру: протянуть ленту сообщений вниз
 {let y0=null;document.addEventListener('touchstart',e=>{y0=document.body.classList.contains('frkb')&&e.target.closest&&e.target.closest('.frchat')&&!e.target.closest('textarea')?e.touches[0].clientY:null},{passive:true});
@@ -338,7 +343,7 @@ function frStatsV(c){const C=frClub(c),M=C.members||[],n=FR.chP,met=FR.chM,days=
 // ---------- настройки клуба ----------
 function frClubV(c,own){const C=frClub(c);
  return `<div class="card"><h3>Участники</h3>${(C.members||[]).map(u=>`<div class="row" style="margin:8px 0">${frAva(c,u)}<b class="grow">${esc(frName(c,u))}${u===C.owner?' <small class="mut">создатель</small>':''}</b>${own&&u!==FR.uid?`<button class="linkbtn" data-fr="kick" data-u="${u}">убрать</button>`:''}</div>`).join('')}
- <button class="btn full" data-fr="invite">📤 Пригласить друга</button></div>
+ <button class="btn full" data-fr="invite">📤 Пригласить друга</button><div class="frpush" style="margin-top:10px"><span>📣 Позвать друзей в чат:</span>${frMsgrBtns('push')}</div></div>
  <div class="card"><h3>Название</h3><input id="frcn" maxlength="40" value="${esc(C.name||'')}"><div class="chips" style="margin-top:8px">${FR_EMO.map(e=>`<button class="chip ${C.emo===e?'on':''}" data-fr="cemo" data-e="${e}">${e}</button>`).join('')}</div><button class="btn ghost full" data-fr="cname">Сохранить</button></div>
  ${frNotifCard()}
  <button class="btn ghost full" data-fr="${own?'delclub':'leave'}" style="margin-bottom:20px">${own?'Удалить клуб':'Выйти из клуба'}</button>`}

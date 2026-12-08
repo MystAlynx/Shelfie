@@ -202,3 +202,17 @@
 .frmsgrrow .frmsgr svg{width:44px;height:44px}
 .frmsgrline{display:flex;align-items:center;gap:10px;padding:8px 14px}
 .frmsgrline .frmsgr svg{width:28px;height:28px}
+.frwho{gap:4px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-top:2px}
+.frwho::-webkit-scrollbar{display:none}
+.frwho .frmem{flex-direction:column;gap:1px;border:0;background:none;border-radius:12px;padding:2px 4px;width:62px;align-items:center;text-align:center;position:relative;scroll-snap-align:start}
+.frwho .frmem .frava{width:42px;height:42px;font-size:22px}
+.frwho .frmem b{font-size:12px;max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frwho .frmem small{font-size:10.5px;white-space:nowrap}
+.frwho .frmem i{position:absolute;top:0;right:2px;font-style:normal;font-size:10px;background:var(--card);border-radius:8px;padding:0 3px;box-shadow:0 0 0 1px var(--line)}
+.frsub{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:6px 0 8px;gap:5px}
+.frsub::-webkit-scrollbar{display:none}
+.frsub button{flex:none;min-height:32px;padding:4px 11px;font-size:14px}
+.frwho{max-height:110px;transition:max-height .2s,opacity .2s}
+.frmini .frwho{max-height:0;opacity:0;padding:0;margin:0;overflow:hidden;pointer-events:none}
+.frmini .frhead h1{font-size:22px!important}
+.frmini .frhead .frback{padding:2px 10px}

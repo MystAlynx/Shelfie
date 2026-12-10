@@ -614,6 +614,20 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 .frmlist .frmsgrline i{font-style:normal;width:22px;text-align:center;font-size:17px}
 .frmlist .frmsgrline .frmsgr{width:auto;flex:none;padding:2px;gap:0}
 .frmlist .frmsgrline .frmsgr svg{width:32px;height:32px}
+/* чаты клуба: общий + по книгам; переключатель спойлеров */
+.frchs{display:flex;gap:6px;overflow-x:auto;align-items:center;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.frchs::-webkit-scrollbar{display:none}
+.frchs .chip{flex:none;min-height:34px;font-size:13.5px;white-space:nowrap;position:relative}
+.frchs .chip .frbadge{position:static;margin-left:4px;vertical-align:1px}
+.frchrow{display:flex;align-items:center;gap:6px;min-width:0}
+.frchrow .frchs{flex:1;min-width:0}
+.frspt{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;min-height:38px;height:auto;border-radius:14px;padding:3px 10px;font-size:12.5px;border-style:dashed;white-space:nowrap}
+.frspt small{font-size:10px;opacity:.7}
+.frspt.on{border-style:solid}
+.frkb .frchrow{display:none}
+.frnob{display:flex;gap:8px;align-items:center;font-size:13px;line-height:1.3}
+.frnob .mut{flex:1}
+.frnob .chip{flex:none;min-height:32px;font-size:13px}
 .tabs{height:calc(100vh - env(safe-area-inset-top));height:calc(100dvh - env(safe-area-inset-top));padding:58px 0 calc(env(safe-area-inset-bottom) + 10px);gap:4px}.tab{min-height:0;max-height:98px;overflow:hidden}@media(max-height:700px){.tabs{padding-top:48px;gap:3px}.tab{font-size:12px}}
 .avabtn{position:relative;border:0;background:none;padding:0;border-radius:50%;flex:none}.avabtn::after{content:"✎";position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--btn);color:var(--btnink);font-size:11px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--card)}
 .btn.danger{color:#c0392b;border-color:color-mix(in srgb,#c0392b 45%,transparent)}
@@ -622,8 +636,8 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 <body>
 <div class="book" id="book"><main class="page" id="app"><p class="mut">Открываю дневник…</p></main><nav class="tabs" id="nav"></nav></div><button class="tglob" id="tglob" hidden></button>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
-<script src="fb.js?v=20261208214631"></script>
-<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.3 · 08.12 21:46";</script>
+<script src="fb.js?v=20261210181446"></script>
+<script>window.FBCONF={"apiKey":"AIzaSyB45zWVC1eSMOyz3QN_jhqyxo9cu2R-Sw0","authDomain":"shelfie-5086f.firebaseapp.com","projectId":"shelfie-5086f","storageBucket":"shelfie-5086f.firebasestorage.app","messagingSenderId":"114951586448","appId":"1:114951586448:web:2b81e00575c11f7d118e15"};window.SHELFIE_VER="6.3 · 10.12 18:14";</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -2292,7 +2306,7 @@ const EMO={"2️⃣": "32-fe0f-20e3", "2⃣": "32-fe0f-20e3", "3️⃣": "33-fe0
 // Данные клуба — в Firestore: clubs/{c} (название, участники, книги, цели), clubs/{c}/msgs (чат),
 // clubs/{c}/prog/{uid} (прогресс участника, собирается из его личных книг и записей), clubs/{c}/blobs (фото, голос, файлы кусками),
 // clubs/{c}/stk (свои стикеры), invites/{код} (приглашение). Книги клуба = обычные личные книги (без дублей).
-const FR={bb:{},uid:null,clubs:{},msgs:{},prog:{},stk:{},un:{},cur:null,view:'chat',tag:{},reply:null,open:{},rec:null,blob:{},loading:{},lastPub:{},first:{},chP:7,chM:'m',panel:'',pendingJoin:null,err:null,boot:Date.now()};
+const FR={bb:{},uid:null,clubs:{},msgs:{},prog:{},stk:{},un:{},cur:null,view:'chat',tag:{},ch:{},reply:null,open:{},rec:null,blob:{},loading:{},lastPub:{},first:{},chP:7,chM:'m',panel:'',pendingJoin:null,err:null,boot:Date.now()};
 let FRSEEN={};
 const FR_LIMIT=5*1024*1024,FR_CHUNK=900000;
 const FR_COL=['#e07a5f','#3d8b7d','#8e6bbf','#d4a017','#4a7fc1','#c2577a','#6a994e','#b5651d'];
@@ -2318,12 +2332,19 @@ const frCB=(c,k)=>((frClub(c)||{}).books||[]).find(x=>x.k===k);
 const frPctF=b=>b?(b.status==='done'?100:b.pages?Math.min(100,Math.round(b.page/b.pages*1000)/10):0):0;
 const frMyPct=(c,k)=>frPctF(frMyBook(c,frCB(c,k)));
 const frMi=()=>{const p=me(),ph=p.photo&&p.photo.length<60000?p.photo:'';return {n:p.name,a:ph?'':(p.ava||'🙂'),ph,pid:p.id,j:Date.now()}};
-const frUnread=c=>(FR.msgs[c]||[]).filter(m=>m.u!==FR.uid&&m.t>(FRSEEN[c]||0)&&m.ty!=='sys').length;
+// чаты клуба: '' — общий, ключ книги — чат по этой книге (поле ch в сообщении; старые сообщения без ch — в общем)
+const frChOf=(c,m)=>m&&m.ch&&frCB(c,m.ch)?m.ch:'';
+const frCh=c=>{const k=FR.ch[c]||'';return k&&frCB(c,k)?k:''};
+const frSeenT=(c,k)=>k?(FRSEEN[c+'/'+k]||0):(FRSEEN[c]||0);
+const frUnreadCh=(c,k)=>(FR.msgs[c]||[]).filter(m=>m.u!==FR.uid&&m.ty!=='sys'&&frChOf(c,m)===k&&m.t>frSeenT(c,k)).length;
+const frUnread=c=>(FR.msgs[c]||[]).filter(m=>m.u!==FR.uid&&m.ty!=='sys'&&m.t>frSeenT(c,frChOf(c,m))).length;
+// личная настройка «показывать спойлеры сразу» (хранится в данных аккаунта, одна на все клубы)
+const frSpAll=()=>!!(S&&S.frsp);
 const frUnreadAll=()=>Object.keys(FR.clubs).reduce((s,c)=>s+frUnread(c),0);
 const frBadge=()=>{const n=FR.uid?frUnreadAll():0;return n?`<i class="frbadge">${n>99?'99+':n}</i>`:''};
-function frSeen(c){const L=FR.msgs[c]||[];const t=L.length?L[L.length-1].t:0;if(t>(FRSEEN[c]||0)){FRSEEN[c]=t;try{localStorage.setItem('fr_seen_'+FR.uid,JSON.stringify(FRSEEN))}catch(e){}frNav()}}
+function frSeen(c){const k=frCh(c),L=(FR.msgs[c]||[]).filter(m=>frChOf(c,m)===k);const t=L.length?L[L.length-1].t:0;if(t>frSeenT(c,k)){FRSEEN[k?c+'/'+k:c]=t;try{localStorage.setItem('fr_seen_'+FR.uid,JSON.stringify(FRSEEN))}catch(e){}frNav()}}
 function frNav(){const b=document.querySelector('#nav [data-go="friends"]');if(!b)return;const o=b.querySelector('.frbadge');if(o)o.remove();const n=frBadge();if(n)b.insertAdjacentHTML('beforeend',n)}
-function frToast(html,c){let t=$('#frtoast');if(t)t.remove();t=document.createElement('button');t.id='frtoast';t.className='frtoast';t.innerHTML=html;if(c)t.dataset.fr='openclub',t.dataset.c=c;document.body.appendChild(t);setTimeout(()=>{if(t.isConnected)t.remove()},6500)}
+function frToast(html,c,ch){let t=$('#frtoast');if(t)t.remove();t=document.createElement('button');t.id='frtoast';t.className='frtoast';t.innerHTML=html;if(c)t.dataset.fr='openclub',t.dataset.c=c;if(ch!==undefined)t.dataset.ch=ch;document.body.appendChild(t);setTimeout(()=>{if(t.isConnected)t.remove()},6500)}
 const frBusy=m=>frToast('<span>'+esc(m)+'</span>');
 
 // ---------- подключение к облаку ----------
@@ -2334,7 +2355,7 @@ function frStart(u){const F=frFS();if(!F)return;FR.uid=u;try{FRSEEN=JSON.parse(l
   Object.keys(FR.clubs).forEach(c=>{if(!ids.has(c)){delete FR.clubs[c];['m_','p_','s_'].forEach(k=>{if(FR.un[k+c]){FR.un[k+c]();delete FR.un[k+c]}});if(FR.cur===c)FR.cur=null}});
   frMirror();frRefresh();if(FR.pendingJoin)frJoinAsk()},e=>{FR.err=e&&e.code;console.log('clubs',e);frRefresh()})}
 function frSub(c){const F=frFS();FR.first[c]=true;
- FR.un['m_'+c]=F.onSnapshot(F.query(frCol('clubs',c,'msgs'),F.orderBy('t'),F.limitToLast(250)),s=>{
+ FR.un['m_'+c]=F.onSnapshot(F.query(frCol('clubs',c,'msgs'),F.orderBy('t'),F.limitToLast(600)),s=>{
   const first=FR.first[c];FR.first[c]=false;FR.msgs[c]=s.docs.map(d=>({id:d.id,...d.data()}));
   if(!first)s.docChanges().forEach(ch=>{if(ch.type==='added'&&!ch.doc.metadata.hasPendingWrites)frIncoming(c,{id:ch.doc.id,...ch.doc.data()})});
   frRefresh(c)},e=>console.log('msgs',e));
@@ -2343,11 +2364,11 @@ function frSub(c){const F=frFS();FR.first[c]=true;
 function frIncoming(c,m){if(m.u===FR.uid||m.ty==='sys'||Date.now()-m.t>36e5)return;const C=frClub(c);if(!C)return;
  const who=frMember(c,m.u).n||'Друг',forMe=m.to===FR.uid||m.to==='all'||(m.g&&(m.g.who===FR.uid||m.g.who==='all'));
  const txt=m.ty==='nudge'?`👋 ${who} зовёт ${m.to==='all'?'всех':'тебя'} почитать!`:m.ty==='goal'?`🎯 ${who}: новая цель${forMe?' для тебя':''} — ${m.g.title}`:m.ty==='voice'?`🎤 ${who}: голосовое`:m.ty==='img'?`📷 ${who}: фото`:m.ty==='stk'?`${who}: стикер`:m.ty==='file'?`📎 ${who}: ${m.bl&&m.bl.name||'файл'}`:m.ty==='poll'?`📊 ${who}: опрос`:m.ty==='quote'?`💬 ${who}: цитата`:`${who}: ${String(m.tx||'').slice(0,80)}`;
- const looking=tab==='friends'&&FR.cur===c&&FR.view==='chat'&&!document.hidden;
- if(document.hidden&&window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification((C.emo||'📚')+' '+(C.name||'Клуб'),{body:frSpoilerSafe(c,m,txt),tag:'club-'+c,icon:'icon-192.png',badge:'icon-64.png',data:{url:location.pathname+'#club='+c}})).catch(()=>{});
- else if(!looking&&!kid())frToast(`<b>${esc(C.emo||'📚')} ${esc(C.name||'')}</b><span>${esc(frSpoilerSafe(c,m,txt))}</span>`,c);
+ const ch=frChOf(c,m),chb=ch&&frCB(c,ch);const looking=tab==='friends'&&FR.cur===c&&FR.view==='chat'&&frCh(c)===ch&&!document.hidden;
+ if(document.hidden&&window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification((C.emo||'📚')+' '+(C.name||'Клуб'),{body:frSpoilerSafe(c,m,txt),tag:'club-'+c,icon:'icon-192.png',badge:'icon-64.png',data:{url:location.pathname+'#club='+c,ch}})).catch(()=>{});
+ else if(!looking&&!kid())frToast(`<b>${esc(C.emo||'📚')} ${esc(C.name||'')}${chb?' · 📖 '+esc(chb.t.slice(0,24)):''}</b><span>${esc(frSpoilerSafe(c,m,txt))}</span>`,c,ch);
  try{if(navigator.setAppBadge)navigator.setAppBadge(frUnreadAll()).catch(()=>{})}catch(e){}}
-const frSpoilerSafe=(c,m,txt)=>m.k&&m.at&&frMyPct(c,m.k)<m.at.p?`${frMember(c,m.u).n||'Друг'}: 🙈 сообщение со стр. ${m.at.pg||'?'} — откроется, когда дочитаешь`:txt;
+const frSpoilerSafe=(c,m,txt)=>!frSpAll()&&m.k&&m.at&&frMyPct(c,m.k)<m.at.p?`${frMember(c,m.u).n||'Друг'}: 🙈 сообщение со стр. ${m.at.pg||'?'} — откроется, когда дочитаешь`:txt;
 function frRefresh(c,progOnly){frNav();if(tab!=='friends'||!S||kid())return;const sh=$('#sheet');
  if(FR.cur&&FR.view==='chat'&&$('#frmsgs')){if(!c||c===FR.cur){frDrawMsgs();frSeen(FR.cur)}return}
  const a=document.activeElement;if((sh&&sh.classList.contains('open'))||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))return;
@@ -2358,7 +2379,7 @@ setInterval(()=>{if(FR.uid&&S&&!document.hidden)frPublish()},5000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&FR.uid&&S){frPublish();try{if(navigator.setAppBadge)navigator.setAppBadge(frUnreadAll()).catch(()=>{})}catch(e){}}});
 (()=>{const m=location.hash.match(/join=([A-Za-z0-9]{6,12})/);if(m){FR.pendingJoin=m[1].toUpperCase();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
  const k=location.hash.match(/club=([A-Za-z0-9]+)/);if(k){FR.openAfter=k[1];try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}})();
-if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.club&&FR.clubs[d.club]){FR.cur=d.club;FR.view='chat';tab='friends';closeSheet();render()}});
+if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.club&&FR.clubs[d.club]){FR.cur=d.club;if(d.ch!==undefined)FR.ch[d.club]=d.ch||'';FR.view='chat';tab='friends';closeSheet();render()}});
 
 // ---------- мой прогресс для клубов (из личных книг и записей) ----------
 function frPublish(){const F=frFS();if(!F)return;Object.keys(FR.clubs).forEach(c=>{try{
@@ -2373,7 +2394,7 @@ function frPublish(){const F=frFS();if(!F)return;Object.keys(FR.clubs).forEach(c
  const g={},keep=S.active;try{S.active=pid;(S.cgoals&&S.cgoals[pid]||[]).filter(x=>x.club===c).forEach(x=>{const r=goalProg(x);g[x.cg]=[Math.round(r.v*10)/10,x.n]})}finally{S.active=keep}
  const yr=new Date().getFullYear()+'',done=B.filter(b=>b.status==='done'&&String(b.finished||'').startsWith(yr)).length;
  const lr=L.reduce((m,l)=>l.date>m?l.date:m,'');
- const obj={n:p.name,a:p.photo?'':(p.ava||'🙂'),ph:p.photo&&p.photo.length<60000?p.photo:'',days,books,cur,st,g,yd:done,lr,seen:FRSEEN[c]||0};
+ const obj={n:p.name,a:p.photo?'':(p.ava||'🙂'),ph:p.photo&&p.photo.length<60000?p.photo:'',days,books,cur,st,g,yd:done,lr,seen:Math.max(0,...Object.entries(FRSEEN).filter(([x])=>x===c||x.startsWith(c+'/')).map(([,v])=>v||0))};
  const j=JSON.stringify(obj);if(FR.lastPub[c]===j)return;FR.lastPub[c]=j;obj.upd=Date.now();
  // события в чат: начал(а), половина, дочитал(а)
  const prev=((FR.prog[c]||{})[FR.uid]||{}).books||{};if(FR.prog[c]&&(FR.prog[c][FR.uid]||Object.keys(FR.prog[c]).length))Object.entries(books).forEach(([k,v])=>{const o=prev[k],cb=frCB(c,k);if(!cb)return;
@@ -2413,7 +2434,7 @@ function frClubCard(c){const C=frClub(c),n=frUnread(c),L=(FR.msgs[c]||[]).filter
  return `<button class="card frclub" data-fr="openclub" data-c="${c}"><span class="fremo">${esc(C.emo||'📚')}</span><span class="grow"><b>${esc(C.name||'Клуб')}</b>
  <span class="frmembers">${(C.members||[]).map(u=>frAva(c,u,'sm')).join('')}</span>
  ${cb?`<span class="mut">📖 читаем «${esc(cb.t)}»</span>`:''}${last?`<span class="mut frlast">${esc(frName(c,last.u))}: ${esc(frShort(c,last))}</span>`:''}</span>${n?`<i class="frbadge">${n}</i>`:''}</button>`}
-const frShort=(c,m)=>m.k&&m.at&&m.u!==FR.uid&&frMyPct(c,m.k)<m.at.p?'🙈 спойлер':({stk:'стикер',img:'📷 фото',voice:'🎤 голосовое',file:'📎 '+((m.bl||{}).name||'файл'),poll:'📊 '+((m.poll||{}).q||'опрос'),quote:'💬 «'+String((m.q||{}).x||'').slice(0,40)+'»',goal:'🎯 '+((m.g||{}).title||'цель'),nudge:'👋 зовёт почитать'})[m.ty]||String(m.tx||'').slice(0,60);
+const frShort=(c,m)=>!frSpAll()&&m.k&&m.at&&m.u!==FR.uid&&frMyPct(c,m.k)<m.at.p?'🙈 спойлер':({stk:'стикер',img:'📷 фото',voice:'🎤 голосовое',file:'📎 '+((m.bl||{}).name||'файл'),poll:'📊 '+((m.poll||{}).q||'опрос'),quote:'💬 «'+String((m.q||{}).x||'').slice(0,40)+'»',goal:'🎯 '+((m.g||{}).title||'цель'),nudge:'👋 зовёт почитать'})[m.ty]||String(m.tx||'').slice(0,60);
 function frNotifCard(){const N=window.Notification,st=N?N.permission:'none',sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
  return `<details class="card frnote"><summary>🔔 Уведомления</summary><p>Новые сообщения, цели и «зовёт почитать» видны значком на вкладке «Друзья» и всплывают внутри приложения.</p>
  ${st==='granted'?'<p>✓ Уведомления телефона включены: придут, пока Shelfie открыт или недавно свёрнут.</p>':st==='denied'?'<p class="mut">Уведомления запрещены в настройках телефона.</p>':N?`<button class="btn ghost small" data-fr="notif">Включить уведомления телефона</button>`:`<p class="mut">${sa?'Этот телефон не даёт уведомления приложению.':'На iPhone уведомления работают, только если Shelfie добавлен на главный экран.'}</p>`}
@@ -2429,22 +2450,26 @@ function vClub(c){const C=frClub(c),v=FR.view,own=C.owner===FR.uid;if(v!=='chat'
 
 // ---------- чат ----------
 function frHintOnce(){if(FR.hintOk)return true;try{if(localStorage.getItem('fr_hint1'))return false;localStorage.setItem('fr_hint1','1')}catch(e){}FR.hintOk=true;return true}
-function frChatV(c){const C=frClub(c);if(FR.tag[c]===undefined){const cb=C.cur&&frCB(c,C.cur);FR.tag[c]=cb&&frMyBook(c,cb)?cb.k:''}
- const B=(C.books||[]).filter(cb=>frMyBook(c,cb));
- setTimeout(()=>{frDrawMsgs(true);frSeen(c)},0);
- return `<div class="frchat"><div id="frpinbox">${frPinHTML(C)}</div><div id="selbar"></div><div id="frmsgs" class="frmsgs"></div>
+function frChsHTML(c){const C=frClub(c),k=frCh(c);
+ const chs=[['','💬 Общий'],...(C.books||[]).slice().sort((a,b)=>(b.k===C.cur)-(a.k===C.cur)).map(x=>[x.k,'📖 '+x.t])];
+ return chs.map(([x,t])=>{const n=x===k?0:frUnreadCh(c,x);return `<button class="chip ${x===k?'on':''}" data-fr="chat" data-k="${x}">${esc(t.length>26?t.slice(0,25)+'…':t)}${n?` <i class="frbadge">${n}</i>`:''}</button>`}).join('')}
+const frSptHTML=()=>`<button class="chip frspt ${frSpAll()?'on':''}" data-fr="spall" aria-label="Спойлеры"><span>${frSpAll()?'👀 видны':'🙈 скрыты'}</span><small>спойлеры</small></button>`;
+function frChatV(c){const C=frClub(c),k=frCh(c),cb=k&&frCB(c,k),my=cb&&frMyBook(c,cb);
+ setTimeout(()=>{frDrawMsgs(true);frSeen(c);const a=$('.frchs .on');if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest',inline:'center'})},0);
+ return `<div class="frchat"><div class="frchrow"><div class="frchs">${frChsHTML(c)}</div><span id="frspt">${frSptHTML()}</span></div>
+ <div id="frpinbox">${frPinHTML(C)}</div><div id="selbar"></div><div id="frmsgs" class="frmsgs"></div>
  <div class="frcomp">${FR.reply&&FR.reply.c===c?`<div class="frreply">↩︎ ${esc(FR.reply.n)}: ${esc(FR.reply.tx)}<button data-fr="noreply" aria-label="Не отвечать">×</button></div>`:''}
- ${B.length?`<div class="frtags"><span class="mut">Про книгу:</span><button class="chip ${!FR.tag[c]?'on':''}" data-fr="tag" data-k="">без книги</button>${B.map(cb=>{const b=frMyBook(c,cb);return `<button class="chip ${FR.tag[c]===cb.k?'on':''}" data-fr="tag" data-k="${cb.k}">📖 ${esc(cb.t.slice(0,22))}${b?' · стр. '+b.page:''}</button>`}).join('')}</div>`:''}
+ ${cb&&!my?`<div class="frnob"><span class="mut">Этой книги нет у тебя в «Читаю», поэтому твои сообщения уйдут без пометки страницы.</span><button class="chip" data-fr="join" data-k="${k}">＋ Читаю тоже</button></div>`:''}
  <div id="frrec" class="frrec" hidden></div>
- <div class="frbar" id="frbar"><button data-fr="attach" aria-label="Прикрепить">＋</button><button data-fr="panel" data-p="emo" aria-label="Смайлики">😊</button><textarea id="frtx" rows="1" placeholder="Сообщение" maxlength="4000"></textarea><button data-fr="mic" id="frmic" aria-label="Голосовое">🎤</button><button data-fr="send" class="frsend" aria-label="Отправить">➤</button></div>
+ <div class="frbar" id="frbar"><button data-fr="attach" aria-label="Прикрепить">＋</button><button data-fr="panel" data-p="emo" aria-label="Смайлики">😊</button><textarea id="frtx" rows="1" placeholder="${cb?'Про «'+esc(cb.t.slice(0,24))+'»…':'Сообщение'}" maxlength="4000"></textarea><button data-fr="mic" id="frmic" aria-label="Голосовое">🎤</button><button data-fr="send" class="frsend" aria-label="Отправить">➤</button></div>
  <div id="frpanel" class="frpanel" ${FR.panel?'':'hidden'}>${FR.panel?frPanelHTML(c):''}</div>
- ${FR.tag[c]&&frHintOnce()?`<p class="frhint">🙈 Сообщения про книгу помечаются твоей страницей. Кто ещё не дошёл — увидит их размытыми.</p>`:''}</div></div>`}
+ ${my&&frHintOnce()?`<p class="frhint">🙈 Сообщения в чате книги помечаются твоей страницей. Кто ещё не дошёл, увидит их размытыми.</p>`:''}</div></div>`}
 function frDrawMsgs(force){const el=$('#frmsgs'),c=FR.cur;if(!el||!c)return;const near=force||el.scrollHeight-el.scrollTop-el.clientHeight<120;
- const L=FR.msgs[c]||[];let h='',prev=null;
- if(!L.length)h=`<div class="frempty">Здесь пока тихо. Напишите первое сообщение, отправьте стикер или голосовое 🎤</div>`;
+ const k=frCh(c),cb=k&&frCB(c,k),L=(FR.msgs[c]||[]).filter(m=>frChOf(c,m)===k);let h='',prev=null;
+ if(!L.length)h=cb?`<div class="frempty">Здесь обсуждаем «${esc(cb.t)}» 📖<br>Пишите смело: если кто-то ещё не дочитал до вашей страницы, он увидит сообщение размытым.</div>`:`<div class="frempty">Здесь пока тихо. Напишите первое сообщение, отправьте стикер или голосовое 🎤</div>`;
  L.forEach(m=>{h+=frMsgHTML(c,m,prev);prev=m});el.innerHTML=h;
  el.querySelectorAll('[data-frauto]').forEach(x=>frLoadInto(c,x));
- {const pb=$('#frpinbox');if(pb){const h=frPinHTML(frClub(c));if(pb.innerHTML!==h)pb.innerHTML=h}}frFit();if(near)el.scrollTop=el.scrollHeight}
+ {const cs=$('.frchs');if(cs){const h=frChsHTML(c);if(cs.innerHTML!==h)cs.innerHTML=h}}{const pb=$('#frpinbox');if(pb){const h=frPinHTML(frClub(c));if(pb.innerHTML!==h)pb.innerHTML=h}}frFit();if(near)el.scrollTop=el.scrollHeight}
 // высота чата: ровно до низа экрана, поле ввода целиком видно (с учётом полоски iPhone)
 function frKbOn(){const a=document.activeElement;return !!a&&a.id==='frtx'&&!!$('#frmsgs')&&(matchMedia('(pointer:coarse)').matches||(window.visualViewport&&visualViewport.height<innerHeight-120))}
 function frFit(){const el=$('#frmsgs'),cp=$('.frcomp'),ch=$('.frchat');if(!el||!cp||!ch)return;const V=window.visualViewport,vh=V?V.height:innerHeight;
@@ -2491,7 +2516,7 @@ function frMsgHTML(c,m,prev){
  else if(m.ty==='nudge')body=`<div class="frnudge">👋 <b>${esc(mine?'Ты зовёшь':frName(c,m.u)+' зовёт')} ${m.to==='all'?'всех':m.to===FR.uid?'тебя':esc(frName(c,m.to))} почитать!</b>${m.tx?`<span>${esc(m.tx)}</span>`:''}</div>`;
  else body=`<div class="frtx ${/^\p{Extended_Pictographic}{1,3}$/u.test(String(m.tx||'').replace(/️/g,'').trim())?'big':''}">${frLink(m.tx)}</div>`;
  const cb=m.k&&frCB(c,m.k);const tag=cb?`<div class="frbook">📖 «${esc(cb.t)}»${m.at?' · стр. '+m.at.pg+(m.at.p!=null?' ('+Math.round(m.at.p)+'%)':''):''}</div>`:'';
- const sp=!mine&&m.k&&m.at&&!FR.open[m.id]&&frMyPct(c,m.k)<m.at.p;
+ const sp=!frSpAll()&&!mine&&m.k&&m.at&&!FR.open[m.id]&&frMyPct(c,m.k)<m.at.p;
  const re=m.re?`<div class="frre">↩︎ <b>${esc(m.re.n)}</b> ${esc(m.re.tx)}</div>`:'';
  const R=m.r||{},cnt={};Object.entries(R).forEach(([u,e])=>{(cnt[e]=cnt[e]||[]).push(u)});
  const rx=Object.keys(cnt).length?`<div class="frrx ${mine?'me':''}">${Object.entries(cnt).map(([e,us])=>`<button class="${us.includes(FR.uid)?'on':''}" data-fr="react" data-id="${m.id}" data-e="${e}" title="${esc(us.map(u=>frName(c,u)).join(', '))}">${e}${us.length>1?' '+us.length:''}</button>`).join('')}</div>`:'';
@@ -2509,7 +2534,7 @@ function frPanelHTML(c){const p=FR.panel,my=Object.entries(FR.stk[c]||{}).sort((
  :p==='stk'?`<div class="frstk-grid">${FR_STK.map(v=>`<button data-fr="stk" data-s="e:${v}"><img alt="" loading="lazy" src="emo/${v}.webp"></button>`).join('')}</div>`
  :`<div class="frstk-grid"><label class="frstkadd">＋<small>свой</small><input type="file" accept="image/*" data-frfile="stk" hidden></label>${my.map(([id,x])=>`<button data-fr="stk" data-s="c:${id}"><img alt="" src="${esc(x.d)}"></button>`).join('')}</div><p class="mut" style="font-size:13px">Свой стикер: любая картинка или фото. Он появится у всех в клубе. Удалить свой — нажать на стикер в чате.</p>`)}
 async function frSend(c,o){const F=frFS(),C=frClub(c);if(!F||!C)return;const m={u:FR.uid,t:Date.now(),ty:'text',...o};
- const k=o.k!==undefined?o.k:FR.tag[c];if(k&&!['nudge','goal','sys'].includes(m.ty)){const b=frMyBook(c,frCB(c,k));if(b){m.k=k;m.at={pg:b.page||0,p:frPctF(b)}}}else delete m.k;
+ const ch=o.ch!==undefined?o.ch:frCh(c);if(ch)m.ch=ch;else delete m.ch;const k=o.k!==undefined&&o.k!==''?o.k:ch;if(k&&!['nudge','goal','sys'].includes(m.ty)){const b=frMyBook(c,frCB(c,k));if(b){m.k=k;m.at={pg:b.page||0,p:frPctF(b)}}}else delete m.k;
  if(FR.reply&&FR.reply.c===c&&!o.noReply){m.re={id:FR.reply.id,n:FR.reply.n,tx:FR.reply.tx.slice(0,80)};FR.reply=null;const r=$('.frreply');if(r)r.remove()}delete m.noReply;
  try{await F.addDoc(frCol('clubs',c,'msgs'),m)}catch(e){frBusy('Не отправилось: '+(e.code||e.message||e))}}
 async function frUpload(c,blob,meta){const F=frFS(),id=frCode(14),u8=new Uint8Array(await blob.arrayBuffer()),n=Math.max(1,Math.ceil(u8.length/FR_CHUNK));
@@ -2608,7 +2633,7 @@ async function frSaveGoal(c){const C=frClub(c),D=FR.gd;const gt=$('#frgt'),gn=$(
  const met=FR_GM.find(x=>x[0]===D.m);const g={id:frCode(8),m:D.m,who:D.who,by:FR.uid,t:Date.now()};
  if(D.m==='cbook'){const cb=frCB(c,D.k);if(!cb)return;g.n=100;g.from=today();g.to=D.to;g.bk={t:cb.t,a:cb.a||'',lib:cb.lib||'',cat:cb.cat||''};g.title=D.title||`Дочитать «${cb.t}» до ${dm(D.to)}`}
  else{g.n=D.n;g.rep=D.rep;if(!D.rep){g.from=today();g.to=D.to}g.title=D.title||`${met[2]}: ${D.m==='minutes'?fmtMin(D.n):D.n+' '+met[3]} ${D.rep?{day:'в день',week:'в неделю',month:'в месяц',year:'в год'}[D.rep]:'до '+dm(D.to)}`}
- try{await frFS().updateDoc(frRef('clubs',c),{goals:frFS().arrayUnion(g)});await frSend(c,{ty:'goal',g,noReply:1,k:''})}catch(e){return frBusy('Не получилось: '+(e.code||e.message))}
+ try{await frFS().updateDoc(frRef('clubs',c),{goals:frFS().arrayUnion(g)});await frSend(c,{ty:'goal',g,noReply:1,k:'',ch:''})}catch(e){return frBusy('Не получилось: '+(e.code||e.message))}
  FR.gd=null;FR.view='goals';const to=g.who==='all'?'всем':g.who===FR.uid?'':frName(c,g.who);
  if(g.who!==FR.uid)frShareSheet(`Цель поставлена ✓`,`🎯 ${to==='всем'?'Новая цель в клубе':'Я поставила тебе цель'} «${C.name}» в Shelfie: ${g.title}. Открой Shelfie → Друзья 📚`);else{closeSheet();render()}}
 
@@ -2635,6 +2660,7 @@ function frClubV(c,own){const C=frClub(c);
  return `<div class="card"><h3>Участники</h3>${(C.members||[]).map(u=>`<div class="row" style="margin:8px 0">${frAva(c,u)}<b class="grow">${esc(frName(c,u))}${u===C.owner?' <small class="mut">создатель</small>':''}</b>${own&&u!==FR.uid?`<button class="linkbtn" data-fr="kick" data-u="${u}">убрать</button>`:''}</div>`).join('')}
  <button class="btn full" data-fr="invite">📤 Пригласить друга</button><div class="frpush" style="margin-top:10px"><span>📣 Позвать друзей в чат:</span>${frMsgrBtns('push')}</div></div>
  <div class="card"><h3>Название</h3><input id="frcn" maxlength="40" value="${esc(C.name||'')}"><div class="chips" style="margin-top:8px">${FR_EMO.map(e=>`<button class="chip ${C.emo===e?'on':''}" data-fr="cemo" data-e="${e}">${e}</button>`).join('')}</div><button class="btn ghost full" data-fr="cname">Сохранить</button></div>
+ <div class="card"><h3>🙈 Спойлеры</h3><label class="row" style="gap:10px;align-items:center"><input type="checkbox" data-fr="spall" ${frSpAll()?'checked':''} style="width:auto"><span>Показывать спойлеры сразу</span></label><p class="mut" style="font-size:13px;margin-bottom:0">Сообщения друзей со страниц, до которых вы ещё не дочитали, будут видны без размытия. Настройка ваша личная, действует во всех клубах. Остальным участникам ничего не меняется.</p></div>
  ${frNotifCard()}
  <button class="btn ghost full" data-fr="${own?'delclub':'leave'}" style="margin-bottom:20px">${own?'Удалить клуб':'Выйти из клуба'}</button>`}
 
@@ -2691,7 +2717,7 @@ window.addEventListener('click',e=>{const t=e.target.closest('[data-fr]');if(!t)
  if(e.target.closest('a'))return;e.stopPropagation();e.preventDefault();if(FR.noClick&&Date.now()-FR.noClick<450&&t.dataset.fr==='msg')return;if(FR.menuT&&Date.now()-FR.menuT<550)return;const d=t.dataset,c=d.c||FR.cur,a=d.fr,F=frFS();
  const C=c&&frClub(c);
  if(a==='login')return authScreen();
- if(a==='openclub'){FR.cur=d.c;FR.view=d.v||'chat';tab='friends';closeSheet();const x=$('#frtoast');if(x&&x.contains(t))x.remove();render();scrollTo(0,0);return}
+ if(a==='openclub'){FR.cur=d.c;if(d.ch!==undefined)FR.ch[d.c]=d.ch;FR.view=d.v||'chat';tab='friends';closeSheet();const x=$('#frtoast');if(x&&x.contains(t))x.remove();render();scrollTo(0,0);return}
  if(a==='back'){FR.cur=null;FR.panel='';return render()}
  if(a==='view'){FR.view=d.v;FR.panel='';render();scrollTo(0,0);return}
  if(a==='new')return frNewSheet();
@@ -2714,6 +2740,8 @@ window.addEventListener('click',e=>{const t=e.target.closest('[data-fr]');if(!t)
  // чат
  if(a==='send'){const tx=($('#frtx').value||'').trim();if(!tx)return;$('#frtx').value='';$('#frtx').style.height='';frSend(c,{tx});return}
  if(a==='tag'){FR.tag[c]=d.k;return render()}
+ if(a==='chat'){FR.ch[c]=d.k||'';FR.panel='';FR.sel=null;if(FR.reply&&FR.reply.c===c)FR.reply=null;return render()}
+ if(a==='spall'){S.frsp=frSpAll()?0:1;save();FR.open={};frBusy(S.frsp?'👀 Спойлеры видны сразу во всех клубах':'🙈 Спойлеры снова скрыты, пока не дочитаешь');if(FR.view==='chat'&&$('#frmsgs')){$('#frspt').innerHTML=frSptHTML();frDrawMsgs()}else render();return}
  if(a==='panel'){FR.panel=FR.panel===d.p&&t.closest('.frbar')?'':d.p;const p=$('#frpanel');if(p){p.hidden=!FR.panel;p.innerHTML=FR.panel?frPanelHTML(c):''}frFit();return}
  if(a==='emoji'){const x=$('#frtx');if(x){const s=x.selectionStart??x.value.length;x.value=x.value.slice(0,s)+d.e+x.value.slice(x.selectionEnd??s)}return}
  if(a==='stk'){frSend(c,{ty:'stk',s:d.s,k:''});return}
@@ -2754,16 +2782,16 @@ window.addEventListener('click',e=>{const t=e.target.closest('[data-fr]');if(!t)
  if(a==='poll')return frPollSheet(c);
  if(a==='popt'){const w=$('#frpo');if(w&&w.children.length<8)w.insertAdjacentHTML('beforeend',`<input placeholder="Вариант ${w.children.length+1}" maxlength="80">`);return}
  if(a==='psend'){const q=($('#frpq').value||'').trim(),o=[...document.querySelectorAll('#frpo input')].map(x=>x.value.trim()).filter(Boolean);if(!q||o.length<2)return frBusy('Нужен вопрос и хотя бы 2 варианта');closeSheet();frSend(c,{ty:'poll',poll:{q,o,multi:$('#frpm').checked},votes:{},k:''});return}
- if(a==='votebook'){const B=(C.books||[]);FR.view='chat';closeSheet();frSend(c,{ty:'poll',poll:{q:'Что читаем дальше?',o:B.map(x=>x.t).slice(0,8),multi:true},votes:{},k:''}).then(()=>render());return}
+ if(a==='votebook'){const B=(C.books||[]);FR.view='chat';closeSheet();frSend(c,{ty:'poll',poll:{q:'Что читаем дальше?',o:B.map(x=>x.t).slice(0,8),multi:true},votes:{},k:'',ch:''}).then(()=>{FR.ch[c]='';render()});return}
  if(a==='nudge')return openSheet(`<h2 style="margin-top:8px">👋 Позвать почитать</h2><div class="chips">${[['all','👥 Всех'],...(C.members||[]).filter(u=>u!==FR.uid).map(u=>[u,frName(c,u)])].map(([k,n])=>`<button class="chip ${(d.to||'all')===k?'on':''}" data-fr="nto" data-v="${k}">${esc(n)}</button>`).join('')}</div><input id="frnt" maxlength="120" placeholder="Пара слов (можно не писать)" style="margin-top:8px"><button class="btn full" style="margin-top:12px" data-fr="nsend" data-to="${d.to||'all'}">Позвать</button>`);
  if(a==='nto'){document.querySelectorAll('[data-fr="nto"]').forEach(b=>b.classList.toggle('on',b===t));$('[data-fr="nsend"]').dataset.to=d.v;return}
- if(a==='nsend'){const to=d.to||'all',tx=($('#frnt').value||'').trim();frSend(c,{ty:'nudge',to,tx,k:'',noReply:1});frShareSheet('Позвали ✓',`👋 ${to==='all'?'Друзья':frName(c,to)}, пора почитать! ${tx?tx+' ':''}Жду в клубе ${C.emo||''} «${C.name}» в Shelfie 📚`);return}
+ if(a==='nsend'){const to=d.to||'all',tx=($('#frnt').value||'').trim();frSend(c,{ty:'nudge',to,tx,k:'',ch:'',noReply:1});frShareSheet('Позвали ✓',`👋 ${to==='all'?'Друзья':frName(c,to)}, пора почитать! ${tx?tx+' ':''}Жду в клубе ${C.emo||''} «${C.name}» в Shelfie 📚`);return}
  if(a==='mclose')return frMenuClose();
  if(a==='rmore'){const g=$('#frmall');if(g){g.hidden=!g.hidden;t.classList.toggle('on',!g.hidden)}return}
  if(a==='edit'){const m=frMsg(d.id);frMenuClose();if(!m)return;return openSheet(`<h2 style="margin-top:8px">Изменить сообщение</h2><textarea id="fredx" style="min-height:120px">${esc(m.tx||'')}</textarea><button class="btn full" style="margin-top:12px" data-fr="editok" data-id="${m.id}">Сохранить</button>`)}
  if(a==='editok'){const v=($('#fredx').value||'').trim();if(!v)return;closeSheet();F.updateDoc(frRef('clubs',c,'msgs',d.id),{tx:v,ed:Date.now()}).catch(er=>frBusy('Не получилось: '+er.code));return}
  if(a==='pin'){const m=frMsg(d.id);frMenuClose();if(!m)return;const on=C.pin&&C.pin.id===m.id;F.updateDoc(frRef('clubs',c),{pin:on?F.deleteField():{id:m.id,n:frMember(c,m.u).n||'',tx:frShort(c,m).slice(0,120),by:FR.uid}}).then(()=>{if(!on)frSys(c,`📌 ${me().name} закрепил(а) сообщение`)}).catch(er=>frBusy('Не получилось: '+er.code));return}
- if(a==='gopin'){const el=document.getElementById('m_'+(C.pin||{}).id);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('frflash');setTimeout(()=>el.classList.remove('frflash'),1600)}else frBusy('Это сообщение уже далеко в истории');return}
+ if(a==='gopin'){const pm=frMsg((C.pin||{}).id);if(pm&&frChOf(c,pm)!==frCh(c)){FR.ch[c]=frChOf(c,pm);render();setTimeout(()=>{const x=$('[data-fr="gopin"]');if(x)x.click()},60);return}const el=document.getElementById('m_'+(C.pin||{}).id);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('frflash');setTimeout(()=>el.classList.remove('frflash'),1600)}else frBusy('Это сообщение уже далеко в истории');return}
  if(a==='unpin'){F.updateDoc(frRef('clubs',c),{pin:F.deleteField()}).catch(()=>{});return}
  if(a==='save'){const m=frMsg(d.id);if(!m||!m.bl)return;const b=FR.bb[m.bl.id];
   if(!b){frBusy('Загружаю…');frBlob(c,m.bl).then(()=>frBusy('Готово — нажмите «Сохранить» ещё раз')).catch(er=>frBusy('Не загрузилось: '+(er.message||er)));return}
@@ -2781,7 +2809,7 @@ window.addEventListener('click',e=>{const t=e.target.closest('[data-fr]');if(!t)
  if(a==='addlib'){const x=RD_LIB.find(y=>y.id===d.id);if(x)frAddBook(c,{t:x.t,a:x.a,pg:0,cv:'books/'+x.id+'.jpg',lib:x.id,cat:'',g:''});return}
  if(a==='addnew'){const tt=($('#frbt').value||'').trim();if(!tt)return $('#frbt').focus();frAddBook(c,{t:tt,a:($('#frba').value||'').trim(),pg:+$('#frbp').value||0,cv:'',lib:'',cat:'',g:''});return}
  if(a==='join')return frJoinBook(c,d.k);
- if(a==='talk'){FR.cur=c;FR.view='chat';FR.tag[c]=frMyBook(c,frCB(c,d.k))?d.k:'';tab='friends';closeSheet();render();return}
+ if(a==='talk'){FR.cur=c;FR.view='chat';FR.ch[c]=d.k;FR.panel='';tab='friends';closeSheet();render();return}
  if(a==='setcur'){F.updateDoc(frRef('clubs',c),{cur:d.k}).catch(()=>{});return}
  if(a==='delbook'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Точно убрать? Нажмите ещё раз';return}const books=(C.books||[]).filter(x=>x.k!==d.k);F.updateDoc(frRef('clubs',c),{books,...(C.cur===d.k?{cur:(books[0]||{}).k||''}:{})}).catch(()=>{});return}
  // цели

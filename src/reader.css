@@ -104,6 +104,8 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 /* картинки в детских вопросах */
 .opt em .qpic{mix-blend-mode:multiply;width:92px;height:92px;border-radius:18px;display:block;margin:0 auto 2px;object-fit:cover}
 .opts.big .opt em .qpic{width:132px;height:132px}
+/* ночью multiply смешивает картинку с тёмной карточкой и она чернеет: показываем как есть */
+:root[data-mode=dark] .opt em .qpic{mix-blend-mode:normal}
 .qpic.sm{width:40px;height:40px;border-radius:10px;display:inline-block;vertical-align:middle;object-fit:cover}
 .panelc .e .qpic{width:64px;height:64px;border-radius:12px;display:block;margin:0 auto}
 .qscene{width:100%;max-width:220px;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block;margin:0 auto}

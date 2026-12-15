@@ -61,7 +61,7 @@ button{cursor:pointer}
 .ribbon{position:absolute;top:-2px;right:12px;width:12px;background:#e9d7a8;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
 .bar{height:9px;background:var(--sup);border-radius:9px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
-.now{display:flex;gap:16px;align-items:flex-start}
+.now{display:flex;gap:16px;align-items:flex-start}.now .info{min-width:0}.now .info h2{min-width:0;overflow-wrap:break-word}
 .now .info{display:flex;flex-direction:column;gap:8px;flex:1}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:6px}
 .stat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;font-size:13px}
@@ -848,7 +848,7 @@ function vGoals(){
  ${g.why?`<p style="margin:8px 0 0">💬 ${esc(g.why)}</p>`:''}<button class="btn ghost full" style="margin-top:12px" data-mgoal>Изменить цели на месяц</button></div></div>`;
 }
 const onShelf=c=>myBooks().some(b=>b.cat===c.id||norm(b.title)===norm(c.t));
-const catRow=c=>{const tag=c.kind==='kid'?[c.age?c.age.replace('-','–')+' лет':'',c.genre,c.q?'есть вопросы ✓':''].filter(Boolean).join(' · '):[(c.genres||[]).map(g=>AG[g]).join(', '),c.year>0?c.year:''].filter(Boolean).join(' · ');
+const catRow=c=>{const tag=c.kind==='kid'?[c.q?'есть вопросы ✓':'',c.age?c.age.replace('-','–')+' лет':'',c.genre].filter(Boolean).join(' · '):[(c.genres||[]).map(g=>AG[g]).join(', '),c.year>0?c.year:''].filter(Boolean).join(' · ');
  return `<div class="res-item">${coverHTML({title:c.t,status:''})}<div class="grow"><b>${esc(c.t)}</b><span class="mut l1">${esc(c.a)}</span>${tag?`<span class="mut l1 sm">${esc(tag)}</span>`:''}</div>${onShelf(c)?`<button class="btn ibtn" data-readnow="${esc(c.id)}" aria-label="Читать" title="Читать">▶</button>`:`<button class="btn ghost ibtn" data-addcat="${esc(c.id)}" aria-label="На полку" title="На полку">+</button>`}</div>`};
 function recs(){
  const mine=myBooks(),fav={},favA={};
@@ -893,7 +893,7 @@ function vKidRead(){
  const p=me(),L=myBooks().filter(b=>b.status==='reading');
  if(curSub()==='tech')return head('техника чтения')+techCard(p);
  if(curSub()==='cal'){const ms=monthSum();return head('мой календарь')+`<div class="card">${calHTML()}</div><div class="stats"><div class="stat"><b>${ms.minutes}</b>минут за месяц</div><div class="stat"><b>${ms.books}</b>книжек за месяц</div><div class="stat"><b>${streak()} 🔥</b>дней подряд</div></div>`}
- return head('<span style="text-transform:none">Привет, '+esc(p.name)+'!</span> '+esc(p.ava))+`<p class="mut" style="margin:0 0 14px">Что читаешь сегодня?</p>`+dailyNudge()+moodCard()+kidQuest(p)+(L.map(b=>`<div class="card now">${coverHTML(b)}<div class="info"><div class="row" style="align-items:center"><h2 class="grow">${esc(b.title)}</h2>${pring(pct(b))}</div><div class="row wrap"><button class="btn" data-timer="${b.id}">${rdHas(b)?'📖 Читать':'▶ Читать'}</button><button class="btn ghost" data-quiz="${b.id}">Прочитано! 🎉</button></div><button class="btn ghost small" data-open="${b.id}">Открыть книжку</button></div></div>`).join('')||'<div class="card">Выбери книжку в «Моих книжках» или в «Библиотеке» и нажми «▶ Читать».<br><button class="btn small" style="margin-top:10px" data-gosub="cat:free">📖 Сказки</button></div>');
+ return head('<span style="text-transform:none">Привет, '+esc(p.name)+'!</span> '+esc(p.ava))+`<p class="mut" style="margin:0 0 14px">Что читаешь сегодня?</p>`+dailyNudge()+kidQuest(p)+(L.map(b=>`<div class="card now">${coverHTML(b)}<div class="info"><div class="row wrap" style="align-items:center"><h2 style="flex:1 1 140px">${esc(b.title)}</h2>${pring(pct(b))}</div><div class="row wrap"><button class="btn" data-timer="${b.id}">${rdHas(b)?'📖 Читать':'▶ Читать'}</button><button class="btn ghost" data-quiz="${b.id}">Прочитано! 🎉</button></div><button class="btn ghost small" data-open="${b.id}">Открыть книжку</button></div></div>`).join('')||'<div class="card">Выбери книжку в «Моих книжках» или в «Библиотеке» и нажми «▶ Читать».<br><button class="btn small" style="margin-top:10px" data-gosub="cat:free">📖 Сказки</button></div>')+moodCard();
 }
 function vKidBooks(){
  if(curSub()==='summer')return vKidSummer();

@@ -41,10 +41,10 @@ button{cursor:pointer}
 .who{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;min-height:44px;font-weight:700}
 .ava{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--sup);font-size:18px;flex:none}
 .brand{font:600 14px Unbounded,sans-serif;color:var(--acc);letter-spacing:-.02em}
-.halo,.brand{text-shadow:0 0 2px var(--card),0 0 6px var(--card),0 0 12px var(--card)}
+#app>p.mut,#app>.mut,#app>p.note,#app>h3,.halo,.brand{text-shadow:0 0 2px var(--card),0 0 6px var(--card),0 0 12px var(--card)}
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
-.sub{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}
-.sub button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:38px;color:var(--ink);font-size:15px;font-weight:700;box-shadow:0 1px 0 var(--line)}
+.sub{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:8px -4px 16px;padding:2px 4px;scroll-padding:0 24px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent)}.sub::-webkit-scrollbar{display:none}.sub button{flex:none}.sub button:last-child{margin-right:16px}
+.sub button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;color:var(--ink);font-size:15px;font-weight:700;line-height:24px;white-space:nowrap;box-shadow:0 1px 0 var(--line)}
 .sub button.on{background:var(--btn);color:var(--btnink);border-color:transparent}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
 .mut{color:var(--mut);font-size:14px}
@@ -131,8 +131,9 @@ details summary{cursor:pointer;color:var(--acc);font-size:14px;min-height:32px}
 .trow{display:flex;gap:10px;align-items:center;font-size:14px;margin:6px 0}
 .trow span:first-child{width:44px;color:var(--mut)}
 .res-item{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.res-item .cover{width:52px;font-size:9px;padding:4px}
-.res-item .grow b{display:block;line-height:1.25}
+.res-item .cover{width:52px;padding:4px}
+.res-item .grow{min-width:0}.res-item .grow b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:20px}.res-item .l1{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:20px}.res-item .l1.sm{font-size:13px}
+.btn.ibtn{flex:none;width:44px;min-height:44px;height:44px;padding:0;border-radius:50%;font-size:20px;line-height:1}.res-item .cover{font-size:0}
 .soon{border:1.5px dashed var(--line);border-radius:16px;padding:14px;color:var(--mut);margin-bottom:14px}
 .kid .btn:not(.small){min-height:58px;font-size:18px;border-radius:18px}
 .kid .tab{font-size:14px}
@@ -192,13 +193,14 @@ body.kid .ttext{font-size:24px}
 .moods button.on,.ncats button.on{background:var(--acc);color:var(--btnink);border-color:transparent}
 .moodline{margin:-4px 0 14px;font-size:15px}
 .linkbtn{border:0;background:none;color:var(--acc);text-decoration:underline;padding:0;font:inherit;min-height:0}
+.linkbtn.ibtn2{text-decoration:none;min-width:44px;min-height:44px;margin:-12px 0 -12px -8px;vertical-align:middle}.seg2{display:grid;grid-template-columns:1fr 1fr}.seg2 button{white-space:normal}
 .tglob{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;border:0;border-radius:999px;background:var(--btn);color:var(--btnink);padding:10px 16px;font:700 15px Nunito,sans-serif;box-shadow:0 4px 14px #0003;max-width:calc(100% - 90px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tglob[hidden]{display:none}
 .mood7{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11px;color:var(--mut);margin-top:6px}
 .mood7 b{display:block;font-size:24px;line-height:1.2;color:var(--ink)}
 .ava{overflow:hidden}.ava img{width:100%;height:100%;object-fit:cover}
 .ava.big{width:64px;height:64px;font-size:36px}
-.avas{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:12px}
+.avas{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
 .avas button{aspect-ratio:1;border:1px solid var(--line);background:var(--bg);border-radius:12px;font-size:22px;padding:0;min-height:0}
 .avas button.on{outline:2px solid var(--acc)}
 .res-item.pick{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer}
@@ -718,8 +720,9 @@ function applyIll2(){const app=$('#app');if(!app)return;const old=app.querySelec
  const pw=app.clientWidth,ti=Math.max(0,TABS().findIndex(t=>t[0]===tab)),si=Math.max(0,(TABS()[ti]&&TABS()[ti][2]||[]).findIndex(x=>x[0]===curSub())),k=ti*7+si*3;
  const by={top:[],bot:[],side:[]};L.filter(n=>!ILLX[n]).forEach(n=>by[illKind(n)].push(n));const pick=(A,o)=>A.length?A[(k+o)%A.length]:null;
  let out='',bh=0;const tp=pick(by.top,0),bt=pick(by.bot,1),sd=pick(by.side,2);
- if(tp){out+=illImg(tp,'top',pw).html}if(sd&&(ti+si)%2===0||(sd&&!tp)){out+=illImg(sd,'side',pw).html}if(bt){const r=illImg(bt,'bot',pw);out+=r.html;bh=r.h}
- app.insertAdjacentHTML('beforeend',`<div class="ills" aria-hidden="true">${out}</div>`);app.style.paddingBottom=Math.round(bh+30)+'px';illPos()}
+ app.style.paddingBottom='';const longP=app.scrollHeight>innerHeight*1.6;
+ if(tp){out+=illImg(tp,'top',pw).html}if(!longP&&(sd&&(ti+si)%2===0||(sd&&!tp))){out+=illImg(sd,'side',pw).html}if(bt&&!longP){const r=illImg(bt,'bot',pw);out+=r.html;bh=r.h}
+ app.insertAdjacentHTML('beforeend',`<div class="ills" aria-hidden="true">${out}</div>`);app.style.paddingBottom=bh?Math.round(bh+30)+'px':'';illPos()}
 function illPos(){const app=$('#app'),L=app&&app.querySelector('.ills');if(!L)return;const r=app.getBoundingClientRect();L.style.left=r.left+'px';L.style.width=r.width+'px'}
 addEventListener('resize',()=>{try{illPos()}catch(e){}});
 // Сцены для пересказа по порядку: [картинки, подпись для взрослого]
@@ -845,7 +848,7 @@ function vGoals(){
 }
 const onShelf=c=>myBooks().some(b=>b.cat===c.id||norm(b.title)===norm(c.t));
 const catRow=c=>{const tag=c.kind==='kid'?[c.age?c.age.replace('-','–')+' лет':'',c.genre,c.q?'есть вопросы ✓':''].filter(Boolean).join(' · '):[(c.genres||[]).map(g=>AG[g]).join(', '),c.year>0?c.year:''].filter(Boolean).join(' · ');
- return `<div class="res-item">${coverHTML({title:c.t,status:''})}<div class="grow"><b>${esc(c.t)}</b><span class="mut">${esc(c.a)}${tag?' · '+esc(tag):''}</span></div>${onShelf(c)?`<button class="btn ghost small" data-readnow="${esc(c.id)}">▶ Читать</button>`:`<button class="btn small" data-addcat="${esc(c.id)}">+ На полку</button>`}</div>`};
+ return `<div class="res-item">${coverHTML({title:c.t,status:''})}<div class="grow"><b>${esc(c.t)}</b><span class="mut l1">${esc(c.a)}</span>${tag?`<span class="mut l1 sm">${esc(tag)}</span>`:''}</div>${onShelf(c)?`<button class="btn ibtn" data-readnow="${esc(c.id)}" aria-label="Читать" title="Читать">▶</button>`:`<button class="btn ghost ibtn" data-addcat="${esc(c.id)}" aria-label="На полку" title="На полку">+</button>`}</div>`};
 function recs(){
  const mine=myBooks(),fav={},favA={};
  const good=b=>{const r=b.review||{},v=['story','world','chars','style'].map(k=>r[k]).filter(Boolean);return !!(r.rec||(v.length&&v.reduce((x,y)=>x+y,0)/v.length>=4))};
@@ -875,12 +878,12 @@ function vCat(){
 }
 function vProfile(){
  const skins=[['classic','Ботаника','#3e5940','#ece6d8'],['space','Космос','#4a6fc0','#141d3f'],['garden','Сад','#a9496f','#f3e6ea'],['cafe','Кофейня','#8f5a3a','#eadfcf'],['mint','Море','#23808a','#e0f1f1'],['lavender','Лаванда','#7b6cc4','#ece8f6']];
- return head('профиль')+snowCard()+`<div class="card"><h3>Кто читает</h3>${S.profiles.map(p=>`<div class="row" style="margin-top:10px">${p.id===S.active?`<button class="avabtn" data-avaedit aria-label="Сменить картинку">${avaHTML(p)}</button>`:avaHTML(p)}<span class="grow"><b>${esc(p.name)}</b>${!kid()||p.id===S.active?` <button class="linkbtn" data-rename="${p.id}" aria-label="Переименовать">✎</button>`:''}<div class="mut">${p.kind==='child'?'Детский · вопросы «'+(QL_NAME[p.level||'mid'])+'»':'Взрослый'}</div></span>${!kid()&&p.kind==='child'?`<button class="btn ghost small" data-kgoal="${p.id}">Цели</button>`:''}${p.id===S.active?'<span class="mut">сейчас</span>':`<button class="btn small" data-switch="${p.id}">Выбрать</button>`}</div>`).join('')}<button class="btn ghost full" style="margin-top:14px" data-addkid>+ Детский профиль</button></div>
+ return head('профиль')+snowCard()+`<div class="card"><h3>Кто читает</h3>${S.profiles.map(p=>`<div class="row" style="margin-top:10px">${p.id===S.active?`<button class="avabtn" data-avaedit aria-label="Сменить картинку">${avaHTML(p)}</button>`:avaHTML(p)}<span class="grow"><b>${esc(p.name)}</b>${!kid()||p.id===S.active?` <button class="linkbtn ibtn2" data-rename="${p.id}" aria-label="Переименовать">✎</button>`:''}<div class="mut">${p.kind==='child'?'Детский · вопросы «'+(QL_NAME[p.level||'mid'])+'»':'Взрослый'}</div></span>${!kid()&&p.kind==='child'?`<button class="btn ghost small" data-kgoal="${p.id}">Цели</button>`:''}${p.id===S.active?'<span class="mut">сейчас</span>':`<button class="btn small" data-switch="${p.id}">Выбрать</button>`}</div>`).join('')}<button class="btn ghost full" style="margin-top:14px" data-addkid>+ Детский профиль</button></div>
  ${kid()?`<p class="note">${S.pin?'🔒 Смена профиля и настройки защищены родительским ПИНом.':'ПИН не задан: его можно задать во взрослом профиле, тогда ребёнок не сможет сам переключать профиль.'}</p>`:pinCard()}
  ${kid()?`<div class="card"><h3>Вопросы после книги</h3><div class="seg" style="margin-top:10px">${[['baby','Лёгкий'],['mid','Средний'],['big','Сложный']].map(([k,t])=>`<button class="${(me().level||'mid')===k?'on':''}" data-level="${k}">${t}</button>`).join('')}</div><label>Возраст (вопросы и библиотека)</label><div class="seg">${AGES.map(a=>`<button class="${me().age===a?'on':''}" data-setage="${a}">${a}</button>`).join('')}</div>${qlDescHTML(me())}</div>`:''}
  <div class="card"><h3>Оформление</h3><div class="row wrap" style="margin-top:10px">${skins.map(([k,t,a,b])=>`<button class="swatch ${mySkin()===k?'on':''}" data-skin="${k}" style="background:linear-gradient(135deg,${b} 55%,${a} 55%)" aria-label="${t}"></button>`).join('')}</div><div class="mut" style="margin-top:6px">${skins.map(s=>s[1]).join(' · ')}</div>
  <label>День и ночь</label><div class="seg">${[['auto','Как в телефоне'],['light','День'],['dark','Ночь']].map(([k,t])=>`<button class="${myMode()===k?'on':''}" data-mode="${k}">${t}</button>`).join('')}</div><p class="mut" style="font-size:13px;margin:8px 0 0">Тема и режим сохраняются только для профиля «${esc(me().name)}». У каждого свои.</p></div>
- <div class="card"><h3>Данные</h3><p class="mut">${S.sample?'Сейчас здесь примеры книг, чтобы было видно, как всё работает.':'Ваши записи сохраняются.'} ${dbDoc?'Сохраняется в облаке Shelfie.':'Сохраняется в этом браузере.'}</p><button class="btn ghost full danger" data-reset>Стереть всё и начать с нуля</button></div>
+ <div class="card"><h3>Данные</h3><p class="mut">${S.sample?'Сейчас здесь примеры книг, чтобы было видно, как всё работает.':'Ваши записи сохраняются.'} ${CU?'Сохраняется в облаке Shelfie.':'Сейчас только на этом устройстве, в этом браузере. Чтобы записи не пропали, войдите в аккаунт (карточка «Аккаунт» ниже).'}</p><button class="btn ghost full danger" data-reset>Стереть всё и начать с нуля</button></div>
  ${avaCard()}${notifCard()}${kid()?'':googleCard()+backupCard()}
  <p class="note">Shelfie · подарок для своих ❤️</p>`;
 }
@@ -1083,7 +1086,7 @@ const pinInline=(okAttr)=>`<div class="card" style="margin-top:10px"><label for=
 const pinCheck=()=>{const v=($('#pinx')||{}).value||'';if(v===S.pin){pinUntil=Date.now()+5*60000;return true}const m=$('#pinmsg');if(m)m.textContent='Неверный ПИН';return false};
 let pinNext=null;
 function pinSheet(next){pinNext=next;openSheet(`<h2 style="margin-top:8px">Только для взрослых 🔒</h2><p class="mut">Введите родительский ПИН.</p>${pinInline('data-pinok')}`);setTimeout(()=>{const i=$('#pinx');if(i)i.focus()},50)}
-const pinCard=()=>`<div class="card"><h3>Родительский ПИН 🔒</h3><p class="mut">Если приложение стоит на телефоне или планшете ребёнка, ПИН закроет смену профиля, настройки и исправление результатов техники чтения.</p>${S.pin?`<p>ПИН задан ✓</p>`:''}<div class="row"><input id="pinset" type="password" inputmode="numeric" maxlength="6" placeholder="${S.pin?'Новый ПИН':'4 цифры'}"><button class="btn small" data-pinsave>${S.pin?'Сменить':'Задать'}</button></div>${S.pin?'<button class="btn ghost small" style="margin-top:8px" data-pinoff>Убрать ПИН</button>':''}<div id="pinmsg2" class="mut"></div></div>`;
+const pinCard=()=>`<div class="card"><h3>Родительский ПИН 🔒</h3><p class="mut">Если приложение стоит на телефоне или планшете ребёнка, ПИН закроет смену профиля, настройки и исправление результатов техники чтения.</p>${S.pin?`<p>ПИН задан ✓</p>`:''}<div class="row"><input id="pinset" style="flex:1;min-width:0" type="password" inputmode="numeric" maxlength="6" placeholder="${S.pin?'Новый ПИН':'4 цифры'}"><button class="btn small" data-pinsave>${S.pin?'Сменить':'Задать'}</button></div>${S.pin?'<button class="btn ghost small" style="margin-top:8px" data-pinoff>Убрать ПИН</button>':''}<div id="pinmsg2" class="mut"></div></div>`;
 
 // ---------- цели ребёнку ----------
 const REC={'1-3':{dmin:10},'4-5':{dmin:15,wbooks:3},'6-7':{dmin:20,wbooks:2,mbooks:6},'8-10':{dmin:30,dpages:15,mbooks:4},'11-12':{dmin:40,dpages:25,mbooks:3},'13-14':{dmin:45,dpages:30,mbooks:2}};
@@ -1208,8 +1211,8 @@ function vKidSummer(){
 // ---------- напоминания ----------
 const NF=()=>{const p=me();return p.notif=p.notif||{dailyOn:true,daily:kid()?'19:00':'21:00',check:60}};
 const notifCard=()=>{const n=NF();return `<div class="card"><h3>Напоминания</h3>
- <div class="row" style="margin-top:8px"><label class="row grow" style="margin:0"><input type="checkbox" id="nfon" ${n.dailyOn?'checked':''} style="width:auto;min-height:0"> Напоминать почитать в</label><input id="nftime" type="time" value="${n.daily}" style="max-width:120px"></div>
- <label>Спрашивать «Вы ещё читаете?» во время таймера</label><div class="seg">${[[30,'30 мин'],[60,'1 час'],[120,'2 часа'],[0,'Не спрашивать']].map(([v,t])=>`<button class="${n.check===v?'on':''}" data-nfcheck="${v}">${t}</button>`).join('')}</div>
+ <div class="row" style="margin-top:8px"><label class="row grow" style="margin:0"><input type="checkbox" id="nfon" ${n.dailyOn?'checked':''} style="width:24px;height:24px;min-height:0;margin:10px;accent-color:var(--btn);flex:none"> Напоминать почитать в</label><input id="nftime" type="time" value="${n.daily}" style="max-width:120px"></div>
+ <label>Спрашивать «Вы ещё читаете?» во время таймера</label><div class="seg seg2">${[[30,'30 мин'],[60,'1 час'],[120,'2 часа'],[0,'Не спрашивать']].map(([v,t])=>`<button class="${n.check===v?'on':''}" data-nfcheck="${v}">${t}</button>`).join('')}</div>
  <button class="btn small" style="margin-top:10px" data-nfsave>Сохранить</button><p class="note">Сейчас напоминание показывается внутри приложения. В настоящей версии оно будет приходить уведомлением на телефон.</p></div>`};
 const dailyNudge=()=>{const n=NF(),hm=new Date().toTimeString().slice(0,5);if(!n.dailyOn||hm<n.daily||myLogs().some(l=>l.date===today())||runT())return '';return `<div class="cheer" style="margin:0 0 14px">📖 ${kid()?'Время почитать!':'Время почитать: сегодня вы ещё не читали.'}</div>`};
 // ---------- свои цели и вызовы ----------
@@ -1380,7 +1383,7 @@ function render(){
  if(!TABS().some(t=>t[0]===tab))tab='read';
  const top=`<div class="top"><button class="who" data-go="me">${avaHTML(me())}${esc(me().name)}</button><span class="brand"><img src="icon-64.png" alt="">shelfie</span></div>`;
  const V=kid()?{read:vKidRead,books:vKidBooks,prize:vKidPrize,fav:vFav,cat:vCat,me:vProfile}:{read:vRead,shelf:vShelf,goals:vGoals,quotes:vFav,cat:vCat,friends:vFriends,me:vProfile};
- $('#app').innerHTML=top+V[tab]();try{applyIll2()}catch(e){console.log('ill',e)}setTimeout(tglob,0);
+ $('#app').innerHTML=top+V[tab]();{const so=document.querySelector('.sub .on');if(so){const sb=so.parentNode,x=so.offsetLeft-sb.offsetLeft;if(x+so.offsetWidth>sb.clientWidth-24)sb.scrollLeft=x+so.offsetWidth-sb.clientWidth+40}}try{applyIll2()}catch(e){console.log('ill',e)}setTimeout(tglob,0);
  $('#nav').innerHTML=TABS().map(([k,t],i)=>`<button class="tab ${tab===k?'on':''} ${i>=3?'hi':''}" style="--tc:linear-gradient(180deg,color-mix(in srgb,var(--btn) ${12+i*7}%,var(--bg)),color-mix(in srgb,var(--btn) ${19+i*7}%,var(--bg)))" data-go="${k}">${t}${k==='friends'?frBadge():''}</button>`).join('');
 }
 

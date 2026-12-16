@@ -151,6 +151,7 @@ body.kid .ttext{font-size:24px}
 .bars.b7{grid-template-columns:repeat(7,1fr);height:100px}
 .quest .qrow{display:flex;gap:10px;align-items:center;margin:12px 0}
 .quest .pl{font-size:32px;width:40px;text-align:center}
+.nudge{background:color-mix(in srgb,var(--g2) 22%,var(--card));border:1px solid color-mix(in srgb,var(--btn) 25%,var(--line));color:var(--ink);border-radius:12px;padding:12px 16px;margin:0 0 16px;font-weight:600;font-size:15px;line-height:20px}
 .cheer{background:var(--acc);color:var(--btnink);border-radius:12px;padding:10px;text-align:center;font-weight:800;margin:8px 0;animation:pop .5s}
 @keyframes pop{0%{transform:scale(.8)}70%{transform:scale(1.05)}100%{transform:scale(1)}}
 .mrow{display:flex;align-items:center;gap:6px;margin:2px 0}
@@ -544,7 +545,7 @@ mark.hl.liked{box-shadow:0 2px 0 color-mix(in srgb,var(--hc) 100%,#000 20%)}
 .frchart{max-height:210px}
 .frhead h1{font-size:clamp(24px,6vw,40px)}
 .frm .btn{white-space:nowrap}
-@media(max-width:430px){.frbar>button{width:40px;height:40px;font-size:18px}.frbar{gap:4px}}
+@media(max-width:430px){.frbar>button{font-size:18px}.frbar{gap:4px}}
 .frcomp{padding-bottom:env(safe-area-inset-bottom)}
 .frm{position:relative;touch-action:pan-y}
 .frm::after{content:'↩︎';position:absolute;right:-34px;top:50%;transform:translateY(-50%) scale(.6);opacity:0;width:28px;height:28px;border-radius:50%;background:var(--btn);color:var(--btnink);display:flex;align-items:center;justify-content:center;font-size:14px;transition:opacity .15s,transform .15s}
@@ -952,6 +953,7 @@ function stickSheet(id,a,b,title){
 function vKidPrize(){
  const p=me();
  const P=perOf(stP,stOff),L=stIn(p.id,P.a,P.b),all=stList(p.id).length;
+ if(!all&&!logsOf(p.id).length)return head('мои награды')+kidQuest(p)+`<div class="card" style="text-align:center;padding:24px 16px"><div style="font-size:56px;line-height:64px">🌟</div><h3 style="margin:8px 0">Здесь будут твои наклейки</h3><p class="mut" style="margin:0 0 16px">Почитай книжку, а потом нажми «Прочитано! 🎉» и ответь на вопросы. За это дают наклейки!</p><button class="btn" data-go="books">▶ К моим книжкам</button></div>`;
  return head('мои награды')+kidQuest(p)+`<div class="card"><div class="row"><h3 class="grow">Наклейки</h3><span class="mut">всего ${all}</span></div>
  <div class="seg mini" style="margin:10px 0 6px">${[['d','День'],['w','Неделя'],['m','Месяц']].map(([k,t])=>`<button class="${stP===k?'on':''}" data-stp="${k}">${t}</button>`).join('')}</div>
  ${pnav(P.l,stOff,'stoff')}<p class="stcount"><b>${L.length}</b> ${nSt(L.length)}</p>
@@ -1219,7 +1221,7 @@ const notifCard=()=>{const n=NF();return `<div class="card"><h3>Напомина
  <div class="row" style="margin-top:8px"><label class="row grow" style="margin:0"><input type="checkbox" id="nfon" ${n.dailyOn?'checked':''} style="width:24px;height:24px;min-height:0;margin:10px;accent-color:var(--btn);flex:none"> Напоминать почитать в</label><input id="nftime" type="time" value="${n.daily}" style="max-width:120px"></div>
  <label>Спрашивать «Вы ещё читаете?» во время таймера</label><div class="seg seg2">${[[30,'30 мин'],[60,'1 час'],[120,'2 часа'],[0,'Не спрашивать']].map(([v,t])=>`<button class="${n.check===v?'on':''}" data-nfcheck="${v}">${t}</button>`).join('')}</div>
  <button class="btn small" style="margin-top:10px" data-nfsave>Сохранить</button><p class="note">Сейчас напоминание показывается внутри приложения. В настоящей версии оно будет приходить уведомлением на телефон.</p></div>`};
-const dailyNudge=()=>{const n=NF(),hm=new Date().toTimeString().slice(0,5);if(!n.dailyOn||hm<n.daily||myLogs().some(l=>l.date===today())||runT())return '';return `<div class="cheer" style="margin:0 0 14px">📖 ${kid()?'Время почитать!':'Время почитать: сегодня вы ещё не читали.'}</div>`};
+const dailyNudge=()=>{const n=NF(),hm=new Date().toTimeString().slice(0,5);if(!n.dailyOn||hm<n.daily||myLogs().some(l=>l.date===today())||runT())return '';return `<div class="nudge">📖 ${kid()?'Пора почитать! Нажми <span style="white-space:nowrap">«▶ Читать»</span> у книжки.':'Время почитать: сегодня вы ещё не читали.'}</div>`};
 // ---------- свои цели и вызовы ----------
 const fmtMin=m=>{m=Math.round(m||0);const h=Math.floor(m/60);return h?(h+' ч'+(m%60?' '+m%60+' мин':'')):m+' мин'};
 const hmInputs=(id,m)=>`<div class="row hm"><input id="${id}h" type="number" inputmode="numeric" min="0" value="${Math.floor((m||0)/60)||''}" placeholder="0"><span>ч</span><input id="${id}m" type="number" inputmode="numeric" min="0" value="${(m||0)%60||''}" placeholder="0"><span>мин</span></div>`;

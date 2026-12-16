@@ -190,6 +190,8 @@ body.kid .ttext{font-size:24px}
 .moods,.ncats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
 .moods button,.ncats button{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:6px 2px;font-size:11px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:0}
 .moods em,.ncats em{font-style:normal;font-size:26px;line-height:1.1}
+.baby .mood h3{font-size:20px;text-align:center}.baby .moods button{font-size:0;gap:0;min-height:72px;justify-content:center}.baby .moods em{font-size:44px}.baby .now [data-open]{display:none}
+.snowcv{transition:opacity .3s}body:has(#sheet.open) .snowcv,body:has(#frmsgs) .snowcv{opacity:0}.baby .now .btn[data-timer]{min-height:64px;font-size:22px;flex:1 1 100%}
 .moods button.on,.ncats button.on{background:var(--acc);color:var(--btnink);border-color:transparent}
 .moodline{margin:-4px 0 14px;font-size:15px}
 .sw{flex:none;width:56px;min-height:44px;border:0;background:none;padding:0;display:grid;place-items:center}.sw i{display:block;width:52px;height:32px;border-radius:16px;background:color-mix(in srgb,var(--ink) 22%,var(--card));position:relative;transition:background .2s}.sw i::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:left .2s}.sw.on i{background:var(--btn)}.sw.on i::after{left:24px}
@@ -790,7 +792,8 @@ const myBooks=()=>S.books.filter(b=>b.profile===S.active);
 const myLogs=()=>S.logs.filter(l=>l.profile===S.active);
 const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{const j=JSON.stringify(S);try{localStorage.setItem('shelfie',j)}catch(e){}if(dbDoc){try{dbDoc.set({json:j})}catch(e){}}},400)};
 const mySkin=()=>(me()||{}).skin||S.skin||'classic',myMode=()=>(me()||{}).mode||S.mode||'auto';
-const applyLook=()=>{const r=document.documentElement;r.dataset.skin=mySkin();if(myMode()==='auto')delete r.dataset.mode;else r.dataset.mode=myMode();document.body.classList.toggle('kid',kid())};
+const isBaby=()=>kid()&&((me()||{}).level==='baby'||(me()||{}).age==='1–3');
+const applyLook=()=>{const r=document.documentElement;r.dataset.skin=mySkin();if(myMode()==='auto')delete r.dataset.mode;else r.dataset.mode=myMode();document.body.classList.toggle('kid',kid());document.body.classList.toggle('baby',isBaby())};
 const pct=b=>b.pages?Math.min(100,Math.round(b.page/b.pages*100)):0;
 const unit=b=>b.format==='audio'?'мин':'стр.';
 const coverHTML=(b,cls='')=>`<div class="cover ${cls}" style="background:${b.cover?'#000':hue(b.title)}">${b.cover?`<img alt="" src="${esc(b.cover)}">`:esc(b.title)}${b.status==='reading'?`<span class="ribbon" style="height:${18+Math.round(pct(b)*0.5)}%"></span>`:''}</div>`;
@@ -893,7 +896,7 @@ function vKidRead(){
  const p=me(),L=myBooks().filter(b=>b.status==='reading');
  if(curSub()==='tech')return head('техника чтения')+techCard(p);
  if(curSub()==='cal'){const ms=monthSum();return head('мой календарь')+`<div class="card">${calHTML()}</div><div class="stats"><div class="stat"><b>${ms.minutes}</b>минут за месяц</div><div class="stat"><b>${ms.books}</b>книжек за месяц</div><div class="stat"><b>${streak()} 🔥</b>дней подряд</div></div>`}
- return head('<span style="text-transform:none">Привет, '+esc(p.name)+'!</span> '+esc(p.ava))+`<p class="mut" style="margin:0 0 14px">Что читаешь сегодня?</p>`+dailyNudge()+kidQuest(p)+(L.map(b=>`<div class="card now">${coverHTML(b)}<div class="info"><div class="row wrap" style="align-items:center"><h2 style="flex:1 1 140px">${esc(b.title)}</h2>${pring(pct(b))}</div><div class="row wrap"><button class="btn" data-timer="${b.id}">${rdHas(b)?'📖 Читать':'▶ Читать'}</button><button class="btn ghost" data-quiz="${b.id}">Прочитано! 🎉</button></div><button class="btn ghost small" data-open="${b.id}">Открыть книжку</button></div></div>`).join('')||'<div class="card">Выбери книжку в «Моих книжках» или в «Библиотеке» и нажми «▶ Читать».<br><button class="btn small" style="margin-top:10px" data-gosub="cat:free">📖 Сказки</button></div>')+moodCard();
+ return head('<span style="text-transform:none">Привет, '+esc(p.name)+'!</span> '+esc(p.ava))+(isBaby()?'':`<p class="mut" style="margin:0 0 14px">Что читаешь сегодня?</p>`)+dailyNudge()+kidQuest(p)+(L.map(b=>`<div class="card now">${coverHTML(b)}<div class="info"><div class="row wrap" style="align-items:center"><h2 style="flex:1 1 140px">${esc(b.title)}</h2>${pring(pct(b))}</div><div class="row wrap"><button class="btn" data-timer="${b.id}">${rdHas(b)?'📖 Читать':'▶ Читать'}</button><button class="btn ghost" data-quiz="${b.id}">Прочитано! 🎉</button></div><button class="btn ghost small" data-open="${b.id}">Открыть книжку</button></div></div>`).join('')||'<div class="card">Выбери книжку в «Моих книжках» или в «Библиотеке» и нажми «▶ Читать».<br><button class="btn small" style="margin-top:10px" data-gosub="cat:free">📖 Сказки</button></div>')+moodCard();
 }
 function vKidBooks(){
  if(curSub()==='summer')return vKidSummer();
@@ -1158,7 +1161,7 @@ const moodOf=(pid,d)=>((S.mood||{})[pid]||{})[d];
 function moodCard(){
  const m=moodOf(S.active,today());
  if(m&&!moodEdit)return `<div class="moodline">Настроение сегодня: <span style="font-size:22px">${m.e}</span> ${esc(m.l)}${m.why?` · <span class="mut">${esc(m.why)}</span>`:''} <button class="linkbtn" data-moodedit>изменить</button></div>`;
- return `<div class="card mood"><h3>${kid()?'Какое у тебя сегодня настроение?':'Какое сегодня настроение?'}</h3><div class="moods">${MOODS.map(([e,l])=>`<button class="${m&&m.e===e?'on':''}" data-mood="${e}"><em>${e}</em>${l}</button>`).join('')}</div>${m?`<input id="mwhy" placeholder="Почему? (можно не писать)" value="${esc(m.why||'')}"><button class="btn small" style="margin-top:8px" data-moodsave>Готово</button>`:''}</div>`;
+ return `<div class="card mood"><h3>${isBaby()?'Как ты? 🙂':kid()?'Какое у тебя сегодня настроение?':'Какое сегодня настроение?'}</h3><div class="moods">${MOODS.map(([e,l])=>`<button class="${m&&m.e===e?'on':''}" data-mood="${e}"><em>${e}</em>${l}</button>`).join('')}</div>${m?`<input id="mwhy" placeholder="Почему? (можно не писать)" value="${esc(m.why||'')}"><button class="btn small" style="margin-top:8px" data-moodsave>Готово</button>`:''}</div>`;
 }
 let moodEdit=false;
 function daySheet(d){
@@ -1531,6 +1534,7 @@ function kidSheet(){
  <label>Значок</label><div class="seg" id="ka">${['🦁','🐻','🐰','🦊','🐳','🦄'].map((e,i)=>`<button class="${i?'':'on'}" data-ka="${e}" style="font-size:24px">${e}</button>`).join('')}</div>
  <label>Возраст</label><div class="seg" id="kg">${AGES.map((a,i)=>`<button class="${i?'':'on'}" data-kg="${a}">${a}</button>`).join('')}</div>
  <label>Сложность вопросов</label><div class="seg" id="kl">${[['baby','Лёгкий'],['mid','Средний'],['big','Сложный']].map(([k,t],i)=>`<button class="${i===1?'on':''}" data-kl="${k}">${t}</button>`).join('')}</div>
+ ${S.pin?'':`<div class="card" style="margin-top:16px"><h3>Родительский ПИН 🔒</h3><p class="mut" style="margin:4px 0 8px">Без ПИНа ребёнок может сам переключиться во взрослый профиль и что-нибудь стереть. Придумайте 4 цифры, они понадобятся только взрослым.</p><input id="kpin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="4 цифры (можно позже в «Профиле»)"><div id="kpinmsg" class="mut"></div></div>`}
  <button class="btn full" style="margin-top:18px" data-createkid>Создать</button>`);
 }
 
@@ -1668,7 +1672,7 @@ document.addEventListener('click',e=>{
  if(d.skin){me().skin=d.skin;save();return render()}
  if(d.mode){me().mode=d.mode;save();return render()}
  if('addkid' in d)return kidSheet();
- if('createkid' in d){const n=$('#kn').value.trim()||'Малыш',id=uid();S.profiles.push({id,name:n,kind:'child',level:pick('#kl','kl'),ava:pick('#ka','ka'),age:pick('#kg','kg')});S.active=id;tab='read';closeSheet();save();return render()}
+ if('createkid' in d){const kp=$('#kpin')?($('#kpin').value||'').trim():'';if(kp&&!/^\d{4,6}$/.test(kp)){$('#kpinmsg').textContent='Нужно 4–6 цифр или оставьте пустым';return}if(kp)S.pin=kp;const n=$('#kn').value.trim()||'Малыш',id=uid();S.profiles.push({id,name:n,kind:'child',level:pick('#kl','kl'),ava:pick('#ka','ka'),age:pick('#kg','kg')});S.active=id;tab='read';closeSheet();save();return render()}
  if('reset' in d){const kids=S.profiles.filter(p=>p.kind==='child').length;return openSheet(`<div style="text-align:center;margin-top:8px"><div style="font-size:46px">⚠️</div><h2>Вы уверены?</h2></div><p>Весь ваш прогресс и все данные сотрутся: книги, записи чтения, цели, цитаты, заметки, наклейки${kids?' и детские профили':''}.</p><p>${frUser()?'Записи удалятся и из облака, то есть на всех телефонах и планшетах, где вы вошли в этот аккаунт.':'Записи удалятся с этого устройства.'} Вернуть их будет нельзя.</p><p class="mut">Читательские клубы и переписка в них останутся. Если сомневаетесь, сначала скачайте резервную копию ниже в «Профиле».</p><button class="btn full" data-close>Отмена</button><button class="btn ghost full danger" style="margin-top:10px" data-resetok>Да, стереть всё</button>`)}
  if('resetok' in d){closeSheet();
   const p=S.profiles[0];S={v:3,sample:false,active:p.id,skin:S.skin,mode:S.mode,profiles:[p],books:[],logs:[],goals:{},ygoals:{},stickers:{},tech:{}};save();return render()}
@@ -2238,11 +2242,12 @@ const snowSeason=()=>{const m=new Date().getMonth();return m===11||m===0||m===1}
 function snowPlan(first){clearTimeout(SNOW.t);const c=snowCfg();if(!c.on||!snowSeason())return;SNOW.t=setTimeout(()=>{snowRun();snowPlan()},first?2500:c.min*60000)}
 const SNOW_SETS={classic:['drift1','snowman1','flake1'],space:['drift3','snowman2','flake3'],garden:['drift2','snowman3','flake2'],cafe:['drift1','snowman1','flake2'],mint:['drift3','snowman2','flake3'],lavender:['drift2','snowman3','flake1']};
 const snowImg={};const snowLoad=n=>snowImg[n]||(snowImg[n]=new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src='snow/'+n+'.webp'}));
-async function snowRun(force){const c=snowCfg();if(SNOW.busy||(!force&&(!c.on||!snowSeason()))||window.__rdOpen||document.hidden)return;SNOW.busy=true;
+const snowBlocked=()=>{const sh=document.getElementById('sheet');return !!(sh&&sh.classList.contains('open'))||tab==='friends'};
+async function snowRun(force){const c=snowCfg();if(SNOW.busy||(!force&&(!c.on||!snowSeason()||snowBlocked()))||window.__rdOpen||document.hidden)return;SNOW.busy=true;
  const kind=c.n%3;c.n++;snowSave(c);
  const skin=document.documentElement.dataset.skin||'classic',set=SNOW_SETS[skin]||SNOW_SETS.classic;
  const img=await snowLoad(set[kind]);
- const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';document.body.appendChild(cv);
+ const cv=document.createElement('canvas');cv.className='snowcv';cv.setAttribute('aria-hidden','true');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';document.body.appendChild(cv);
  const dpr=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);
  const oc=document.createElement('canvas'),ox=oc.getContext('2d');
  const R=(a,b)=>a+Math.random()*(b-a),FALL=15000,MELT=2400,N=Math.round(Math.min(280,W/1.5));
